@@ -208,7 +208,7 @@ main:focus{outline:0}
 .rd-kick{margin-bottom:10px;color:var(--purple);font-weight:700}
 .rd-lead{max-width:62ch;margin-top:24px;font-size:20px}
 .rd-sub{margin:52px 0 22px;font-size:clamp(36px,4.2vw,64px);line-height:1.1}
-.rd-hint{margin:-10px 0 22px}
+.rd-hint{margin-top:36px;font-size:19px;font-weight:700}
 .rd-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border:3px solid #000}
 .rd-steps li{padding:14px 20px 24px;border-right:3px solid #000}
 .rd-steps li:last-child{border-right:0;background:var(--purple);color:#fff}
@@ -225,7 +225,13 @@ main:focus{outline:0}
 .rd-new .rd-tag{background:var(--acid);color:#000}
 .rd-shot .pj-view{--view:600px}
 .rd-new .pj-browser{box-shadow:10px 10px 0 var(--purple)}
-.rd-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin-bottom:36px;border-top:3px solid #000}
+.rd-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px 72px;margin-top:52px}
+.rd-detail h4{margin-bottom:16px;font-size:36px;line-height:1.15}
+.rd-phones{display:grid;grid-template-columns:repeat(2,210px);gap:0 32px;align-content:start}
+.rd-phones .pj-phone{height:440px}
+.rd-new .pj-phone{box-shadow:8px 8px 0 var(--purple)}
+.rd-cap{grid-column:1/-1;margin-top:22px;font-weight:500}
+.rd-list{list-style:none;margin-bottom:32px;border-top:3px solid #000}
 .rd-list li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
 .rd-list .mono{color:var(--purple);font-weight:700}
 
@@ -350,8 +356,13 @@ main:focus{outline:0}
   .rd-steps li:nth-child(-n+2){border-bottom:3px solid #000}
   .rd-steps h3{font-size:clamp(20px,5.8vw,28px)}
 }
+@media (max-width:900px){
+  .rd-detail{grid-template-columns:minmax(0,1fr)}
+  .rd-phones{order:-1;grid-template-columns:repeat(2,minmax(0,210px));gap:0 22px}
+}
 @media (max-width:760px){
-  .rd-pair,.rd-list{grid-template-columns:minmax(0,1fr)}
+  .rd-phones .rd-shot .pj-phone{height:min(440px,92vw)}
+  .rd-pair{grid-template-columns:minmax(0,1fr)}
   .rd-shot .pj-view{--view:420px}
   .rd-new .pj-browser{box-shadow:6px 6px 0 var(--purple)}
 }
