@@ -147,6 +147,12 @@ main:focus{outline:0}
 .steps p{font-size:16px;color:var(--body-dark)}
 
 /* ---------- Contacto y cierre ---------- */
+/* Manos en ASCII: 300 columnas de ancho; en móvil se amplía y se recorta por los lados */
+.hands{overflow:hidden;background:#000;padding-top:64px;user-select:none}
+.ascii{position:relative;left:50%;display:grid;width:300ch;margin-left:-150ch;font:700 .546vw/1.076 var(--mono)}
+.ascii pre{grid-area:1/1;font:inherit;font-variant-ligatures:none}
+.robot{margin:0;color:var(--acid);translate:calc(var(--gap-x,0)*-1vw) 0}
+.human{margin:calc(21*1.076em) 0 0 181ch;color:var(--lilac);translate:calc(var(--gap-x,0)*1vw) 0}
 .contact{background:var(--purple);padding:80px 0 28px;overflow:hidden}
 .contact .shout{font-size:clamp(30px,4.6vw,80px);color:var(--acid)}
 .big{font-size:19vw;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
@@ -429,6 +435,8 @@ main:focus{outline:0}
   .rd-phones{order:-1;grid-template-columns:repeat(2,minmax(0,210px));gap:0 22px}
 }
 @media (max-width:760px){
+  .hands{padding-top:48px}
+  .ascii{margin-left:-156ch;font-size:.8vw}
   .rd-phones .rd-shot .pj-phone{height:min(440px,92vw)}
   .rd-pair{grid-template-columns:minmax(0,1fr)}
   .rd-shot .pj-view{--view:420px}

@@ -85,6 +85,22 @@
     });
   }
 
+  // Las manos en ASCII se descifran al aparecer (y al pasar el ratón) y se acercan al bajar
+  var hands=document.querySelector(".hands"), arts=Array.prototype.map.call(hands.querySelectorAll("pre"),function(el){return {el:el,text:el.textContent}});
+  var decoded=false, decoding=false, signs="01<>/{}[]()=+*#$%&;:";
+  function decode(){
+    if(decoding) return; decoding=true;
+    var step=0, steps=16;
+    (function tick(){
+      step++;
+      arts.forEach(function(a){
+        a.el.textContent=step<steps?a.text.replace(/\S/g,function(c){return Math.random()<step/steps?c:signs[Math.random()*signs.length|0]}):a.text;
+      });
+      if(step<steps) setTimeout(tick,65); else decoding=false;
+    })();
+  }
+  if(moves) hands.addEventListener("mouseenter",decode);
+
   // Al bajar: las fotos y los textos en contorno se desplazan, y la cinta se acelera
   var drift=moves?document.querySelectorAll(".photo, .statement"):[], ghosts=moves?document.querySelectorAll(".ghost"):[];
   var tape=document.querySelector(".ticker-track"), lastY=0, boost=0, queued=false;
@@ -98,6 +114,11 @@
       var k=Math.max(-1,Math.min(1,(b.top+b.height/2-vh/2)/vh));
       el.firstElementChild.style.setProperty("--py",(-k*b.height*.065).toFixed(1)+"px");
     });
+    var hb=hands.getBoundingClientRect();
+    if(hb.height&&hb.top<vh&&hb.bottom>0){
+      hands.style.setProperty("--gap-x",(Math.max(0,Math.min(1,(hb.top+hb.height/2-vh/2)/(vh*.6)))*14).toFixed(2));
+      if(!decoded&&hb.top<vh*.8){ decoded=true; decode(); }
+    }
     ghosts.forEach(function(el){ if(el.offsetParent) el.style.setProperty("--px",(-Math.min(y,vh)*.18).toFixed(1)+"px"); });
     boost=Math.min(Math.abs(y-lastY)/12,5); lastY=y; speed();
   }
@@ -119,6 +140,7 @@
     pages.forEach(function(p){document.getElementById("p-"+p).classList.toggle("active",p===page)});
     if(moves&&changes){
       // Cada página vuelve a presentarse al abrirla
+      decoded=false;
       pending=items.filter(function(el){return next.contains(el)});
       pending.forEach(function(el){el.classList.remove("in")});
       if(ready){ curtain.classList.remove("go"); void curtain.offsetWidth; curtain.classList.add("go"); }
