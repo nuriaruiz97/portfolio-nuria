@@ -44,6 +44,7 @@ function Hero() {
         </h1>
         <Ghost size="word" reveal>{t.home.developer}</Ghost>
         <Reveal as="p" className="lead">{t.home.lead}</Reveal>
+        <Reveal as="p" className="hero-facts mono">{t.home.facts}</Reveal>
         <Reveal className="ctas">
           <a className="btn btn-primary" href={t.paths.proyectos}>{t.home.seeProjects}</a>
           <a className="btn btn-ghost" href={t.paths.curriculum}>{t.home.myCv}</a>

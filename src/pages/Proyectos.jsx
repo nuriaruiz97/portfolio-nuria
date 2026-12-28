@@ -65,7 +65,7 @@ function Project({ number, light, slug, name, tag, design, title, site, domain, 
             <div><dt className="mono">{t.projects.role}</dt><dd>{role}</dd></div>
             <div><dt className="mono">{t.projects.sector}</dt><dd>{sector}</dd></div>
           </Reveal>
-          <Reveal as="details" className="pj-more">
+          <Reveal as="details" className="pj-more" open>
             <summary>{t.projects.whatIDid}</summary>
             <ul>{tasks.map((task) => <li key={task}>{task}</li>)}</ul>
           </Reveal>

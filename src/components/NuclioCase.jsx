@@ -35,7 +35,7 @@ export default function NuclioCase() {
           {nuclio.tasks.map(({ title, text }) => (
             <Reveal key={title} className="nx-item"><h4>{title}</h4><p>{text}</p></Reveal>
           ))}
-          <Reveal className="nx-item nx-featured"><h4>{nuclio.geo.title}</h4><p>{nuclio.geo.text}</p></Reveal>
+          <Reveal className="nx-item nx-featured"><h4>{nuclio.geo.title}</h4><p>{nuclio.geo.text}</p><p className="nx-measured mono">{nuclio.geo.measured}</p></Reveal>
         </div>
         <Reveal className="nx-foot">
           <div className="nx-chips mono">{tech.map((item) => <span key={item}>{t.terms[item] ?? item}</span>)}</div>

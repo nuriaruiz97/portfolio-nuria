@@ -91,6 +91,7 @@ main:focus{outline:0}
 .pre:first-child+.word{margin-top:.13em} /* deja sitio a la tilde de la Ñ */
 .word.ghost{line-height:1.1}
 .hero .lead{max-width:48ch;margin:28px 0;font-size:19px}
+.hero-facts{margin:-12px 0 28px}
 
 /* ---------- Cinta ---------- */
 .ticker{overflow:hidden;background:var(--accent);color:var(--black)}
@@ -216,7 +217,8 @@ main:focus{outline:0}
 .nx-item h4{margin-bottom:8px;font-size:28px;line-height:1.15}
 .nx-featured{grid-column:1/-1;background:var(--accent);color:var(--black)}
 .nx-featured h4{font-size:clamp(30px,3.4vw,48px)}
-.nx-featured p{max-width:62ch;font-size:19px}
+.nx-featured p:not(.mono){max-width:62ch;font-size:19px}
+.nx-measured{margin-top:12px}
 .nx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:36px}
 .nx-chips,.chips,.pj-tech{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .nx-chips{max-width:900px}
@@ -306,6 +308,8 @@ main:focus{outline:0}
 .job ul{padding-left:20px;list-style:square}
 .job li{margin-bottom:6px}
 .job p+p:not(.org,.pos,.loc){margin-top:12px}
+.cv-langs{padding-top:26px;font-family:var(--display);font-size:clamp(28px,3.4vw,52px);line-height:1.25;text-transform:uppercase}
+.cv-langs span{white-space:nowrap}
 .stack .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 32px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-dark)}
 .stack .row p{font-family:var(--display);font-size:26px;line-height:1.2;text-transform:uppercase}
 
@@ -494,4 +498,21 @@ main:focus{outline:0}
 @media (max-width:900px){
   :lang(ca) .nx-facts dd{font-size:clamp(14px,4.7vw,21px)}
   :lang(ca) .rd-steps h3{font-size:clamp(15px,5vw,28px)}
+}
+
+/* Ordenador con poca altura: los botones de la portada se ven sin bajar */
+@media (min-width:1000px) and (max-height:1000px){
+  .hero:not(.cv-intro) .ghost{display:none}
+  .hero:not(.cv-intro) .word{font-size:min(8.1vw,15vh)}
+  .hero:not(.cv-intro) .pre{font-size:min(3vw,5.5vh)}
+  .hero:not(.cv-intro) .lead{margin:18px 0}
+  .hero-facts{margin:-6px 0 22px}
+  .hero:not(.cv-intro) .hero-type{padding-bottom:28px}
+}
+@media (min-width:1000px) and (max-width:1320px) and (max-height:1000px){
+  .hero:not(.cv-intro) .btn{padding-inline:14px;font-size:20px}
+}
+@media (min-width:1000px) and (max-height:700px){
+  .hero:not(.cv-intro) .hero-type{padding-block:20px}
+  .hero:not(.cv-intro) .hello{padding-bottom:12px}
 }
