@@ -1,5 +1,6 @@
 import Reveal from '../components/Reveal.jsx';
 import Photo from '../components/Photo.jsx';
+import { Burst, Checks } from '../components/Banner.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { CvButton, MailButton, external } from '../components/Links.jsx';
 import { LINKEDIN } from '../data/contact.js';
@@ -10,9 +11,9 @@ export default function Curriculum() {
     <>
       <div className="hero cv-intro">
         <Photo src="assets/img/nuria-ruiz-grande.jpg" alt="Retrato de Núria Ruiz" width="800" height="800" caption="UI Developer" />
-        <div className="hero-type">
+        <div className="hero-type grid">
           <h1>
-            <Reveal as="span" effect="mask" className="word">Núria</Reveal>{' '}
+            <Reveal as="span" effect="mask" className="word">Núria<Burst spin className="word-burst" /></Reveal>{' '}
             <Glitch as="span" className="word accent" text="Ruiz Font" loop />
           </h1>
           <Ghost size="word" reveal>Ruiz Font</Ghost>
@@ -26,6 +27,7 @@ export default function Curriculum() {
         </div>
       </div>
 
+      <Checks className="to-light" />
       <Section title="Experiencia" tone="light">
         <div>
           {jobs.map(({ tasks, ...job }) => (

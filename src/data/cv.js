@@ -6,6 +6,7 @@ export const jobs = [
     place: "Presencial, Barcelona",
     tasks: [
       "Migración de la web de nuclio.school de WordPress a Astro: código 100% a medida, Vite, Git y despliegue en Vercel.",
+      "GEO (Generative Engine Optimization), optimización para que las IA encuentren y citen la web: ahora mencionan a Nuclio más que a sus principales competidores.",
       "Diseño y prototipado de interfaces web en Figma.",
       "Diseño y maquetación de mailings.",
       "Desarrollo con IA (Claude).",

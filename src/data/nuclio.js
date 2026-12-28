@@ -42,6 +42,11 @@ export const tasks = [
   {
     title: "SEO técnico y WPO",
     text: "Velocidad de carga, datos estructurados y rendimiento para posicionar y convertir."
+  },
+  {
+    title: "GEO: visibilidad en las IA",
+    text: "Generative Engine Optimization: optimizo la web para que las IA la encuentren y la citen. Gracias a ello, ahora mencionan a Nuclio más que a sus principales competidores.",
+    featured: true
   }
 ];
 
@@ -60,5 +65,6 @@ export const tech = [
   "HubSpot",
   "Figma",
   "SEO técnico",
-  "WPO"
+  "WPO",
+  "GEO"
 ];

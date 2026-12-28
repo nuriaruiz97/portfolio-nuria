@@ -2,6 +2,7 @@ import Reveal from '../components/Reveal.jsx';
 import NuclioCase from '../components/NuclioCase.jsx';
 import NuclioRedesign from '../components/NuclioRedesign.jsx';
 import { BrowserShot, PhoneShot } from '../components/Shots.jsx';
+import { Checks } from '../components/Banner.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { MailButton, VisitLink } from '../components/Links.jsx';
 import { projects } from '../data/projects.js';
@@ -9,13 +10,14 @@ import { projects } from '../data/projects.js';
 export default function Proyectos() {
   return (
     <>
-      <div className="pj-hero">
+      <div className="pj-hero grid">
         <div className="wrap">
           <Glitch as="h1" className="giant" text="Proyectos" loop>Proyec<span className="accent">tos</span></Glitch>
           <Ghost size="giant">Proyectos</Ghost>
           <Reveal as="p">Webs reales, en producción, para clientes reales. Unas las he diseñado, otras las he programado, y en algunas he hecho las dos cosas. Puedes desplazarte dentro de cada captura para recorrer la web entera.</Reveal>
         </div>
       </div>
+      <Checks className="to-purple" />
       <NuclioCase />
       <NuclioRedesign />
       <section className="pj-list">
