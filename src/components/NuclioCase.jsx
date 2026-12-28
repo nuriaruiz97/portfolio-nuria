@@ -29,8 +29,8 @@ export default function NuclioCase() {
         </div>
         <Reveal as="h3" effect="mask" className="nx-sub">Qué hago</Reveal>
         <div className="nx-grid">
-          {tasks.map(({ title, text }) => (
-            <Reveal key={title} className="nx-item"><h4>{title}</h4><p>{text}</p></Reveal>
+          {tasks.map(({ title, text, featured }) => (
+            <Reveal key={title} className={featured ? 'nx-item nx-featured' : 'nx-item'}><h4>{title}</h4><p>{text}</p></Reveal>
           ))}
         </div>
         <Reveal className="nx-foot">

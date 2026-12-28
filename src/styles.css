@@ -212,6 +212,9 @@ main:focus{outline:0}
 .nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--white);border-left:3px solid var(--white)}
 .nx-item{padding:22px 24px 28px;border:solid var(--white);border-width:0 3px 3px 0}
 .nx-item h4{margin-bottom:8px;font-size:28px;line-height:1.15}
+.nx-featured{grid-column:1/-1;background:var(--accent);color:var(--black)}
+.nx-featured h4{font-size:clamp(30px,3.4vw,48px)}
+.nx-featured p{max-width:62ch;font-size:19px}
 .nx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:36px}
 .nx-chips,.chips,.pj-tech{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .nx-chips{max-width:900px}
