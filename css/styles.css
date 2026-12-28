@@ -319,6 +319,27 @@ main:focus{outline:0}
 .anim .photo img,.anim .statement img{scale:1.14;translate:0 var(--py,0)}
 .anim .ghost>span{display:block;translate:var(--px,0) 0}
 
+/* Glitch RGB de la versión anterior: en bucle en los tres titulares principales,
+   una vez al entrar en el resto, y siempre al pasar el ratón */
+.glitch{position:relative}
+.anim .glitch::before,.anim .glitch::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;inset:0;opacity:0;pointer-events:none}
+.anim .glitch::before{color:#6FE3FF}
+.anim .glitch::after{color:#FF2BD6}
+.anim .glitch.in::before{animation:glitch-a .55s steps(2) .6s}
+.anim .glitch.in::after{animation:glitch-b .55s steps(2) .65s}
+.anim .glitch.loop.in::before{animation:glitch-a-loop 6s steps(1) .9s infinite}
+.anim .glitch.loop.in::after{animation:glitch-b-loop 6s steps(1) .95s infinite}
+@media (hover:hover){
+  .anim .glitch.in:hover::before{animation:glitch-a-hover .55s steps(2)}
+  .anim .glitch.in:hover::after{animation:glitch-b-hover .55s steps(2)}
+}
+@keyframes glitch-a{0%{opacity:1;clip-path:inset(8% 0 72% 0);transform:translate(-.05em,0)}33%{clip-path:inset(58% 0 12% 0);transform:translate(.04em,0)}66%{clip-path:inset(30% 0 44% 0);transform:translate(-.03em,0)}100%{opacity:0}}
+@keyframes glitch-a-hover{0%{opacity:1;clip-path:inset(8% 0 72% 0);transform:translate(-.05em,0)}33%{clip-path:inset(58% 0 12% 0);transform:translate(.04em,0)}66%{clip-path:inset(30% 0 44% 0);transform:translate(-.03em,0)}100%{opacity:0}}
+@keyframes glitch-a-loop{0%{opacity:1;clip-path:inset(8% 0 72% 0);transform:translate(-.05em,0)}2%{clip-path:inset(58% 0 12% 0);transform:translate(.04em,0)}4%{clip-path:inset(30% 0 44% 0);transform:translate(-.03em,0)}6%,100%{opacity:0}}
+@keyframes glitch-b{0%{opacity:1;clip-path:inset(64% 0 10% 0);transform:translate(.05em,0)}33%{clip-path:inset(12% 0 70% 0);transform:translate(-.04em,0)}66%{clip-path:inset(46% 0 30% 0);transform:translate(.03em,0)}100%{opacity:0}}
+@keyframes glitch-b-hover{0%{opacity:1;clip-path:inset(64% 0 10% 0);transform:translate(.05em,0)}33%{clip-path:inset(12% 0 70% 0);transform:translate(-.04em,0)}66%{clip-path:inset(46% 0 30% 0);transform:translate(.03em,0)}100%{opacity:0}}
+@keyframes glitch-b-loop{0%{opacity:1;clip-path:inset(64% 0 10% 0);transform:translate(.05em,0)}2%{clip-path:inset(12% 0 70% 0);transform:translate(-.04em,0)}4%{clip-path:inset(46% 0 30% 0);transform:translate(.03em,0)}6%,100%{opacity:0}}
+
 /* Cortina al cambiar de página */
 .curtain{position:fixed;inset:0 0 -20px;z-index:40;pointer-events:none;background:var(--purple);border-bottom:20px solid var(--acid);visibility:hidden}
 .curtain.go{animation:curtain .6s cubic-bezier(.7,0,.2,1) .06s both}
