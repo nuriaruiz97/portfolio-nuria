@@ -1,52 +1,60 @@
 # Núria Ruiz Font · Portfolio
 
-Portfolio personal de **Núria Ruiz Font**, desarrolladora web y diseñadora UI/UX.
+Portfolio personal de **Núria Ruiz Font**, desarrolladora web y diseñadora UI/UX. Publicado en [nuriaruizfont.com](https://nuriaruizfont.com).
 
-Web estática hecha con HTML, CSS y JavaScript, sin dependencias ni proceso de build. Incluye tres secciones (Inicio, Proyectos y Currículum), menú adaptado a móvil y descarga del CV en PDF.
+Hecho con **React** y **Vite**, sin más dependencias. Al construirla, el contenido se escribe también en el HTML, para que buscadores y redes lo lean sin ejecutar JavaScript.
+
+## Verlo en local
+
+Hace falta [Node.js](https://nodejs.org) (versión LTS). La primera vez:
+
+```bash
+npm install
+```
+
+Y para trabajar:
+
+```bash
+npm run dev
+```
+
+Abre la dirección que aparece en la terminal (`http://localhost:5173`). Los cambios se ven al guardar.
+
+Para ver la versión final, tal como se publica:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Estructura
 
 ```
 .
-├── index.html              # Página principal (todas las secciones)
-├── css/styles.css          # Estilos
-├── js/main.js              # Navegación entre secciones y menú móvil
-├── assets/
-│   ├── img/                # Retrato, fondos y capturas de proyectos
-│   └── cv/Nuria-Ruiz-Font-CV.pdf
-└── .nojekyll               # Evita que GitHub Pages procese el sitio con Jekyll
+├── index.html              # Título, descripción y datos para compartir
+├── src/
+│   ├── App.jsx             # Cabecera, páginas, cortina y cursor
+│   ├── pages/              # Inicio, Proyectos y Currículum
+│   ├── components/         # Piezas: tarjetas, capturas, titulares, manos ASCII...
+│   ├── hooks/              # Navegación, scroll y movimiento
+│   ├── data/               # Textos: proyectos, nuclio.school, rediseño y CV
+│   └── styles.css
+├── public/                 # Se publica tal cual
+│   ├── assets/             # Imágenes y CV en PDF
+│   └── hiring-day/         # Demo del Hiring Day (HTML independiente)
+└── scripts/prerender.js    # Escribe el contenido en el HTML final
 ```
-
-## Verlo en local
-
-Abre `index.html` en el navegador, o sirve la carpeta:
-
-```bash
-npx serve .
-# o
-python3 -m http.server
-```
-
-## Publicar en GitHub Pages
-
-1. Crea un repositorio nuevo en GitHub (por ejemplo `portfolio` o `<tu-usuario>.github.io`).
-2. Sube el contenido de esta carpeta:
-   ```bash
-   git init
-   git add .
-   git commit -m "Portfolio Núria Ruiz"
-   git branch -M main
-   git remote add origin https://github.com/<tu-usuario>/<repo>.git
-   git push -u origin main
-   ```
-3. En el repositorio, ve a **Settings › Pages**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`, y guarda.
-4. En un par de minutos estará en `https://<tu-usuario>.github.io/<repo>/` (o en `https://<tu-usuario>.github.io/` si el repo se llama así).
 
 ## Actualizar contenido
 
-- **CV:** sustituye `assets/cv/Nuria-Ruiz-Font-CV.pdf` por la nueva versión con el mismo nombre.
-- **Capturas:** reemplaza las imágenes de `assets/img/` manteniendo el nombre del archivo.
-- **Textos:** están directamente en `index.html`.
+- **Proyectos:** `src/data/projects.js`. Cada proyecto usa tres imágenes de `public/assets/img/` con su `slug`.
+- **Experiencia y tecnologías:** `src/data/cv.js`. La formación está en `src/pages/Curriculum.jsx`.
+- **CV:** sustituye `public/assets/cv/Nuria-Ruiz-Font-CV.pdf` manteniendo el nombre.
+- **Capturas:** reemplaza las de `public/assets/img/` manteniendo el nombre.
+
+## Publicar
+
+Cada cambio en `main` se construye y se publica solo (`.github/workflows/deploy.yml`). En **Settings › Pages**, la opción **Source** tiene que ser **GitHub Actions**.
 
 ## Contacto
 
