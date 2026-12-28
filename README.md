@@ -38,6 +38,7 @@ npm run preview
 │   ├── components/         # Piezas: tarjetas, capturas, titulares, manos ASCII...
 │   ├── hooks/              # Navegación, scroll y movimiento
 │   ├── data/               # Textos: proyectos, nuclio.school, rediseño y CV
+│   ├── i18n/               # Traducciones al catalán (ca.js) y al inglés (en.js)
 │   └── styles.css
 ├── public/                 # Se publica tal cual
 │   ├── assets/             # Imágenes y CV en PDF
@@ -49,8 +50,12 @@ npm run preview
 
 - **Proyectos:** `src/data/projects.js`. Cada proyecto usa tres imágenes de `public/assets/img/` con su `slug`.
 - **Experiencia y tecnologías:** `src/data/cv.js`. La formación está en `src/pages/Curriculum.jsx`.
-- **CV:** sustituye `public/assets/cv/Nuria-Ruiz-Font-CV.pdf` manteniendo el nombre.
+- **CV:** sustituye los PDF de `public/assets/cv/` manteniendo el nombre. Qué PDF descarga cada idioma se decide en `src/data/contact.js`.
 - **Capturas:** reemplaza las de `public/assets/img/` manteniendo el nombre.
+
+## Idiomas
+
+La web está en castellano (`/`), catalán (`/ca/`) e inglés (`/en/`). Los textos se escriben en castellano y `src/i18n/ca.js` y `src/i18n/en.js` guardan la traducción de cada uno. Al cambiar un texto en castellano hay que cambiarlo también, a la izquierda, en esos dos archivos. Si falta una traducción, ese texto sale en castellano y `npm run build` avisa.
 
 ## Publicar
 

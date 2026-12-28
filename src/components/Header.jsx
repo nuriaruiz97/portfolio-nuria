@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
+import LangSwitch from './LangSwitch.jsx';
 import { LINKEDIN } from '../data/contact.js';
+import { useT } from '../i18n/index.jsx';
 
 const LINKS = [
   ['inicio', 'Inicio'],
@@ -9,7 +11,8 @@ const LINKS = [
   ['contacto', 'Contacto'],
 ];
 
-export default function Header({ current }) {
+export default function Header({ current, hash }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -23,20 +26,21 @@ export default function Header({ current }) {
     <header className="header mono">
       <div className="bar-top">
         <a className="logo d" href="#inicio">Núria Ruiz<span>_</span></a>
-        <nav className={open ? 'nav open' : 'nav'} id="menu" aria-label="Principal">
+        <nav className={open ? 'nav open' : 'nav'} id="menu" aria-label={t('Principal')}>
           {LINKS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={id === current ? 'page' : undefined} onClick={close}>{label}</a>
+            <a key={id} href={`#${id}`} aria-current={id === current ? 'page' : undefined} onClick={close}>{t(label)}</a>
           ))}
           <a className="li" href={LINKEDIN} target="_blank" rel="noopener" onClick={close}>
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
         </nav>
+        <LangSwitch hash={hash} />
         <button
           className="menu-btn"
           type="button"
           aria-controls="menu"
           aria-expanded={open}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={t(open ? 'Cerrar menú' : 'Abrir menú')}
           onClick={() => setOpen(!open)}
         >
           <svg className="bars" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" /></svg>

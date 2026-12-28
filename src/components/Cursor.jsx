@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMotion, useMouse } from '../hooks/useMotion.js';
+import { useT } from '../i18n/index.jsx';
 
 // Qué enseña el aro según lo que hay debajo; gana la primera coincidencia
 const STATES = [
@@ -18,6 +19,7 @@ export default function Cursor() {
 }
 
 function CursorDot() {
+  const t = useT();
   const dot = useRef(null);
   const ring = useRef(null);
   const [state, setState] = useState(NONE);
@@ -62,7 +64,7 @@ function CursorDot() {
     <>
       <div ref={dot} className="cur-dot" aria-hidden="true" />
       <div ref={ring} className={['cur-ring', kind, down && 'is-down'].filter(Boolean).join(' ')} aria-hidden="true">
-        <span>{label}</span>
+        <span>{label && t(label)}</span>
       </div>
     </>
   );

@@ -7,8 +7,9 @@ import Inicio from './pages/Inicio.jsx';
 import Proyectos from './pages/Proyectos.jsx';
 import Curriculum from './pages/Curriculum.jsx';
 import Page from './components/Page.jsx';
+import { LangContext, translate } from './i18n/index.jsx';
 
-export default function App() {
+export default function App({ lang }) {
   const { page, target, visit } = useRoute();
   const motion = useMotion();
 
@@ -17,9 +18,9 @@ export default function App() {
   }, [motion]);
 
   return (
-    <>
-      <a className="skip" href="#contenido">Saltar al contenido</a>
-      <Header current={target === 'contacto' ? target : page} />
+    <LangContext value={lang}>
+      <a className="skip" href="#contenido">{translate(lang, 'Saltar al contenido')}</a>
+      <Header current={target === 'contacto' ? target : page} hash={target ?? page} />
       <main id="contenido" tabIndex={-1}>
         <Page name="inicio" current={page}><Inicio /></Page>
         <Page name="proyectos" current={page}><Proyectos /></Page>
@@ -27,7 +28,7 @@ export default function App() {
       </main>
       {motion && <Curtain key={visit} go={visit > 0} />}
       <Cursor />
-    </>
+    </LangContext>
   );
 }
 
