@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Núria Ruiz · UI Developer, Frontend y UX/UI Designer</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%235E0067%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%235B2A7A%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EN%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Núria Ruiz Font · Desarrolladora web y UI/UX">
 <meta property="og:description" content="Convierto ideas en experiencias digitales que funcionan: del prototipo en Figma al código en producción.">
 <meta property="og:image" content="https://nuriaruizfont.com/assets/img/nuria-ruiz.jpg">
 <meta name="description" content="Portfolio de Núria Ruiz: desarrolladora Frontend y diseñadora UX/UI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,700;125,800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="header">
-  <div class="wrap">
+<header class="header mono">
+  <div class="bar-top">
     <a class="logo d" href="#inicio">Núria Ruiz<span>_</span></a>
     <nav class="nav" id="menu" aria-label="Principal">
       <a href="#inicio" data-page="inicio">Inicio</a>
       <a href="#proyectos" data-page="proyectos">Proyectos</a>
       <a href="#curriculum" data-page="curriculum">Currículum</a>
       <a href="#contacto" data-page="contacto">Contacto</a>
-      <a class="li" href="https://www.linkedin.com/in/nuriaruizfont/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="li-s" aria-hidden="true">in</span><span class="li-l" aria-hidden="true">LinkedIn</span></a>
+      <a class="li" href="https://www.linkedin.com/in/nuriaruizfont/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
       <svg class="bars" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20"/></svg>
@@ -33,26 +34,28 @@
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 <!-- ================= INICIO ================= -->
 <section class="page" id="p-inicio">
   <div class="hero">
-    <div class="hero-floor" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div style="padding-bottom:72px">
-        <p class="hello"><span class="prompt" aria-hidden="true">&gt;_</span> Hola mundo, soy Núria Ruiz</p>
-        <h1 class="d">Pienso como <span class="acid-txt">diseñadora.</span><br>Construyo como <span class="chrome glitch loop" data-text="programadora.">programadora.</span><span class="cursor" aria-hidden="true"></span></h1>
-        <p class="lead">UI Developer, Frontend y UX/UI Designer. Convierto ideas en experiencias digitales que funcionan: del prototipo en Figma al código en producción.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
-          <a class="btn btn-ghost" href="#curriculum">Mi currículum</a>
-          <a class="btn btn-ghost" href="assets/cv/Nuria-Ruiz-Font-CV.pdf" download>Descargar CV (PDF)</a>
-        </div>
+    <div class="hero-type">
+      <p class="hello mono"><span aria-hidden="true">&gt;_</span> Hola mundo, soy Núria Ruiz</p>
+      <div class="word ghost cut bottom" aria-hidden="true"><span>diseñadora.</span></div>
+      <h1>
+        <span class="pre">Pienso como</span> <span class="word">diseñadora.</span>
+        <span class="pre">Construyo como</span> <span class="word accent glitch loop" data-text="programadora.">programadora.</span>
+      </h1>
+      <div class="word ghost cut" aria-hidden="true"><span>programadora.</span></div>
+      <p class="lead">UI Developer, Frontend y UX/UI Designer. Convierto ideas en experiencias digitales que funcionan: del prototipo en Figma al código en producción.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn-ghost" href="#curriculum">Mi currículum</a>
+        <a class="btn btn-ghost" href="assets/cv/Nuria-Ruiz-Font-CV.pdf" download>Descargar CV (PDF)</a>
       </div>
-      <div class="portrait">
-        <img src="assets/img/nuria-ruiz.jpg" alt="Retrato de Núria Ruiz">
-        <span class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </div>
+    </div>
+    <div class="photo">
+      <img src="assets/img/nuria-ruiz-grande.jpg" alt="Retrato de Núria Ruiz" width="800" height="800">
+      <span class="vertical" aria-hidden="true">UI Developer</span>
     </div>
   </div>
 
@@ -60,81 +63,205 @@
 
   <div class="statement">
     <img src="assets/img/teclado.jpg" alt="">
-    <p class="d">La creatividad se diseña, se piensa y se programa.</p>
+    <p>La creatividad se diseña, se piensa y se programa.</p>
   </div>
 
-  <section class="light sec">
+  <section class="services">
     <div class="wrap">
-      <h2 class="d h2"><span class="glitch" data-text="Lo que hago">Lo que hago</span></h2>
+      <h2 class="giant">Lo que <span class="accent">hago</span></h2>
+      <span class="shout note" aria-hidden="true">del prototipo al código</span>
       <div class="three">
         <div>
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)" aria-hidden="true"><rect x="4" y="6" width="32" height="26"/><path d="M4 13h32M14 13v19"/></svg>
-          <h3 class="d">UX / UI Design</h3>
+          <h3>UX / UI Design</h3>
           <p>Diseño interfaces claras, accesibles y centradas en el usuario, basadas en investigación y validación.</p>
         </div>
         <div>
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)" aria-hidden="true"><path d="M14 10 4 20l10 10M26 10l10 10-10 10M23 6l-6 28"/></svg>
-          <h3 class="d">Front-End Development</h3>
+          <h3>Front-End Development</h3>
           <p>Transformo diseños en código limpio, responsive y eficiente usando tecnologías web modernas.</p>
         </div>
         <div>
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)" aria-hidden="true"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="1.5"/></svg>
-          <h3 class="d">Producto Digital</h3>
+          <h3>Producto Digital</h3>
           <p>Trabajo proyectos end-to-end: de entender el problema a la web publicada, cuidando accesibilidad, rendimiento y SEO.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="work">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="d h2"><span class="glitch" data-text="Proyectos destacados">Proyectos destacados</span></h2>
-        <a class="sec-link" href="#proyectos">Ver proyectos en detalle</a>
+        <h2 class="h2">Proyectos destacados</h2>
+        <a class="sec-link mono" href="#proyectos">Ver proyectos en detalle</a>
       </div>
       <a class="hx" href="#proyectos">
   <div class="hx-txt">
-    <p class="nx-pill">Proyecto actual</p>
-    <h3 class="d">nuclio.school</h3>
-    <p class="d hx-mig"><span>WordPress</span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h60M50 2l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Astro</span></p>
+    <p class="nx-pill mono">Proyecto actual</p>
+    <h3>nuclio.school</h3>
+    <p class="hx-mig"><span>WordPress</span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h60M50 2l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Astro</span></p>
     <p class="hx-p">Desarrollo y mantenimiento de la web de Nuclio Digital School: migración de WordPress a Astro con código a medida, Vite, Git y Vercel, landing pages de Figma a producción y mejoras de SEO técnico y rendimiento.</p>
     <p class="hx-more">Ver caso completo</p>
   </div>
-  <div class="hx-media"><img src="assets/img/nuclio-digital-school.jpg" alt="Web de Nuclio Digital School"></div>
+  <div class="hx-media"><img src="assets/img/nuclio-home-nueva.jpg" alt="Nueva home de Nuclio Digital School"></div>
 </a>
-<div class="fcards">
-        <a class="fc" href="#proyecto-hiring-day"><div class="fc-img"><img src="assets/img/hiring-day.jpg" alt="Web del Hiring Day de Nuclio Digital School" loading="lazy"></div><div class="fc-txt"><p class="fc-tag ux">Diseño UI/UX y desarrollo</p><h3 class="d">Hiring Day 2027</h3><p>De las necesidades de Career &amp; Talent a una landing que capta empresas.</p><svg class="fc-arrow" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></a>
-        <a class="fc" href="#proyecto-talauto"><div class="fc-img"><img src="assets/img/talauto.jpg" alt="Web de Talauto" loading="lazy"></div><div class="fc-txt"><p class="fc-tag">Desarrollo Front-End</p><h3 class="d">talauto.com</h3><p>Reinventando la compra de coches online para un concesionario con más de 50 años.</p><svg class="fc-arrow" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></a>
-        <a class="fc" href="#proyecto-aura-de-sepulveda"><div class="fc-img"><img src="assets/img/aura-de-sepulveda.jpg" alt="Web de Aura de Sepúlveda" loading="lazy"></div><div class="fc-txt"><p class="fc-tag ux">Diseño UI/UX</p><h3 class="d">auradesepulveda.com</h3><p>Una experiencia de calma para dos casas rurales junto a las Hoces del Duratón.</p><svg class="fc-arrow" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></a>
-        <a class="fc" href="#proyecto-grupo-comauto"><div class="fc-img"><img src="assets/img/grupo-comauto.jpg" alt="Web de Grupo Comauto" loading="lazy"></div><div class="fc-txt"><p class="fc-tag">Desarrollo Front-End</p><h3 class="d">Grupo Comauto</h3><p>Stock real y foco en conversión para un grupo de concesionarios en Castellón.</p><svg class="fc-arrow" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></a>
-        <a class="fc" href="#proyecto-onebox-training"><div class="fc-img"><img src="assets/img/onebox-training.jpg" alt="Web de OneBox Training" loading="lazy"></div><div class="fc-txt"><p class="fc-tag ux">Diseño UI/UX</p><h3 class="d">oneboxtraining.es</h3><p>Convertir sin perder personalidad: un box de entrenamiento con energía ordenada.</p><svg class="fc-arrow" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></a>
-        <a class="fc" href="#proyecto-bella-machina"><div class="fc-img"><img src="assets/img/bella-machina.jpg" alt="Web de Bella Machina" loading="lazy"></div><div class="fc-txt"><p class="fc-tag">Desarrollo Front-End</p><h3 class="d">bellamachina.es</h3><p>Experiencia premium en coches de ocasión con venta online en toda España.</p><svg class="fc-arrow" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></a>
+      <div class="cards">
+        <a class="card" href="#proyecto-hiring-day">
+          <div class="card-img"><img src="assets/img/hiring-day.jpg" alt="Web del Hiring Day de Nuclio Digital School" loading="lazy"></div>
+          <div class="card-txt">
+            <p class="card-tag mono ux">Diseño UI/UX y desarrollo</p>
+            <h3>Hiring Day 2027</h3>
+            <p>De las necesidades de Career &amp; Talent a una landing que capta empresas.</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card" href="#proyecto-talauto">
+          <div class="card-img"><img src="assets/img/talauto.jpg" alt="Web de Talauto" loading="lazy"></div>
+          <div class="card-txt">
+            <p class="card-tag mono">Desarrollo Front-End</p>
+            <h3>talauto.com</h3>
+            <p>Reinventando la compra de coches online para un concesionario con más de 50 años.</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card" href="#proyecto-aura-de-sepulveda">
+          <div class="card-img"><img src="assets/img/aura-de-sepulveda.jpg" alt="Web de Aura de Sepúlveda" loading="lazy"></div>
+          <div class="card-txt">
+            <p class="card-tag mono ux">Diseño UI/UX</p>
+            <h3>auradesepulveda.com</h3>
+            <p>Una experiencia de calma para dos casas rurales junto a las Hoces del Duratón.</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card" href="#proyecto-grupo-comauto">
+          <div class="card-img"><img src="assets/img/grupo-comauto.jpg" alt="Web de Grupo Comauto" loading="lazy"></div>
+          <div class="card-txt">
+            <p class="card-tag mono">Desarrollo Front-End</p>
+            <h3>Grupo Comauto</h3>
+            <p>Stock real y foco en conversión para un grupo de concesionarios en Castellón.</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card" href="#proyecto-onebox-training">
+          <div class="card-img"><img src="assets/img/onebox-training.jpg" alt="Web de OneBox Training" loading="lazy"></div>
+          <div class="card-txt">
+            <p class="card-tag mono ux">Diseño UI/UX</p>
+            <h3>oneboxtraining.es</h3>
+            <p>Convertir sin perder personalidad: un box de entrenamiento con energía ordenada.</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card" href="#proyecto-bella-machina">
+          <div class="card-img"><img src="assets/img/bella-machina.jpg" alt="Web de Bella Machina" loading="lazy"></div>
+          <div class="card-txt">
+            <p class="card-tag mono">Desarrollo Front-End</p>
+            <h3>bellamachina.es</h3>
+            <p>Experiencia premium en coches de ocasión con venta online en toda España.</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="light sec">
-    <div class="wrap how">
-      <div>
-        <h2 class="d h2"><span class="glitch" data-text="Cómo trabajo">Cómo trabajo</span></h2>
-        <p class="intro">Diseño con orientación al producto y desarrollo con criterio técnico.</p>
-        <img src="assets/img/cables.jpg" alt="">
+    <div class="wrap">
+      <div class="how">
+        <div>
+          <h2 class="keys" aria-label="Cómo trabajo"><span class="kw" aria-hidden="true"><span class="key">C</span><span class="key">Ó</span><span class="key">M</span><span class="key">O</span></span><span class="kw" aria-hidden="true"><span class="key">T</span><span class="key">R</span><span class="key">A</span><span class="key">B</span><span class="key">A</span><span class="key">J</span><span class="key">O</span></span></h2>
+          <p class="intro">Diseño con orientación al producto y desarrollo con criterio técnico.</p>
+        </div>
+        <div class="photo"><img src="assets/img/cables.jpg" alt="" loading="lazy"></div>
       </div>
       <ol class="steps">
-        <li><span class="n d">01</span><div><h3 class="d">Entender</h3><p>Empiezo por el problema y por las personas usuarias: qué necesitan, qué buscan y qué les frena.</p></div></li>
-        <li><span class="n d">02</span><div><h3 class="d">Diseñar</h3><p>Defino flujos y estructuras claras, y diseño en Figma interfaces funcionales y accesibles.</p></div></li>
-        <li><span class="n d">03</span><div><h3 class="d">Programar</h3><p>Traduzco el diseño a código limpio y mantenible, cuidando consistencia visual, rendimiento y escalabilidad.</p></div></li>
-        <li><span class="n d">04</span><div><h3 class="d">Validar e iterar</h3><p>Trabajo de forma colaborativa, con feedback real, hasta llegar a soluciones claras y usables.</p></div></li>
+        <li><span class="n d">01</span><div><h3>Entender</h3><p>Empiezo por el problema y por las personas usuarias: qué necesitan, qué buscan y qué les frena.</p></div></li>
+        <li><span class="n d">02</span><div><h3>Diseñar</h3><p>Defino flujos y estructuras claras, y diseño en Figma interfaces funcionales y accesibles.</p></div></li>
+        <li><span class="n d">03</span><div><h3>Programar</h3><p>Traduzco el diseño a código limpio y mantenible, cuidando consistencia visual, rendimiento y escalabilidad.</p></div></li>
+        <li><span class="n d">04</span><div><h3>Validar e iterar</h3><p>Trabajo de forma colaborativa, con feedback real, hasta llegar a soluciones claras y usables.</p></div></li>
       </ol>
     </div>
   </section>
 
+  <!-- Decoración ASCII: mano robótica y mano humana -->
+  <div class="hands" aria-hidden="true"><div class="ascii">
+<pre class="robot">
+                                                                     oObr&gt;           hhoQQoQQohhhabbZ
+                                                              ahdo?.?Obbc1nU  XoO0OXUbaoQQoahahkkkbOLx})rhmhb
+                                                         ooQOhkkf. `1YLfUYZa0ZXJUOQa0LtfnvnvvuucrcntJLLL}/ohbbQkdq
+                                                    oQQ0abaCjzjx  |I!{]cccunnnunnfCjrruvjrCt)1{vjuf)(l&gt;zz/cvnxtOhdQQkp
+                                                 XYJ0OYtz[&gt;]rrcuxxfu()1((()){}}[x), :vjvtv}rx]IiItjvn{?(r{]]]rcunzfYadQbw$
+                                              ULUUjcr[}[x/+[[11{}rcvL[&gt;|//llI/|r- .,i|c[11c|![LZ1[z}][nC]ur[[]]ccccunjtQ&amp;v~u
+                                           XJUCv}1|II|uj?~n]|||()1[r. ![)|(l&gt;&lt;/)!vv1&gt;,!nvztY  Ja} i&gt;ccvutZtuvccccvvvunzL` `[QM8
+                                         ULYx[)/I|}L#$$L  JUn](II|{  Icrzj]n]1[icli/ut&gt;&gt;xr(1:.0&lt;'/uxnuvr]YW$WkUtjxxxxxfx{OJu{Cw0ad
+                                      ZUYLc[)|(rJp$$$r:-  IvJfxn]c1]l!l[~ .}rQw[!|&gt;+c1! I!,:vku?]crvuuvccnf $@%$$MaXJtXCncuUx[ujYahop
+                                   YJCYx]{(/]Y#$$$$z  - lqhb%&amp;dooQ+w%u.`;1znc}npQCL1{)r/CCXQXJCj1{rccrccrvv/    $$$$$$#t))1}vcrrcuxJhhhp
+                               YYLJJz]}1/|vd$8kQkt` ~x{[$$$B*qkQZZnrt}}uzxvuurcd8@WfuCUOCLLftLtJu{[]rrrccvnYz       $$$$$$8hJfxnvvccuxYbOap
+                           UUJLYCn]}1|I|nkwQzjJfI:&gt;fYLUJzLtzuccuxzCXJxc}]ccvuc}]p$$0fzffffjjjjzfhC}}]]rcvnujQZ           $$$$$pXJLjxvrcvzY0UO
+                      ZJLfLYYLu]}1|ll1fd8kOawpUvrftjtYYYXYJCLLCJJUYXQ0zr}[]]crr{xB  xCzfjjjzzzzLUapu}]rvnfXZtUz             $$$$$%hXCfzxnnuzZ0Op
+                   ZfLYUtncr]]})I?|cZwB$$Moj||vvnxztJUJUUYUJJJJUYXO0okhLr11}cvuxr&lt;   jxjjzxxxxxLv WbUuvxfu~ .`(x                $$$$$BqaZXO0od%$$
+                kb0Ufvrr]][[{(//[J*$$$WXn]}}}cunnztJJJUYYYYYXXXZO000oadqOxucl|]rUMr[)cLjjjzxztjfZn jkpOYf(I;!{zjjx                  $$$$$$$$$$$$
+               QqJv][]r]r]{}ntQ8$$$%C((YaYzxnnnxjtCUUUXXYXYXZZZO00QohbbkhfnhxuXhu&gt;&lt;c]]zJJUULj}Cc|rj[{Lj[|!lJtlxtXX
+        kakkkbXouaJ}]rccvzOorL$$$0{|C8M/]fzzxxzfCJUUYXZOOZXZOO0oaoQ0ZJJUY0Clr;.` ?UucvrjtZjrI`&lt;1{}{nxun[]?lf} ,'+f
+ hkkaQXohaaaZ1UxcZlvcnChd0h$Q  .+L8$8I  LYLfffCUYYXZ0Qooao0QQoQJzznnnnntZYJtjnfQmbOzuxjf/c]rvc;zrI/ztJx CCtnxjtLL0k
+QhkoZJtjxxur  Jrv}+8wm0I   `t@( `$$!   -fhYJYYYZ0QahkbbkhqdaZJtjtCCCCLLfjvuJ0bdbQ0QCtJUZJ]]roYlclI[fCQ) 0XfjjffttJa0
+xnnuuvvvvun' L0u} $$/      , v$&gt;    i))I&gt;fhOZOQhdpww*#%$$YxfLLJUUUUCCLLttCX])&amp;MdbkQXQkp#@$XLfjCCoaUUm*X!M0jxvunxztYp0
+rcccrrrcuuz  Lj)v    .? ,|+`  B$.,I][{)/~:jhobM8B$$$$$B&gt; :tXYUJUUUUCCCLCCYZo)!Q$$$$$$$$$$$hOCCtCYULO$$$*a$Uu[]rvnzJO$$
+]]]]][]cuxj; c1Ia   +uI/v}-  `m$??l|(|?i}wW%$$pW$8X1    |waXYUUUUUUYYXXX0hd$k :M$$$        qULffJJaZ    WhXf]}[cujt&amp;$
+[[[[[[]rnjLr ?JYa) iu&lt;-(v~  `&gt;$m-!i/)?(f%$$$d-         $@hQZXYXYXXOOokb#$$$$               kbfnxLLda      Qbv[[ruzJ#
+]]]]r]]cnftC? ($wo ;)~+?'  ,[$$!-i&gt;[@#OYLtCJtz)   `lx#$Mdko0OO00Qab#$$$$$$                  mXnzJJwb       baurrvnXX
+rrrrrrrcuzttL! d$JofaaXr&lt;{a$$Q&lt;+&gt;lIU$@MQXUowhu;:&lt;xpM$$#mdbhkdb*B$$$$$$                      @$hCUZ#w        $$ZzxzUa
+r]rrccccvxzftL!'w$$$rO@$$$pZ]1fCtJpBB$$$$$#n(-. :r8$@8W8$$$$$$$$$$                            $$$$$$         $$$$$$$
+rrrcvvvcvuxjLJU/.x$$Olxq$$z0&amp;$$$$$$$$$$$$]   '(#$$$$$$$$$$$$$                                   $$$             $$$
+cvuvuvvuuuunzLLYx!)m$$kW$$$$@$$$$$$        c$$$$$$$$$$
+vunnxnuuuuuunLJJYQtLq$$$$$$$
+unxxuunuxzfLJXOakW$$$$$
+unnxzzfLJXQbm$$$$$$$
+zftCJZab#$$$$$$$
+YOhpM$$$$$$$
+8$$$$$$$
+$$$$</pre>
+<pre class="human">
+   $$
+ $$$$$$$$$$$$$$$$$$$$$$$$$$
+ WmYzuutXOkdbk*$$$$$$$$$$$$$$$$$$$$$$
+  ?i,,::,-!++i&lt;/|/xYokwM%BB$@888%8*m%B8&amp;%
+      `'':,,~;!~:`,~ii?/l))}runfLtjnLOw$$$8@$
+              i~``':-:`..     `. +(]zJYXXoqW@@M%$
+                    ,-:`.        .-+|{cjtLCXZob#%W#8$
+                                  .';?)}]vnxfUXQ00kW8**8$
+                           $$$$$o~   '~;i|{ujfCYXO0ohhq8$$8@$$$$$
+                       $$$$$$$$$$$8[' .`',-i?I(cjLJ0o0Qkhohm&amp;$$$$$B8B
+                    $$$$$$qh0CLftYhw0[+,'::':'-&gt;(]jjLUUYYCCCJXO0kbbMB*&amp;@
+                 $$$$$mL}&lt;!,   .:~;;&lt;{]}Ii~-:``':~;+|}}]uxfLLJXJCJYZXJQ#qq#
+               $$$$o]&gt;-.        .`'::,,,,'':'':,,&lt;)}(?&gt;)}xznxjjzjjfLUXZQ0km*w8$
+            $$$$hz{?i-.        ```''''::::~; :~,:~|{I&gt;|{}cnufzncnnzzjfCUZ0Q0bWBmWB
+          $$$&amp;Zjn}/!,.       ,,:-~!iiiiii!~' ;!-,`..'&gt;&lt;1[c[nzv[}[ccrrunxjtJJXOQkM@#m#
+        $$$btxu}&gt;-.      ~10bYjI:  '--,'``...-!~~-' ,J(~',;|/)/?I|1)){]]rvvunjLYQhb*%8*&amp;$
+      $$$pL/;`''`..``';[p@MJ)~.     ''`..`'`. .`.'' `kh)`   :!+ll|||/|1){[r]rcrvjCJZoapB$&amp;%$$
+     $$&amp;bxl-.    '~?}Cddx;     :`        .`.   :+.   ?q]I~~;:+&gt;l}r{))11{1){{]r[rrrnztCUOoh#$$B$$
+    $$wfl'. ,~'/LQJ(/I-      `':!&gt;[odZCzv[[(ro8$$k&gt;`  Y@Zr1rnnxur[r}1{}][{[rccrrr][[rrvztCXQod8$$B$$
+  $$wz/:  .!11zQj|;-. .',~,!(uC0pmw@$$%qOn1:'-::';~`  ~$UnfwdpkCjJUCLfznnnxnnuuuc[}{}]vvvxjLUXZab*$$$$$
+$$%z+'. `-/vc1&lt;. i]LCjcnr{h$$$$$dtvC*$$$$$$$W#Zu(i`    &amp;oCw#WWpbqqbaQXYYJCCfznvcvvr]rvucuxxxxftUYX0hq%$@%$
+$t/-``,i)v(;,:-{tCXZ Zf(?@$$$@$$$bL}|xZkwdpmZb#$$$$$$Wb$@$Wm*wwwpddkbkoQ0OXCCfzxxxxnzznxzznnnnnxjftLUU0aqB$&amp;@
+]|??I)ztu|&lt;l[nLh        t$@YtfZooZpu!//[[c)c|&gt;v]tQm@$$$$B%8%8%8&amp;&amp;MmwwbkaoQOZOZYZXJLLttffttfzjznucvzzzzfLJUXh&amp;%W$
+      n{(cfJY            CJI!/}nc|&gt;..` ~!i.~!`,-l(l){{]czjLYXZXYUJUXZOaaoaaaaaQQQZXYZCCfjjzzzxuc[}]uuunzjtCJUXbBB%$
+                          /&gt;?|&lt;i:      ``   ..          .`'`':::,-!&lt;?l/I/|{]ruzzxxzxxzzjznuv]]][{1]]rcxfznzLLCJO0d$W$
+                            &lt;i;,-;!++i;-~-` .. ..``.                    .`',-;!i&lt;&lt;?/((1}][][1)|||lII||1]r[ruzjfLJXO0W@m
+                                 11{{{(/|||(1(1}1(/I&gt;+;-:''`..          ...`''''::,~;!+i+&lt;&lt;&lt;+&gt;l??ll&lt;&gt;&gt;l/|/|)[rnztUOooa#
+                                             [{{1)11(){{|l+~~--,:'``''''`````..``..`'`'::'::-~i!!i!!;;++lIll//(1[]nLU0k
+                                                       (||/({)I?&gt;++ii;~,::'''':''``'''````''::,:,~,::',,~!!!i+&lt;&lt;&gt;ll/{cf
+                                                            {}{r[1/?i;~-,:,,,,,,::,,,::::'::,:,::--,:'':,-,,-~~;!ii!i+I
+                                                               I|()[][|l&gt;+ii!!!!;-~~--,,:,-----,,,,,::'::'''::::~;:;i++
+                                                                   |)1{1[[[1)|Il??&gt;&lt;++i;;;;~;;;!!;;~;~--::''':'':::,~!&gt;
+                                                                         ))))))1}}}}1(?&lt;&lt;&gt;?&gt;&gt;??l?ll?&gt;&lt;&lt;+!!--::'::::::,;
+                                                                                //|/&gt;&gt;?/lll?&gt;&gt;&lt;&gt;?l???&gt;/|Il?&lt;;,----,,,:,
+                                                                                       &gt;I)/?&lt;&gt;&lt;+&lt;&gt;&lt;+!!+&lt;&gt;???&lt;&lt;&lt;+i!--~--</pre>
+  </div></div>
+
   <section class="contact" id="contacto">
     <div class="wrap">
-      <p style="margin:0 0 20px;font-size:18px">¿Tienes un proyecto en mente?</p>
-      <h2 class="d big"><span class="glitch" data-text="Hablemos.">Hablemos.</span></h2>
-      <a class="d mail" href="mailto:nuriaruizfont@gmail.com">nuriaruizfont@gmail.com</a>
-      <div class="foot">
+      <p class="shout">¿Tienes un proyecto en mente?</p>
+      <h2 class="big glitch" data-text="Hablemos.">Hablemos.</h2>
+      <a class="mail" href="mailto:nuriaruizfont@gmail.com">nuriaruizfont<wbr>@gmail.com</a>
+      <div class="foot mono">
         <a href="https://www.linkedin.com/in/nuriaruizfont/" target="_blank" rel="noopener">LinkedIn: /in/nuriaruizfont</a>
         <span>© 2026 Núria Ruiz</span>
       </div>
@@ -146,7 +273,8 @@
 <section class="page" id="p-proyectos">
   <div class="pj-hero">
     <div class="wrap">
-      <h1 class="d"><span class="glitch loop" data-text="Proyectos">Proyectos</span></h1>
+      <h1 class="giant glitch loop" data-text="Proyectos">Proyec<span class="accent">tos</span></h1>
+      <div class="giant ghost cut" aria-hidden="true"><span>Proyectos</span></div>
       <p>Webs reales, en producción, para clientes reales. Unas las he diseñado, otras las he programado, y en algunas he hecho las dos cosas. Puedes desplazarte dentro de cada captura para recorrer la web entera.</p>
     </div>
   </div>
@@ -154,69 +282,185 @@
 <div class="wrap">
 <div class="nx-head">
 <div>
-<p class="nx-pill">Proyecto actual</p>
-<h2 class="d nx-title" id="nx-title">nuclio.school</h2>
+<p class="nx-pill mono">Proyecto actual</p>
+<h2 class="nx-title glitch" data-text="nuclio.school" id="nx-title">nuclio<span class="accent">.school</span></h2>
 <p class="nx-lead">Desarrollo y mantenimiento de la web de Nuclio Digital School. Tras años sobre WordPress, la hemos migrado a Astro: código 100% a medida, build con Vite, control de versiones con Git y despliegue en Vercel.</p>
 </div>
-<p class="d nx-mig" aria-label="De WordPress a Astro"><span>WordPress</span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h60M50 2l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Astro</span></p>
+<p class="nx-mig" aria-label="De WordPress a Astro"><span>WordPress</span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h60M50 2l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Astro</span></p>
 </div>
 <dl class="nx-facts">
-<div><dt>Rol</dt><dd>Desarrolladora web y diseñadora UI/UX</dd></div>
-<div><dt>Stack actual</dt><dd>Astro y Vite, desplegado en Vercel</dd></div>
-<div><dt>Antes</dt><dd>WordPress con Elementor Pro y WPBakery</dd></div>
-<div><dt>Empresa</dt><dd>Nuclio Digital School, desde 04/2026</dd></div>
+<div><dt class="mono">Rol</dt><dd>Desarrolladora web y diseñadora UI/UX</dd></div>
+<div><dt class="mono">Stack actual</dt><dd>Astro y Vite, desplegado en Vercel</dd></div>
+<div><dt class="mono">Antes</dt><dd>WordPress con Elementor Pro y WPBakery</dd></div>
+<div><dt class="mono">Empresa</dt><dd>Nuclio Digital School, desde 04/2026</dd></div>
 </dl>
-<div class="nx-media pj-media"><div class="pj-browser pj-tall"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>nuclio.school</em></div><div class="pj-view" tabindex="0" aria-label="Web de Nuclio Digital School completa, desplazable"><img src="assets/img/nuclio-digital-school-completa.jpg" alt="Web de Nuclio Digital School completa"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Nuclio Digital School en móvil, desplazable"><img src="assets/img/nuclio-digital-school-en-movil.jpg" alt="Web de Nuclio Digital School en móvil"></div></div>
-<h3 class="d nx-sub">Qué hago</h3>
-<div class="nx-grid"><div class="nx-item"><h4 class="d">Migración a Astro</h4><p>De WordPress a Astro con código 100% a medida, build con Vite, Git para el control de versiones y despliegue continuo en Vercel.</p></div><div class="nx-item"><h4 class="d">Desarrollo y maquetación</h4><p>Páginas y landing pages desde cero, de Figma a producción con fidelidad pixel-perfect, también en React.</p></div><div class="nx-item"><h4 class="d">Mantenimiento y evolutivos</h4><p>Disponibilidad, escalabilidad y buen funcionamiento del portal principal.</p></div><div class="nx-item"><h4 class="d">Desarrollo a medida</h4><p>Funcionalidades avanzadas con PHP y JavaScript, y plugins personalizados.</p></div><div class="nx-item"><h4 class="d">Estilos avanzados</h4><p>CSS y Sass limpio, modular, mantenible y totalmente responsive.</p></div><div class="nx-item"><h4 class="d">SEO técnico y WPO</h4><p>Velocidad de carga, datos estructurados y rendimiento para posicionar y convertir.</p></div></div>
-<div class="nx-foot"><div class="nx-chips"><span>Astro</span><span>Vite</span><span>Vercel</span><span>Git</span><span>JavaScript (ES6+)</span><span>CSS3/Sass</span><span>React</span><span>WordPress</span><span>PHP</span><span>Elementor Pro</span><span>WPBakery</span><span>HubSpot</span><span>Figma</span><span>SEO técnico</span><span>WPO</span></div><a class="btn btn-white" href="https://nuclio.school/" target="_blank" rel="noopener">Visitar nuclio.school</a></div>
+<div class="nx-media pj-media"><div class="pj-browser pj-tall"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">nuclio.school</em></div><div class="pj-view" tabindex="0" aria-label="Web de Nuclio Digital School completa, desplazable"><img src="assets/img/nuclio-home-despues.jpg" alt="Web de Nuclio Digital School completa"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Nuclio Digital School en móvil, desplazable"><img src="assets/img/nuclio-home-movil-despues.jpg" alt="Web de Nuclio Digital School en móvil"></div></div>
+<h3 class="nx-sub">Qué hago</h3>
+<div class="nx-grid"><div class="nx-item"><h4>Migración a Astro</h4><p>De WordPress a Astro con código 100% a medida, build con Vite, Git para el control de versiones y despliegue continuo en Vercel.</p></div><div class="nx-item"><h4>Desarrollo y maquetación</h4><p>Páginas y landing pages desde cero, de Figma a producción con fidelidad pixel-perfect, también en React.</p></div><div class="nx-item"><h4>Mantenimiento y evolutivos</h4><p>Disponibilidad, escalabilidad y buen funcionamiento del portal principal.</p></div><div class="nx-item"><h4>Desarrollo a medida</h4><p>Funcionalidades avanzadas con PHP y JavaScript, y plugins personalizados.</p></div><div class="nx-item"><h4>Estilos avanzados</h4><p>CSS y Sass limpio, modular, mantenible y totalmente responsive.</p></div><div class="nx-item"><h4>SEO técnico y WPO</h4><p>Velocidad de carga, datos estructurados y rendimiento para posicionar y convertir.</p></div></div>
+<div class="nx-foot"><div class="nx-chips mono"><span>Astro</span><span>Vite</span><span>Vercel</span><span>Git</span><span>JavaScript (ES6+)</span><span>CSS3/Sass</span><span>React</span><span>WordPress</span><span>PHP</span><span>Elementor Pro</span><span>WPBakery</span><span>HubSpot</span><span>Figma</span><span>SEO técnico</span><span>WPO</span></div><a class="btn btn-white" href="https://nuclio.school/" target="_blank" rel="noopener">Visitar nuclio.school</a></div>
 </div>
 </section>
+  <section class="rd light" id="rediseno-nuclio" aria-labelledby="rd-title">
+    <div class="wrap">
+      <p class="mono rd-kick">nuclio.school</p>
+      <h2 class="h2" id="rd-title">Rediseño<br>de páginas</h2>
+      <p class="rd-lead">En Nuclio Digital School también rediseño páginas de la web, como la home y las landings orgánicas de los másters. El objetivo: mejorar la conversión y encajar con la nueva línea visual de la marca.</p>
+      <ol class="rd-steps">
+        <li><span class="rd-n">20</span><h3>Benchmark</h3><p>Analicé la web de 20 competidores.</p></li>
+        <li><span class="rd-n">10</span><h3>Selección</h3><p>Me quedé con 10 para estudiarlos a fondo.</p></li>
+        <li><span class="rd-n" aria-hidden="true">→</span><h3>Conclusiones</h3><p>Saqué las conclusiones que guiaron el rediseño.</p></li>
+        <li><span class="rd-n" aria-hidden="true">&lt;/&gt;</span><h3>Diseño y desarrollo</h3><p>Las llevé al diseño y al código de las nuevas páginas.</p></li>
+      </ol>
+      <p class="rd-result"><strong>+20%</strong> <span>El rediseño ha mejorado un 20% la conversión de leads.</span></p>
+      <p class="rd-hint">Desplázate dentro de cada captura para comparar el antes y el después.</p>
+      <h3 class="rd-sub">Home</h3>
+      <div class="rd-pair">
+        <figure class="rd-shot">
+          <figcaption><span class="rd-tag">Antes</span><span>La home anterior, en escritorio.</span></figcaption>
+          <div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">nuclio.school</em></div><div class="pj-view" tabindex="0" role="group" aria-label="Home de Nuclio Digital School antes del rediseño, en escritorio, desplazable"><img src="assets/img/nuclio-digital-school-completa.jpg" width="1200" height="4186" loading="lazy" alt="Home de Nuclio Digital School antes del rediseño, en escritorio"></div></div>
+        </figure>
+        <figure class="rd-shot rd-new">
+          <figcaption><span class="rd-tag">Después</span><span>La home nueva. Diciembre de 2026.</span></figcaption>
+          <div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">nuclio.school</em></div><div class="pj-view" tabindex="0" role="group" aria-label="Home de Nuclio Digital School después del rediseño, en escritorio, desplazable"><img src="assets/img/nuclio-home-despues.jpg" width="1595" height="8000" loading="lazy" alt="Home de Nuclio Digital School después del rediseño, en escritorio"></div></div>
+        </figure>
+      </div>
+      <div class="rd-detail">
+        <div>
+          <h4>Qué cambia</h4>
+          <ul class="rd-list">
+            <li>Cabecera con varios mensajes, acceso directo a los másters y a un quiz para elegir.</li>
+            <li>Cifras de la escuela y empresas colaboradoras al principio de la página.</li>
+            <li>Buscador de másters por área, con duración y próximo inicio en cada ficha.</li>
+            <li>Opiniones de alumnos publicadas en LinkedIn y en vídeo.</li>
+            <li>Apartados propios para las acreditaciones y la formación para empresas.</li>
+            <li>Preguntas frecuentes en dos columnas, agrupadas por tema.</li>
+          </ul>
+          <a class="pj-link" href="https://nuclio.school/" target="_blank" rel="noopener">Ver la home<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+        <div class="rd-phones">
+          <figure class="rd-shot">
+            <figcaption><span class="rd-tag">Antes</span></figcaption>
+            <div class="pj-phone" tabindex="0" role="group" aria-label="Home de Nuclio Digital School antes del rediseño, en móvil, desplazable"><img src="assets/img/nuclio-digital-school-en-movil.jpg" width="289" height="8000" loading="lazy" alt="Home de Nuclio Digital School antes del rediseño, en móvil"></div>
+          </figure>
+          <figure class="rd-shot rd-new">
+            <figcaption><span class="rd-tag">Después</span></figcaption>
+            <div class="pj-phone" tabindex="0" role="group" aria-label="Home de Nuclio Digital School después del rediseño, en móvil, desplazable"><img src="assets/img/nuclio-home-movil-despues.jpg" width="380" height="16249" loading="lazy" alt="Home de Nuclio Digital School después del rediseño, en móvil"></div>
+          </figure>
+          <p class="rd-cap">La home, en móvil.</p>
+        </div>
+      </div>
+      <h3 class="rd-sub">Landings orgánicas</h3>
+      <div class="rd-pair">
+        <figure class="rd-shot">
+          <figcaption><span class="rd-tag">Antes</span><span>Máster presencial en Product Management. Octubre de 2026.</span></figcaption>
+          <div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">nuclio.school</em></div><div class="pj-view" tabindex="0" role="group" aria-label="Landing del máster en Product Management antes del rediseño, en escritorio, desplazable"><img src="assets/img/nuclio-landing-antes.jpg" width="1100" height="4691" loading="lazy" alt="Landing del máster en Product Management antes del rediseño, en escritorio"></div></div>
+        </figure>
+        <figure class="rd-shot rd-new">
+          <figcaption><span class="rd-tag">Después</span><span>Máster online en Product Management. Diciembre de 2026.</span></figcaption>
+          <div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">nuclio.school</em></div><div class="pj-view" tabindex="0" role="group" aria-label="Landing del máster en Product Management después del rediseño, en escritorio, desplazable"><img src="assets/img/nuclio-landing-despues.jpg" width="966" height="8000" loading="lazy" alt="Landing del máster en Product Management después del rediseño, en escritorio"></div></div>
+        </figure>
+      </div>
+      <div class="rd-detail">
+        <div>
+          <h4>Qué cambia</h4>
+          <ul class="rd-list">
+            <li>Modalidad, duración y próxima convocatoria a la vista, con un botón para hablar con un asesor.</li>
+            <li>Cifras de la escuela justo debajo de la cabecera.</li>
+            <li>Plan de estudios en dos columnas: la lista de módulos y el detalle del que eliges.</li>
+            <li>Salidas profesionales con rangos salariales por nivel.</li>
+            <li>Vídeos de alumnos y opiniones publicadas en LinkedIn.</li>
+            <li>Apartados propios para la financiación y los másters relacionados.</li>
+          </ul>
+          <a class="pj-link" href="https://nuclio.school/digital-product-management-master-intensivo/" target="_blank" rel="noopener">Ver la landing<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+        <div class="rd-phones">
+          <figure class="rd-shot">
+            <figcaption><span class="rd-tag">Antes</span></figcaption>
+            <div class="pj-phone" tabindex="0" role="group" aria-label="Landing del máster en Data Science &amp; AI antes del rediseño, en móvil, desplazable"><img src="assets/img/nuclio-landing-movil-antes.jpg" width="209" height="8000" loading="lazy" alt="Landing del máster en Data Science &amp; AI antes del rediseño, en móvil"></div>
+          </figure>
+          <figure class="rd-shot rd-new">
+            <figcaption><span class="rd-tag">Después</span></figcaption>
+            <div class="pj-phone" tabindex="0" role="group" aria-label="Landing del máster en Data Science &amp; AI después del rediseño, en móvil, desplazable"><img src="assets/img/nuclio-landing-movil-despues.jpg" width="380" height="21492" loading="lazy" alt="Landing del máster en Data Science &amp; AI después del rediseño, en móvil"></div>
+          </figure>
+          <p class="rd-cap">Máster en Data Science &amp; AI, en móvil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="pj-list">
     <div class="wrap">
-      <h2 class="d h2 pj-h"><span class="glitch" data-text="Más proyectos">Más proyectos</span></h2>
-      <article class="pj" id="proyecto-hiring-day">
-<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>eventos.nuclio.school/hiring-day</em></div><div class="pj-view" tabindex="0" aria-label="Web del Hiring Day en escritorio, desplazable"><img src="assets/img/hiring-day-en-escritorio.jpg" alt="Web del Hiring Day en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web del Hiring Day en móvil, desplazable"><img src="assets/img/hiring-day-en-movil.jpg" alt="Web del Hiring Day en móvil"></div></div>
-<div class="pj-txt"><p class="pj-tag ux">Diseño UI/UX y desarrollo</p><h3 class="d">Hiring Day 2027</h3><p class="pj-title">De las necesidades de Career &amp; Talent a una landing que capta empresas</p><p class="pj-sum">La feria de empleabilidad de Nuclio Digital School, que conecta empresas con el talento formado en IA, datos y producto digital en Barcelona y Madrid.</p><ul class="pj-tech" aria-label="Tecnologías"><li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Diseño responsive</li><li>UX Writing</li></ul>
-<dl class="pj-meta"><div><dt>Empresa</dt><dd>Nuclio Digital School</dd></div><div><dt>Rol</dt><dd>Diseñadora UI/UX y desarrolladora</dd></div><div><dt>Sector</dt><dd>Empleabilidad, Barcelona y Madrid</dd></div></dl>
+      <h2 class="h2 pj-h">Más proyectos</h2>
+    </div>
+<article class="pj light" id="proyecto-hiring-day">
+<div class="wrap">
+<div class="pj-num" aria-hidden="true">02</div>
+<div class="pj-head"><p class="mono pj-tag ux">Diseño UI/UX y desarrollo</p><h3>Hiring Day 2027</h3><p class="pj-title">De las necesidades de Career &amp; Talent a una landing que capta empresas</p></div>
+<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">eventos.nuclio.school/hiring-day</em></div><div class="pj-view" tabindex="0" aria-label="Web del Hiring Day en escritorio, desplazable"><img src="assets/img/hiring-day-en-escritorio.jpg" alt="Web del Hiring Day en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web del Hiring Day en móvil, desplazable"><img src="assets/img/hiring-day-en-movil.jpg" alt="Web del Hiring Day en móvil"></div></div>
+<div class="pj-txt"><p class="pj-sum">La feria de empleabilidad de Nuclio Digital School, que conecta empresas con el talento formado en IA, datos y producto digital en Barcelona y Madrid.</p><ul class="pj-tech mono" aria-label="Tecnologías"><li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Diseño responsive</li><li>UX Writing</li></ul>
+<dl class="pj-meta"><div><dt class="mono">Empresa</dt><dd>Nuclio Digital School</dd></div><div><dt class="mono">Rol</dt><dd>Diseñadora UI/UX y desarrolladora</dd></div><div><dt class="mono">Sector</dt><dd>Empleabilidad, Barcelona y Madrid</dd></div></dl>
 <details class="pj-more"><summary>Qué hice</summary><ul><li>Definición de la página a partir de las necesidades del servicio de Career &amp; Talent.</li><li>Diseño en Figma e implementación completa, de escritorio a móvil.</li><li>Formulario de inscripción en tres pasos para reducir la fricción.</li><li>Perfiles, beneficios y requisitos ordenados para que la empresa decida rápido.</li><li>Vídeos por edición, galería y logos de empresas para generar confianza.</li></ul></details>
 <a class="pj-link" href="hiring-day/" target="_blank" rel="noopener">Visitar la web<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-</article><article class="pj flip" id="proyecto-talauto">
-<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>talauto.com</em></div><div class="pj-view" tabindex="0" aria-label="Web de Talauto en escritorio, desplazable"><img src="assets/img/talauto-en-escritorio.jpg" alt="Web de Talauto en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Talauto en móvil, desplazable"><img src="assets/img/talauto-en-movil.jpg" alt="Web de Talauto en móvil"></div></div>
-<div class="pj-txt"><p class="pj-tag">Desarrollo Front-End</p><h3 class="d">talauto.com</h3><p class="pj-title">Reinventando la compra de coches online</p><p class="pj-sum">Concesionario con más de 50 años de historia y referente en la zona centro de España.</p><ul class="pj-tech" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>SASS</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Twig</li><li>Phalcon</li><li>SQL</li><li>Git</li></ul>
-<dl class="pj-meta"><div><dt>Empresa</dt><dd>inventario.pro</dd></div><div><dt>Rol</dt><dd>Desarrolladora web principal</dd></div><div><dt>Sector</dt><dd>Automoción, Toledo</dd></div></dl>
+</div>
+</article>
+<article class="pj" id="proyecto-talauto">
+<div class="wrap">
+<div class="pj-num" aria-hidden="true">03</div>
+<div class="pj-head"><p class="mono pj-tag">Desarrollo Front-End</p><h3>talauto.com</h3><p class="pj-title">Reinventando la compra de coches online</p></div>
+<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">talauto.com</em></div><div class="pj-view" tabindex="0" aria-label="Web de Talauto en escritorio, desplazable"><img src="assets/img/talauto-en-escritorio.jpg" alt="Web de Talauto en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Talauto en móvil, desplazable"><img src="assets/img/talauto-en-movil.jpg" alt="Web de Talauto en móvil"></div></div>
+<div class="pj-txt"><p class="pj-sum">Concesionario con más de 50 años de historia y referente en la zona centro de España.</p><ul class="pj-tech mono" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>SASS</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Twig</li><li>Phalcon</li><li>SQL</li><li>Git</li></ul>
+<dl class="pj-meta"><div><dt class="mono">Empresa</dt><dd>inventario.pro</dd></div><div><dt class="mono">Rol</dt><dd>Desarrolladora web principal</dd></div><div><dt class="mono">Sector</dt><dd>Automoción, Toledo</dd></div></dl>
 <details class="pj-more"><summary>Qué hice</summary><ul><li>Maquetación front-end de vistas y secciones clave, con código limpio y responsive.</li><li>Rediseño y refactorización de componentes UI.</li><li>Jerarquía de contenidos para buscar y comparar vehículos.</li><li>Experiencia móvil preparada para mucha información y filtros.</li></ul></details>
 <a class="pj-link" href="https://talauto.com" target="_blank" rel="noopener">Visitar la web<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-</article><article class="pj" id="proyecto-aura-de-sepulveda">
-<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>auradesepulveda.com</em></div><div class="pj-view" tabindex="0" aria-label="Web de Aura de Sepúlveda en escritorio, desplazable"><img src="assets/img/aura-de-sepulveda-en-escritorio.jpg" alt="Web de Aura de Sepúlveda en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Aura de Sepúlveda en móvil, desplazable"><img src="assets/img/aura-de-sepulveda-en-movil.jpg" alt="Web de Aura de Sepúlveda en móvil"></div></div>
-<div class="pj-txt"><p class="pj-tag ux">Diseño UI/UX</p><h3 class="d">auradesepulveda.com</h3><p class="pj-title">Una experiencia de calma antes incluso de reservar</p><p class="pj-sum">Dos casas rurales con personalidad propia junto a las Hoces del Río Duratón.</p><ul class="pj-tech" aria-label="Tecnologías"><li>Duda</li><li>Componentes personalizados</li><li>Diseño responsive</li><li>SEO</li><li>IA generativa</li><li>Salesforce</li></ul>
-<dl class="pj-meta"><div><dt>Empresa</dt><dd>beedigital</dd></div><div><dt>Rol</dt><dd>Diseñadora web y maquetadora</dd></div><div><dt>Sector</dt><dd>Turismo rural, Segovia</dd></div></dl>
+</div>
+</article>
+<article class="pj light" id="proyecto-aura-de-sepulveda">
+<div class="wrap">
+<div class="pj-num" aria-hidden="true">04</div>
+<div class="pj-head"><p class="mono pj-tag ux">Diseño UI/UX</p><h3>auradesepulveda.com</h3><p class="pj-title">Una experiencia de calma antes incluso de reservar</p></div>
+<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">auradesepulveda.com</em></div><div class="pj-view" tabindex="0" aria-label="Web de Aura de Sepúlveda en escritorio, desplazable"><img src="assets/img/aura-de-sepulveda-en-escritorio.jpg" alt="Web de Aura de Sepúlveda en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Aura de Sepúlveda en móvil, desplazable"><img src="assets/img/aura-de-sepulveda-en-movil.jpg" alt="Web de Aura de Sepúlveda en móvil"></div></div>
+<div class="pj-txt"><p class="pj-sum">Dos casas rurales con personalidad propia junto a las Hoces del Río Duratón.</p><ul class="pj-tech mono" aria-label="Tecnologías"><li>Duda</li><li>Componentes personalizados</li><li>Diseño responsive</li><li>SEO</li><li>IA generativa</li><li>Salesforce</li></ul>
+<dl class="pj-meta"><div><dt class="mono">Empresa</dt><dd>beedigital</dd></div><div><dt class="mono">Rol</dt><dd>Diseñadora web y maquetadora</dd></div><div><dt class="mono">Sector</dt><dd>Turismo rural, Segovia</dd></div></dl>
 <details class="pj-more"><summary>Qué hice</summary><ul><li>Arquitectura de la información para dos casas con coherencia.</li><li>Storytelling visual con fotografía protagonista.</li><li>Jerarquías que equilibran emoción e información práctica.</li><li>CTAs de reserva integrados sin romper el tono sereno.</li></ul></details>
 <a class="pj-link" href="https://auradesepulveda.com" target="_blank" rel="noopener">Visitar la web<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-</article><article class="pj flip" id="proyecto-grupo-comauto">
-<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>grupocomauto.es</em></div><div class="pj-view" tabindex="0" aria-label="Web de Grupo Comauto en escritorio, desplazable"><img src="assets/img/grupo-comauto-en-escritorio.jpg" alt="Web de Grupo Comauto en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Grupo Comauto en móvil, desplazable"><img src="assets/img/grupo-comauto-en-movil.jpg" alt="Web de Grupo Comauto en móvil"></div></div>
-<div class="pj-txt"><p class="pj-tag">Desarrollo Front-End</p><h3 class="d">Grupo Comauto</h3><p class="pj-title">Stock real y foco en conversión</p><p class="pj-sum">Grupo de concesionarios y talleres oficiales en Castellón, con vehículos nuevos, KM0 y de ocasión.</p><ul class="pj-tech" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>SASS</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Twig</li><li>Phalcon</li><li>SQL</li><li>Git</li></ul>
-<dl class="pj-meta"><div><dt>Empresa</dt><dd>inventario.pro</dd></div><div><dt>Rol</dt><dd>Desarrolladora web principal</dd></div><div><dt>Sector</dt><dd>Automoción, Castellón</dd></div></dl>
+</div>
+</article>
+<article class="pj" id="proyecto-grupo-comauto">
+<div class="wrap">
+<div class="pj-num" aria-hidden="true">05</div>
+<div class="pj-head"><p class="mono pj-tag">Desarrollo Front-End</p><h3>Grupo Comauto</h3><p class="pj-title">Stock real y foco en conversión</p></div>
+<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">grupocomauto.es</em></div><div class="pj-view" tabindex="0" aria-label="Web de Grupo Comauto en escritorio, desplazable"><img src="assets/img/grupo-comauto-en-escritorio.jpg" alt="Web de Grupo Comauto en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Grupo Comauto en móvil, desplazable"><img src="assets/img/grupo-comauto-en-movil.jpg" alt="Web de Grupo Comauto en móvil"></div></div>
+<div class="pj-txt"><p class="pj-sum">Grupo de concesionarios y talleres oficiales en Castellón, con vehículos nuevos, KM0 y de ocasión.</p><ul class="pj-tech mono" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>SASS</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Twig</li><li>Phalcon</li><li>SQL</li><li>Git</li></ul>
+<dl class="pj-meta"><div><dt class="mono">Empresa</dt><dd>inventario.pro</dd></div><div><dt class="mono">Rol</dt><dd>Desarrolladora web principal</dd></div><div><dt class="mono">Sector</dt><dd>Automoción, Castellón</dd></div></dl>
 <details class="pj-more"><summary>Qué hice</summary><ul><li>Front-end de home, stock, servicios y contacto.</li><li>Componentes de catálogo escaneables.</li><li>Responsive pensado para búsqueda, fichas y CTA en móvil.</li><li>Estructura optimizada para SEO local.</li></ul></details>
 <a class="pj-link" href="https://grupocomauto.es/" target="_blank" rel="noopener">Visitar la web<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-</article><article class="pj" id="proyecto-onebox-training">
-<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>oneboxtraining.es</em></div><div class="pj-view" tabindex="0" aria-label="Web de OneBox Training en escritorio, desplazable"><img src="assets/img/onebox-training-en-escritorio.jpg" alt="Web de OneBox Training en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de OneBox Training en móvil, desplazable"><img src="assets/img/onebox-training-en-movil.jpg" alt="Web de OneBox Training en móvil"></div></div>
-<div class="pj-txt"><p class="pj-tag ux">Diseño UI/UX</p><h3 class="d">oneboxtraining.es</h3><p class="pj-title">Convertir sin perder personalidad</p><p class="pj-sum">Box de entrenamiento funcional y cross training en Rafelbunyol: energía, pero ordenada.</p><ul class="pj-tech" aria-label="Tecnologías"><li>Duda</li><li>Componentes personalizados</li><li>Diseño responsive</li><li>SEO</li><li>IA generativa</li><li>Salesforce</li></ul>
-<dl class="pj-meta"><div><dt>Empresa</dt><dd>beedigital</dd></div><div><dt>Rol</dt><dd>Diseñadora web y maquetadora</dd></div><div><dt>Sector</dt><dd>Fitness, Valencia</dd></div></dl>
+</div>
+</article>
+<article class="pj light" id="proyecto-onebox-training">
+<div class="wrap">
+<div class="pj-num" aria-hidden="true">06</div>
+<div class="pj-head"><p class="mono pj-tag ux">Diseño UI/UX</p><h3>oneboxtraining.es</h3><p class="pj-title">Convertir sin perder personalidad</p></div>
+<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">oneboxtraining.es</em></div><div class="pj-view" tabindex="0" aria-label="Web de OneBox Training en escritorio, desplazable"><img src="assets/img/onebox-training-en-escritorio.jpg" alt="Web de OneBox Training en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de OneBox Training en móvil, desplazable"><img src="assets/img/onebox-training-en-movil.jpg" alt="Web de OneBox Training en móvil"></div></div>
+<div class="pj-txt"><p class="pj-sum">Box de entrenamiento funcional y cross training en Rafelbunyol: energía, pero ordenada.</p><ul class="pj-tech mono" aria-label="Tecnologías"><li>Duda</li><li>Componentes personalizados</li><li>Diseño responsive</li><li>SEO</li><li>IA generativa</li><li>Salesforce</li></ul>
+<dl class="pj-meta"><div><dt class="mono">Empresa</dt><dd>beedigital</dd></div><div><dt class="mono">Rol</dt><dd>Diseñadora web y maquetadora</dd></div><div><dt class="mono">Sector</dt><dd>Fitness, Valencia</dd></div></dl>
 <details class="pj-more"><summary>Qué hice</summary><ul><li>Servicios que se entienden rápido: funcional, cross e híbrido/DEKA.</li><li>Jerarquía centrada en qué es, para quién y cómo empezar.</li><li>Experiencia responsive cuidando el móvil.</li><li>CTAs claros sin saturar.</li></ul></details>
 <a class="pj-link" href="https://oneboxtraining.es" target="_blank" rel="noopener">Visitar la web<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-</article><article class="pj flip" id="proyecto-bella-machina">
-<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em>bellamachina.es</em></div><div class="pj-view" tabindex="0" aria-label="Web de Bella Machina en escritorio, desplazable"><img src="assets/img/bella-machina-en-escritorio.jpg" alt="Web de Bella Machina en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Bella Machina en móvil, desplazable"><img src="assets/img/bella-machina-en-movil.jpg" alt="Web de Bella Machina en móvil"></div></div>
-<div class="pj-txt"><p class="pj-tag">Desarrollo Front-End</p><h3 class="d">bellamachina.es</h3><p class="pj-title">Experiencia premium en coches de ocasión</p><p class="pj-sum">Más de 30 años de experiencia, venta online y entrega a domicilio en toda España.</p><ul class="pj-tech" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>SASS</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Twig</li><li>Phalcon</li><li>SQL</li><li>Git</li></ul>
-<dl class="pj-meta"><div><dt>Empresa</dt><dd>inventario.pro</dd></div><div><dt>Rol</dt><dd>Desarrolladora web y maquetadora</dd></div><div><dt>Sector</dt><dd>Automoción, Madrid</dd></div></dl>
+</div>
+</article>
+<article class="pj" id="proyecto-bella-machina">
+<div class="wrap">
+<div class="pj-num" aria-hidden="true">07</div>
+<div class="pj-head"><p class="mono pj-tag">Desarrollo Front-End</p><h3>bellamachina.es</h3><p class="pj-title">Experiencia premium en coches de ocasión</p></div>
+<div class="pj-media"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><span></span><span></span><span></span><em class="mono">bellamachina.es</em></div><div class="pj-view" tabindex="0" aria-label="Web de Bella Machina en escritorio, desplazable"><img src="assets/img/bella-machina-en-escritorio.jpg" alt="Web de Bella Machina en escritorio"></div></div><div class="pj-phone" tabindex="0" aria-label="Web de Bella Machina en móvil, desplazable"><img src="assets/img/bella-machina-en-movil.jpg" alt="Web de Bella Machina en móvil"></div></div>
+<div class="pj-txt"><p class="pj-sum">Más de 30 años de experiencia, venta online y entrega a domicilio en toda España.</p><ul class="pj-tech mono" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>SASS</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Twig</li><li>Phalcon</li><li>SQL</li><li>Git</li></ul>
+<dl class="pj-meta"><div><dt class="mono">Empresa</dt><dd>inventario.pro</dd></div><div><dt class="mono">Rol</dt><dd>Desarrolladora web y maquetadora</dd></div><div><dt class="mono">Sector</dt><dd>Automoción, Madrid</dd></div></dl>
 <details class="pj-more"><summary>Qué hice</summary><ul><li>Interfaces de catálogo con filtros y stock claros.</li><li>Optimización para quien compara desde el móvil.</li><li>Elementos visuales que destacan oferta, precio y beneficios.</li></ul></details>
 <a class="pj-link" href="https://bellamachina.es" target="_blank" rel="noopener">Visitar la web<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+</div>
 </article>
-    </div>
   </section>
   <section class="band">
     <div class="wrap">
-      <h2 class="d">¿Construimos el siguiente?</h2>
+      <h2>¿Construimos el siguiente?</h2>
       <a class="btn btn-white" href="mailto:nuriaruizfont@gmail.com">nuriaruizfont@gmail.com</a>
     </div>
   </section>
@@ -224,14 +468,18 @@
 
 <!-- ================= CURRÍCULUM ================= -->
 <section class="page" id="p-curriculum">
-  <div class="wrap cv-intro">
-    <div class="cv-photo"><img src="assets/img/nuria-ruiz.jpg" alt="Retrato de Núria Ruiz"><span class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-    <div>
-      <h1 class="d">Núria Ruiz Font</h1>
-      <p class="cv-role">Desarrolladora web, UI/UX</p>
+  <div class="hero cv-intro">
+    <div class="photo">
+      <img src="assets/img/nuria-ruiz-grande.jpg" alt="Retrato de Núria Ruiz" width="800" height="800">
+      <span class="vertical" aria-hidden="true">UI Developer</span>
+    </div>
+    <div class="hero-type">
+      <h1><span class="word">Núria</span> <span class="word accent glitch loop" data-text="Ruiz Font">Ruiz Font</span></h1>
+      <div class="word ghost cut" aria-hidden="true"><span>Ruiz Font</span></div>
+      <p class="cv-role shout">Desarrolladora web, UI/UX</p>
       <p class="cv-bio">Desarrolladora web y diseñadora UX/UI con experiencia en la creación de aplicaciones y sitios web modernos, accesibles y orientados a conversión. Especializada en frontend, maquetación responsive y diseño centrado en el usuario.</p>
       <p class="cv-bio2">He trabajado en entornos ágiles con clientes reales, en proyectos end-to-end: desde la conceptualización en Figma hasta la implementación final. Perfil híbrido técnico–creativo con fuerte orientación a producto, experiencia de usuario y optimización SEO.</p>
-      <div class="ctas" style="margin-top:0">
+      <div class="ctas">
         <a class="btn btn-primary" href="assets/cv/Nuria-Ruiz-Font-CV.pdf" download>Descargar CV (PDF)</a>
         <a class="btn btn-ghost" href="mailto:nuriaruizfont@gmail.com">Escribirme</a>
       </div>
@@ -240,13 +488,13 @@
 
   <section class="light sec">
     <div class="wrap cv-sec">
-      <h2 class="d h2"><span class="glitch" data-text="Experiencia">Experiencia</span></h2>
+      <h2 class="h2">Experiencia</h2>
       <div>
-        <div class="job"><div><p class="when d">04/2026 – actualidad</p><p class="org">Nuclio Digital School</p><p class="pos">Desarrolladora web y diseñadora UI/UX</p><p class="loc">Presencial, Barcelona</p></div>
-          <ul><li>Migración de la web de nuclio.school de WordPress a Astro: código 100% a medida, Vite, Git y despliegue en Vercel.</li><li>Diseño y prototipado de interfaces web en Figma.</li><li>Mantenimiento y desarrollo de sitios en WordPress con WPBakery y Elementor Pro, incluyendo plugins personalizados.</li><li>Desarrollo de landing pages con React y despliegue en Vercel.</li><li>Gestión de HubSpot para contenidos, formularios y captación de leads.</li></ul></div>
-        <div class="job"><div><p class="when d">10/2025 – 04/2026</p><p class="org">beedigital</p><p class="pos">Diseñadora web y maquetadora</p><p class="loc">Remoto, España</p></div>
+        <div class="job"><div><p class="when mono">04/2026 – actualidad</p><p class="org">Nuclio Digital School</p><p class="pos">Desarrolladora web y diseñadora UI/UX</p><p class="loc">Presencial, Barcelona</p></div>
+          <ul><li>Migración de la web de nuclio.school de WordPress a Astro: código 100% a medida, Vite, Git y despliegue en Vercel.</li><li>Diseño y prototipado de interfaces web en Figma.</li><li>Diseño y maquetación de mailings.</li><li>Desarrollo con IA (Claude).</li><li>Mantenimiento y desarrollo de sitios en WordPress con WPBakery y Elementor Pro, incluyendo plugins personalizados.</li><li>Desarrollo de landing pages con React y despliegue en Vercel.</li><li>Gestión de HubSpot para contenidos, formularios y captación de leads.</li></ul></div>
+        <div class="job"><div><p class="when mono">10/2025 – 04/2026</p><p class="org">beedigital</p><p class="pos">Diseñadora web y maquetadora</p><p class="loc">Remoto, España</p></div>
           <ul><li>Diseño y maquetación de webs y componentes personalizados en Duda.</li><li>Sitios modernos, responsive y optimizados para SEO.</li><li>Contenidos con IA orientados a posicionamiento y conversión.</li><li>Cartera propia de clientes y proyectos end-to-end.</li><li>Seguimiento de proyectos con Salesforce.</li></ul></div>
-        <div class="job"><div><p class="when d">06/2024 – 08/2025</p><p class="org">inventario.pro</p><p class="pos">Desarrolladora web y maquetadora</p><p class="loc">Remoto, Barcelona</p></div>
+        <div class="job"><div><p class="when mono">06/2024 – 08/2025</p><p class="org">inventario.pro</p><p class="pos">Desarrolladora web y maquetadora</p><p class="loc">Remoto, Barcelona</p></div>
           <ul><li>Desarrollo web con HTML, CSS, JavaScript, jQuery, SASS y Bootstrap.</li><li>Vistas y funcionalidades con Twig y Phalcon.</li><li>Control de versiones con Git y trabajo colaborativo.</li><li>Gestión de datos con SQL.</li></ul></div>
       </div>
     </div>
@@ -254,35 +502,35 @@
 
   <section class="fog sec">
     <div class="wrap cv-sec">
-      <h2 class="d h2"><span class="glitch" data-text="Formación">Formación</span></h2>
+      <h2 class="h2">Formación</h2>
       <div>
-        <div class="job"><div><p class="when d">2025 – 2026</p><p class="org">Máster en UX UI: Diseño web y app</p><p class="pos">Nuclio Digital School, nota 8</p></div>
+        <div class="job"><div><p class="when mono">2025 – 2026</p><p class="org">Máster en UX UI: Diseño web y app</p><p class="pos">Nuclio Digital School, nota 8</p></div>
           <p>UX Research, Design Thinking y Product Strategy. Prototipado avanzado con Figma, user testing y validación de producto, e IAs generativas para la creación de contenido.</p></div>
-        <div class="job"><div><p class="when d">2022 – 2024</p><p class="org">Desarrollo de Aplicaciones Web (DAW)</p><p class="pos">Escola Pia Santa Anna, nota 8</p></div>
-          <div><p style="margin:0 0 12px;color:#2B2B2B">Frontend y backend, bases de datos, diseño de interfaces y despliegue en servidores.</p><p style="margin:0;color:#2B2B2B"><strong>Erasmus+ en Leeuwarden, Países Bajos</strong> (11/2023 – 05/2024): desarrollo web con WordPress, prototipado en Figma y coordinación cliente-equipo.</p></div></div>
+        <div class="job"><div><p class="when mono">2022 – 2024</p><p class="org">Desarrollo de Aplicaciones Web (DAW)</p><p class="pos">Escola Pia Santa Anna, nota 8</p></div>
+          <div><p>Frontend y backend, bases de datos, diseño de interfaces y despliegue en servidores.</p><p><strong>Erasmus+ en Leeuwarden, Países Bajos</strong> (11/2023 – 05/2024): desarrollo web con WordPress, prototipado en Figma y coordinación cliente-equipo.</p></div></div>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap cv-sec">
-      <h2 class="d h2"><span class="glitch" data-text="Tecnologías">Tecnologías</span></h2>
+      <h2 class="h2">Tecnologías</h2>
       <div class="stack">
-        <div class="row"><p>Frontend y frameworks</p><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript (ES6+)</span><span>React</span><span>Astro</span><span>jQuery</span><span>SASS</span><span>Bootstrap</span></div></div>
-        <div class="row"><p>Backend y frameworks</p><div class="chips"><span>PHP (Phalcon)</span><span>Java</span><span>SQL</span></div></div>
-        <div class="row"><p>CMS y plataformas</p><div class="chips"><span>WordPress (WPBakery, Elementor)</span><span>Duda</span></div></div>
-        <div class="row"><p>Herramientas y despliegue</p><div class="chips"><span>Git</span><span>Vite</span><span>Vercel</span></div></div>
-        <div class="row"><p>Datos</p><div class="chips"><span>JSON</span><span>TOON</span></div></div>
-        <div class="row"><p>Diseño y UX</p><div class="chips"><span>Figma</span><span>Canva</span></div></div>
-        <div class="row"><p>Marketing y CRM</p><div class="chips"><span>HubSpot</span><span>Salesforce</span></div></div>
+        <div class="row"><p>Frontend y frameworks</p><div class="chips mono"><span>HTML5</span><span>CSS3</span><span>JavaScript (ES6+)</span><span>React</span><span>Astro</span><span>jQuery</span><span>SASS</span><span>Bootstrap</span></div></div>
+        <div class="row"><p>Backend y frameworks</p><div class="chips mono"><span>PHP (Phalcon)</span><span>Java</span><span>SQL</span></div></div>
+        <div class="row"><p>CMS y plataformas</p><div class="chips mono"><span>WordPress (WPBakery, Elementor)</span><span>Duda</span></div></div>
+        <div class="row"><p>Herramientas y despliegue</p><div class="chips mono"><span>Git</span><span>Vite</span><span>Vercel</span></div></div>
+        <div class="row"><p>Datos</p><div class="chips mono"><span>JSON</span><span>TOON</span></div></div>
+        <div class="row"><p>Diseño y UX</p><div class="chips mono"><span>Figma</span><span>Canva</span></div></div>
+        <div class="row"><p>Marketing y CRM</p><div class="chips mono"><span>HubSpot</span><span>Salesforce</span></div></div>
       </div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <h2 class="d">Hablemos.</h2>
-      <div class="ctas" style="margin-top:0">
+      <h2>Hablemos.</h2>
+      <div class="ctas">
         <a class="btn btn-white" href="mailto:nuriaruizfont@gmail.com">nuriaruizfont@gmail.com</a>
         <a class="btn btn-ghost" href="assets/cv/Nuria-Ruiz-Font-CV.pdf" download>Descargar CV (PDF)</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/nuriaruizfont/" target="_blank" rel="noopener">LinkedIn</a>
@@ -292,6 +540,6 @@
 </section>
 </main>
 
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=7" defer></script>
 </body>
 </html>
