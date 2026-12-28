@@ -49,6 +49,15 @@ main:focus{outline:0}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 
+/* Piezas del banner de LinkedIn: cuadrícula, ajedrezado y asterisco */
+.grid{--grid:var(--line-dark);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.checks{--cell:54px;height:calc(var(--cell)*1.5);background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/calc(var(--cell)*2) 100%}
+.to-light{color:var(--white)}
+.to-purple{color:var(--purple)}
+.burst{display:block;overflow:visible}
+.word{position:relative}
+.word-burst{position:absolute;right:0;top:50%;width:1.1em;height:1.1em;margin-top:-.55em;color:var(--neon)}
+
 /* Foto en duotono con trama de puntos */
 .photo{position:relative;overflow:hidden;background:var(--neon)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(1) contrast(1.35) brightness(1.1);mix-blend-mode:multiply}
@@ -96,7 +105,8 @@ main:focus{outline:0}
 /* ---------- Lo que hago ---------- */
 .services{padding-block:64px 80px;overflow:hidden}
 .note{position:relative;display:inline-block;margin:-10px 0 0 8px;padding:6px 18px;background:var(--white);color:var(--black);font-size:clamp(24px,3.4vw,56px);transform:rotate(-5deg);box-shadow:6px 6px 0 var(--purple)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:24px;border-top:3px solid var(--white)}
+.services-checks{float:right;width:324px;margin-top:20px;color:var(--neon)}
+.three{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:24px;border-top:3px solid var(--white)}
 .three h3{margin:0 0 8px;font-size:32px;line-height:1.15}
 .three p{max-width:38ch;color:var(--muted)}
 
@@ -155,7 +165,9 @@ main:focus{outline:0}
 .ascii pre{grid-area:1/1;font:inherit;font-variant-ligatures:none}
 .robot{margin:0;color:var(--accent);translate:calc(var(--gap-x,0)*-1vw) 0}
 .human{margin:calc(21*1.076em) 0 0 181ch;color:var(--lilac);translate:calc(var(--gap-x,0)*1vw) 0}
-.contact{background:var(--purple);padding:80px 0 28px;overflow:hidden}
+.contact{--grid:rgba(255,253,246,.13);position:relative;background-color:var(--purple);padding:80px 0 28px;overflow:hidden}
+.contact .wrap{position:relative}
+.contact-burst{position:absolute;right:-5vw;top:56px;width:24vw;height:24vw;color:var(--accent)}
 .contact .shout{font-size:clamp(30px,4.6vw,80px);color:var(--accent)}
 .big{font-size:19vw;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 .mail{font-family:var(--display);font-size:clamp(34px,5.6vw,96px);line-height:1.15;text-transform:uppercase;text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:.12em}
@@ -274,6 +286,7 @@ main:focus{outline:0}
 .cv-intro{min-height:0}
 .cv-intro .photo{order:2;min-height:620px}
 .cv-intro .word{font-size:clamp(68px,11.5vw,210px)}
+.cv-intro .word-burst{width:.95em;height:.95em;margin-top:-.5em}
 .cv-role{margin:28px 0 20px;color:var(--lilac);font-size:clamp(26px,2.6vw,42px)}
 .cv-bio{max-width:62ch;margin-bottom:14px;font-size:19px}
 .cv-bio2{max-width:62ch;margin-bottom:28px;color:var(--muted)}
@@ -347,7 +360,7 @@ main:focus{outline:0}
 @keyframes glitch-b-loop{0%{opacity:.8;clip-path:inset(70% 0 18% 0);transform:translate(.018em,0)}1.2%{opacity:.8;clip-path:inset(30% 0 60% 0);transform:translate(-.014em,0)}2.4%{opacity:.8;clip-path:inset(54% 0 38% 0);transform:translate(.01em,0)}3.6%,100%{opacity:0}}
 
 /* Cortina al cambiar de página */
-.curtain{position:fixed;inset:0 0 -20px;z-index:40;pointer-events:none;background:var(--purple);border-bottom:20px solid var(--accent);visibility:hidden}
+.curtain{position:fixed;inset:0 0 -80px;z-index:40;pointer-events:none;background:conic-gradient(var(--accent) 25%,transparent 0 50%,var(--accent) 0 75%,transparent 0) 0 100%/108px 80px repeat-x,linear-gradient(var(--purple),var(--purple)) 0 0/100% calc(100% - 80px) no-repeat;visibility:hidden}
 .curtain.go{animation:curtain .6s cubic-bezier(.7,0,.2,1) .06s both}
 @keyframes curtain{from{visibility:visible;transform:none}to{visibility:visible;transform:translateY(-100%)}}
 
@@ -410,6 +423,8 @@ main:focus{outline:0}
   .how .photo{min-height:220px}
   .kw{gap:6px}
   .key{width:min(42px,10.4vw);height:46px;font-size:18px;border-radius:6px}
+  .checks{--cell:32px}
+  .grid{background-size:32px 32px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps li:nth-child(2){border-right:0}
   .nx-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -443,6 +458,7 @@ main:focus{outline:0}
   .card h3{font-size:28px}
 }
 @media (max-width:600px){
+  .services-checks{float:none;width:192px;margin:28px 0 0 auto}
   .steps h3{font-size:7.2vw}
   .steps li{padding-right:0}
   .nx-facts dd{font-size:5.2vw}

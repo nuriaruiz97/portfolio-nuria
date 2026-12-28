@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Burst } from './Banner.jsx';
 import { useMotion } from '../hooks/useMotion.js';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
 
@@ -28,7 +29,7 @@ export default function Ticker() {
         {[...WORDS, ...WORDS].map((word, i) => (
           <span key={i}>
             {word}
-            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z" /></svg>
+            <Burst />
           </span>
         ))}
       </div>

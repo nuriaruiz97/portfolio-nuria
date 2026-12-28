@@ -3,6 +3,7 @@ import Photo from '../components/Photo.jsx';
 import Ticker from '../components/Ticker.jsx';
 import Hands from '../components/Hands.jsx';
 import Migration from '../components/Migration.jsx';
+import { Burst, Checks } from '../components/Banner.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { CvButton, external } from '../components/Links.jsx';
 import { useDrift } from '../hooks/useDrift.js';
@@ -19,8 +20,10 @@ export default function Inicio() {
       <Statement />
       <Services />
       <Work />
+      <Checks className="to-light" />
       <HowIWork />
       <Hands />
+      <Checks className="to-purple" />
       <Contact />
     </>
   );
@@ -29,12 +32,12 @@ export default function Inicio() {
 function Hero() {
   return (
     <div className="hero">
-      <div className="hero-type">
+      <div className="hero-type grid">
         <Reveal as="p" className="hello mono"><span aria-hidden="true">&gt;_</span> Hola mundo, soy Núria Ruiz</Reveal>
         <Ghost size="word" bottom reveal>diseñadora.</Ghost>
         <h1>
           <Reveal as="span" effect="mask" className="pre">Pienso como</Reveal>{' '}
-          <Reveal as="span" effect="mask" className="word">diseñadora.</Reveal>{' '}
+          <Reveal as="span" effect="mask" className="word">diseñadora.<Burst spin className="word-burst" /></Reveal>{' '}
           <Reveal as="span" effect="mask" className="pre">Construyo como</Reveal>{' '}
           <Glitch as="span" className="word accent" text="programadora." loop />
         </h1>
@@ -73,6 +76,7 @@ function Services() {
       <div className="wrap">
         <Reveal as="h2" effect="mask" className="giant">Lo que <span className="accent">hago</span></Reveal>
         <Reveal as="span" effect="stamp" className="shout note" aria-hidden="true">del prototipo al código</Reveal>
+        <Reveal effect="wipe" className="services-checks"><Checks /></Reveal>
         <div className="three">
           {services.map(({ title, text }) => (
             <Reveal key={title}><h3>{title}</h3><p>{text}</p></Reveal>
@@ -156,7 +160,8 @@ function HowIWork() {
 function Contact() {
   const [user, domain] = EMAIL.split('@');
   return (
-    <section className="contact" id="contacto">
+    <section className="contact grid" id="contacto">
+      <Burst spin className="contact-burst" />
       <div className="wrap">
         <Reveal as="p" effect="mask" className="shout">¿Tienes un proyecto en mente?</Reveal>
         <Glitch as="h2" className="big" text="Hablemos." />
