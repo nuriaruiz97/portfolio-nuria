@@ -234,8 +234,7 @@ main:focus{outline:0}
 .rd-new .pj-phone{box-shadow:8px 8px 0 var(--purple)}
 .rd-cap{grid-column:1/-1;margin-top:22px;font-weight:500}
 .rd-list{list-style:none;margin-bottom:32px;border-top:3px solid var(--black)}
-.rd-list li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
-.rd-list .mono{color:var(--purple);font-weight:700}
+.rd-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
 
 /* Fichas de proyecto */
 .pj-list{padding-top:72px}
