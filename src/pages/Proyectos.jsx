@@ -69,7 +69,7 @@ function Project({ number, light, slug, name, tag, design, title, site, domain, 
             <summary>{t.projects.whatIDid}</summary>
             <ul>{tasks.map((task) => <li key={task}>{task}</li>)}</ul>
           </Reveal>
-          <VisitLink href={url}>{t.projects.visit}</VisitLink>
+          {url && <VisitLink href={url}>{t.projects.visit}</VisitLink>}
         </div>
       </div>
     </article>
