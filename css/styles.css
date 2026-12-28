@@ -96,8 +96,7 @@ main:focus{outline:0}
 .services{padding-block:64px 80px;overflow:hidden}
 .note{position:relative;display:inline-block;margin:-10px 0 0 8px;padding:6px 18px;background:#fff;color:#000;font-size:clamp(24px,3.4vw,56px);transform:rotate(-5deg);box-shadow:6px 6px 0 var(--purple)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:24px;border-top:3px solid #fff}
-.three .mono{color:var(--acid)}
-.three h3{margin:10px 0 8px;font-size:32px;line-height:1.15}
+.three h3{margin:0 0 8px;font-size:32px;line-height:1.15}
 .three p{max-width:38ch;color:var(--muted)}
 
 /* ---------- Proyectos destacados ---------- */
