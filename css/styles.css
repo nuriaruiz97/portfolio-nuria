@@ -133,10 +133,6 @@ main:focus{outline:0}
 .rows a:is(:hover,:focus-visible) :is(.desc,.kind){color:#000}
 .rows a:is(:hover,:focus-visible) .thumb{border-color:#000}
 
-/* ---------- Repetición ---------- */
-.repeat{padding:56px var(--gap);overflow:hidden}
-.repeat .cut{height:.4em}
-
 /* ---------- Cómo trabajo ---------- */
 .how{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);margin-bottom:56px}
 .how .photo{min-height:280px}
