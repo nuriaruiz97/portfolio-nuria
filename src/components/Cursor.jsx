@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMotion, useMouse } from '../hooks/useMotion.js';
+import { useText } from '../texts/index.js';
 
-// Qué enseña el aro según lo que hay debajo; gana la primera coincidencia
+// Qué enseña el aro según lo que hay debajo (el texto, en `cursor`); gana la primera coincidencia
 const STATES = [
-  ['.pj-view, .pj-phone', 'is-label', 'Scroll'],
-  ['.hx, .card', 'is-label', 'Ver'],
+  ['.pj-view, .pj-phone', 'is-label', 'scroll'],
+  ['.hx, .card', 'is-label', 'view'],
   ['.btn, .pj-link', 'is-link is-btn'],
   ['a, button, summary', 'is-link'],
 ];
@@ -18,11 +19,12 @@ export default function Cursor() {
 }
 
 function CursorDot() {
+  const t = useText();
   const dot = useRef(null);
   const ring = useRef(null);
   const [state, setState] = useState(NONE);
   const [down, setDown] = useState(false);
-  const [, kind, label = ''] = state;
+  const [, kind, label] = state;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -62,7 +64,7 @@ function CursorDot() {
     <>
       <div ref={dot} className="cur-dot" aria-hidden="true" />
       <div ref={ring} className={['cur-ring', kind, down && 'is-down'].filter(Boolean).join(' ')} aria-hidden="true">
-        <span>{label}</span>
+        <span>{t.cursor[label]}</span>
       </div>
     </>
   );

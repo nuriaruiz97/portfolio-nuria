@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · Núria Ruiz</title>
+<script>
+  /* "/curriculum/" lleva a "/curriculum" */
+  var path = location.pathname.replace(/\/+$/, "");
+  if (path && path !== location.pathname) location.replace(path + location.search + location.hash);
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;background:#5B2A7A;color:#FFFDF6;font:18px/1.5 system-ui,sans-serif}
+  h1{margin:0;font:400 min(40vw,280px)/1 Impact,sans-serif;color:#FFD95A}
+  p{margin:0}
+  a{color:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<h1>404</h1>
+<p lang="es">Esta página no existe. <a href="/">Ir al inicio</a></p>
+<p lang="ca">Aquesta pàgina no existeix. <a href="/ca/">Ves a l’inici</a></p>
+<p lang="en">This page doesn’t exist. <a href="/en/">Go to the home page</a></p>
+</body>
+</html>

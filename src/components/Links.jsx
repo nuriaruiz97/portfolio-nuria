@@ -1,5 +1,6 @@
 import Reveal from './Reveal.jsx';
 import { CV, EMAIL } from '../data/contact.js';
+import { useText } from '../texts/index.js';
 
 export const external = { target: '_blank', rel: 'noopener' };
 
@@ -20,6 +21,7 @@ export function MailButton({ as: Tag = 'a', look = 'white', children = EMAIL }) 
 }
 
 export function CvButton({ as: Tag = 'a', look = 'ghost' }) {
+  const t = useText();
   const props = Tag === Reveal ? { as: 'a' } : {};
-  return <Tag {...props} className={`btn btn-${look}`} href={CV} download>Descargar CV (PDF)</Tag>;
+  return <Tag {...props} className={`btn btn-${look}`} href={CV[t.lang]} download>{t.downloadCv}</Tag>;
 }

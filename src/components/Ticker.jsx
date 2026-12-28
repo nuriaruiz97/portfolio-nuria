@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react';
 import { Burst } from './Banner.jsx';
 import { useMotion } from '../hooks/useMotion.js';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
-
-const WORDS = ['UI Developer', 'Frontend', 'UX/UI Design', 'Figma → código', 'Astro', 'React', 'Accesibilidad', 'SEO técnico', 'Pixel perfect'];
+import { useText } from '../texts/index.js';
 
 // Cinta de palabras: se acelera al hacer scroll. Va repetida para que el bucle no se note
 export default function Ticker() {
+  const { ticker } = useText().home;
   const ref = useRef(null);
   const lastY = useRef(0);
   const timer = useRef(0);
@@ -26,7 +26,7 @@ export default function Ticker() {
   return (
     <div className="ticker" aria-hidden="true">
       <div className="ticker-track" ref={ref}>
-        {[...WORDS, ...WORDS].map((word, i) => (
+        {[...ticker, ...ticker].map((word, i) => (
           <span key={i}>
             {word}
             <Burst />

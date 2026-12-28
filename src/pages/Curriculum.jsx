@@ -4,33 +4,36 @@ import { Burst, Checks } from '../components/Banner.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { CvButton, MailButton, external } from '../components/Links.jsx';
 import { LINKEDIN } from '../data/contact.js';
-import { jobs, stack } from '../data/cv.js';
+import { stack } from '../data/stack.js';
+import { useText } from '../texts/index.js';
 
 export default function Curriculum() {
+  const t = useText();
+  const { cv } = t;
   return (
     <>
       <div className="hero cv-intro">
-        <Photo src="assets/img/nuria-ruiz-grande.jpg" alt="Retrato de Núria Ruiz" width="800" height="800" caption="UI Developer" />
+        <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
         <div className="hero-type grid">
           <h1>
             <Reveal as="span" effect="mask" className="word">Núria<Burst spin className="word-burst" /></Reveal>{' '}
             <Glitch as="span" className="word accent" text="Ruiz Font" loop />
           </h1>
           <Ghost size="word" reveal>Ruiz Font</Ghost>
-          <Reveal as="p" effect="mask" className="cv-role shout">Desarrolladora web, UI/UX</Reveal>
-          <Reveal as="p" className="cv-bio">Desarrolladora web y diseñadora UX/UI con experiencia en la creación de aplicaciones y sitios web modernos, accesibles y orientados a conversión. Especializada en frontend, maquetación responsive y diseño centrado en el usuario.</Reveal>
-          <Reveal as="p" className="cv-bio2">He trabajado en entornos ágiles con clientes reales, en proyectos end-to-end: desde la conceptualización en Figma hasta la implementación final. Perfil híbrido técnico–creativo con fuerte orientación a producto, experiencia de usuario y optimización SEO.</Reveal>
+          <Reveal as="p" effect="mask" className="cv-role shout">{cv.role}</Reveal>
+          <Reveal as="p" className="cv-bio">{cv.bio}</Reveal>
+          <Reveal as="p" className="cv-bio2">{cv.bio2}</Reveal>
           <Reveal className="ctas">
             <CvButton look="primary" />
-            <MailButton look="ghost">Escribirme</MailButton>
+            <MailButton look="ghost">{cv.write}</MailButton>
           </Reveal>
         </div>
       </div>
 
       <Checks className="to-light" />
-      <Section title="Experiencia" tone="light">
+      <Section title={cv.experience} tone="light">
         <div>
-          {jobs.map(({ tasks, ...job }) => (
+          {cv.jobs.map(({ tasks, ...job }) => (
             <Entry key={job.org} {...job}>
               <ul>{tasks.map((task) => <li key={task}>{task}</li>)}</ul>
             </Entry>
@@ -38,25 +41,25 @@ export default function Curriculum() {
         </div>
       </Section>
 
-      <Section title="Formación" tone="fog">
+      <Section title={cv.education} tone="fog">
         <div>
-          <Entry when="2025 – 2026" org="Máster en UX UI: Diseño web y app" position="Nuclio Digital School, nota 8">
-            <p>UX Research, Design Thinking y Product Strategy. Prototipado avanzado con Figma, user testing y validación de producto, e IAs generativas para la creación de contenido.</p>
+          <Entry when="2025 – 2026" org={cv.master.name} position={cv.master.school}>
+            <p>{cv.master.text}</p>
           </Entry>
-          <Entry when="2022 – 2024" org="Desarrollo de Aplicaciones Web (DAW)" position="Escola Pia Santa Anna, nota 8">
+          <Entry when="2022 – 2024" org={cv.daw.name} position={cv.daw.school}>
             <div>
-              <p>Frontend y backend, bases de datos, diseño de interfaces y despliegue en servidores.</p>
-              <p><strong>Erasmus+ en Leeuwarden, Países Bajos</strong> (11/2023 – 05/2024): desarrollo web con WordPress, prototipado en Figma y coordinación cliente-equipo.</p>
+              <p>{cv.daw.text}</p>
+              <p><strong>{cv.daw.erasmus}</strong> {cv.daw.erasmusText}</p>
             </div>
           </Entry>
         </div>
       </Section>
 
-      <Section title="Tecnologías">
+      <Section title={cv.technologies}>
         <div className="stack">
-          {stack.map(({ area, items }) => (
-            <Reveal key={area} className="row">
-              <p>{area}</p>
+          {stack.map((items, i) => (
+            <Reveal key={cv.areas[i]} className="row">
+              <p>{cv.areas[i]}</p>
               <div className="chips mono">{items.map((item) => <span key={item}>{item}</span>)}</div>
             </Reveal>
           ))}
@@ -65,7 +68,7 @@ export default function Curriculum() {
 
       <section className="band">
         <div className="wrap">
-          <Reveal as="h2" effect="mask">Hablemos.</Reveal>
+          <Reveal as="h2" effect="mask">{t.letsTalk}</Reveal>
           <div className="ctas">
             <MailButton as={Reveal} />
             <CvButton as={Reveal} />

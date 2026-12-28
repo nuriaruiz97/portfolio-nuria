@@ -17,7 +17,6 @@ export function Glitch({ text, loop, className = '', children = text, ...props }
 export function Ghost({ size, bottom, reveal, children }) {
   const ref = useRef(null);
   useScrollFrame(() => {
-    if (!ref.current.offsetParent) return;
     const x = -Math.min(window.scrollY, window.innerHeight) * 0.18;
     ref.current.style.setProperty('--px', `${x.toFixed(1)}px`);
   }, useMotion());

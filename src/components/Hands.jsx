@@ -1,7 +1,6 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import robot from '../data/mano-robot.txt?raw';
 import human from '../data/mano-humana.txt?raw';
-import { PageContext } from './Page.jsx';
 import { useMotion } from '../hooks/useMotion.js';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
 
@@ -16,12 +15,9 @@ const scramble = (text, step) =>
 // Mano robótica y mano humana en ASCII: se descifran al aparecer (y al pasar el ratón) y se acercan al bajar
 export default function Hands() {
   const ref = useRef(null);
-  const active = useContext(PageContext);
   const motion = useMotion();
   const [step, setStep] = useState(STEPS); // STEPS = descifradas
   const [decoded, setDecoded] = useState(false);
-
-  if (decoded && !active) setDecoded(false); // se descifran en cada visita
 
   const decode = () => setStep((now) => (now < STEPS ? now : 1));
 
@@ -41,7 +37,7 @@ export default function Hands() {
       setDecoded(true);
       decode();
     }
-  }, motion && active);
+  }, motion);
 
   return (
     <div className="hands" aria-hidden="true" ref={ref} onMouseEnter={motion ? decode : undefined}>
