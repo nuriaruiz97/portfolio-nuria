@@ -299,6 +299,58 @@ main:focus{outline:0}
 .cur-ring.is-down{width:28px;height:28px}
 .cur-hidden .cur-dot,.cur-hidden .cur-ring{opacity:0}
 
+/* ---------- Movimiento ----------
+   JS añade .anim (salvo con "reducir movimiento"); sin ella todo se ve quieto y completo */
+.anim{--e:cubic-bezier(.16,1,.3,1)}
+.anim .rv:not(.in){opacity:0}
+.anim .rv.in{animation:rise .7s var(--e) var(--d,0ms) backwards}
+.anim .rv-t.in{animation-name:mask}
+.anim .rv-w.in{animation:wipe .8s var(--e) var(--d,0ms) backwards}
+.anim .rv-s.in{animation:stamp .4s cubic-bezier(.3,0,.2,1) var(--d,0ms) backwards}
+.anim .rv-k.in{animation:key .45s steps(6) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}}
+@keyframes mask{from{clip-path:inset(-.3em -1em 100% -1em);transform:translateY(.7em)}to{clip-path:inset(-.3em -1em -.3em -1em);transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -14px -14px 0)}}
+@keyframes stamp{from{opacity:0;scale:1.7;rotate:6deg}60%{opacity:1;scale:.95}}
+@keyframes key{0%{opacity:0;transform:translateY(-26px)}60%{opacity:1;transform:translateY(6px)}}
+.anim .hx-mig span:first-child,.anim .nx-mig span:first-child{animation:strike .5s steps(1) both paused}
+.anim .in .hx-mig span:first-child,.anim .hx-mig.in span:first-child,.anim .nx-mig.in span:first-child{animation-play-state:running;animation-delay:.5s}
+@keyframes strike{from{text-decoration-color:transparent;color:#fff}}
+.anim .photo img,.anim .statement img{scale:1.14;translate:0 var(--py,0)}
+.anim .ghost>span{display:block;translate:var(--px,0) 0}
+
+/* Cortina al cambiar de página */
+.curtain{position:fixed;inset:0 0 -20px;z-index:40;pointer-events:none;background:var(--purple);border-bottom:20px solid var(--acid);visibility:hidden}
+.curtain.go{animation:curtain .6s cubic-bezier(.7,0,.2,1) .06s both}
+@keyframes curtain{from{visibility:visible;transform:none}to{visibility:visible;transform:translateY(-100%)}}
+
+/* Respuestas al ratón */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn,.pj-link{transition:translate .15s,box-shadow .15s}
+  .btn:hover,.pj-link:hover{translate:-4px -4px;box-shadow:6px 6px 0 var(--purple)}
+  .band .btn:hover,.nx .btn:hover,.light .pj-link:hover{box-shadow:6px 6px 0 #000}
+  .btn:active,.pj-link:active{translate:0 0;box-shadow:none}
+  .rows a{background:linear-gradient(var(--acid),var(--acid)) no-repeat 0 0/0 100%;transition:background-size .3s cubic-bezier(.16,1,.3,1),color .15s}
+  .rows a:hover,.rows a:focus-visible{background:linear-gradient(var(--acid),var(--acid)) no-repeat 0 0/100% 100%}
+  .name,.arrow{transition:translate .3s cubic-bezier(.16,1,.3,1)}
+  .rows a:hover .name{translate:14px 0}
+  .rows a:hover .arrow{translate:5px -5px}
+  .thumb{overflow:hidden}
+  .thumb img,.hx-media img{transition:scale .5s cubic-bezier(.16,1,.3,1)}
+  .rows a:hover .thumb img{scale:1.12}
+  .hx-media{overflow:hidden}
+  .hx:hover .hx-media img{scale:1.04}
+  .photo{transition:background-color .25s steps(3)}
+  .photo:hover{background-color:var(--acid)}
+  .key{transition:translate .08s,box-shadow .08s}
+  .key:hover{translate:0 5px;box-shadow:inset 0 -2px 0 #2E2E2E,0 0 0 var(--purple)}
+  .nx-item{transition:background-color .15s,color .15s}
+  .nx-item:hover{background:#fff;color:var(--purple)}
+  .chips span:hover,.pj-tech li:hover{background:var(--acid);border-color:var(--acid);color:#000}
+  .note{transition:rotate .2s}
+  .services:hover .note{rotate:4deg}
+}
+
 /* ---------- Tableta y móvil ---------- */
 @media (max-width:1240px){
   .hero .word{font-size:8.1vw}

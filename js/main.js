@@ -1,4 +1,4 @@
-/* Navegación entre secciones, menú móvil y barra de progreso */
+/* Navegación entre secciones, menú móvil, animaciones y cursor */
 (function(){
   var pages=["inicio","proyectos","curriculum"];
   var btn=document.querySelector(".menu-btn"), menu=document.getElementById("menu");
@@ -20,6 +20,94 @@
     bar.style.transform="scaleX("+(max>0?window.scrollY/max:0)+")";
   }
 
+  /* ---------- Movimiento ---------- */
+  var root=document.documentElement;
+  var moves=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items=[], pending=[], curtain, ready=false;
+
+  if(moves){
+    root.classList.add("anim");
+    curtain=document.createElement("div");
+    curtain.className="curtain"; curtain.setAttribute("aria-hidden","true");
+    document.body.appendChild(curtain);
+    curtain.addEventListener("animationend",function(){curtain.classList.remove("go")});
+
+    // El manifiesto entra palabra a palabra
+    var claim=document.querySelector(".statement p");
+    claim.innerHTML=claim.textContent.split(" ").map(function(w){return '<span class="w">'+w+"</span>"}).join(" ");
+
+    // Qué se anima y cómo: máscara (t), barrido (w), sello (s), tecla (k) o subida
+    [
+      ["t",".hero h1 .pre, .hero h1 .word, .giant:not(.ghost), .h2, .nx-title, .nx-sub, .rd-sub, .pj-head h3, .big, .band h2, .contact .shout, .cv-role"],
+      ["w",".hero .photo, .how .photo, .hx-media, .pj-browser, .pj-phone, .rd-result"],
+      ["s",".note, .nx-pill, .pj-tag, .rd-tag, .pj-num"],
+      ["k",".key"],
+      ["",".hello, .word.ghost, .hero .lead, .hero .ctas, .cv-bio, .cv-bio2, .statement .w, .three > div, .sec-link, .hx-mig, .hx-p, .hx-more, .rows li, .how .intro, .steps li, .mail, .foot, .pj-hero p, .nx-lead, .nx-mig, .nx-facts > div, .nx-item, .nx-foot, .rd-lead, .rd-steps li, .rd-hint, .rd-list li, .rd-cap, .pj-title, .pj-sum, .pj-tech, .pj-meta, .pj-more, .pj-link, .job, .stack .row, .band .btn"]
+    ].forEach(function(g){
+      document.querySelectorAll(g[1]).forEach(function(el){
+        if(el.classList.contains("rv")) return;
+        el.classList.add("rv"); if(g[0]) el.classList.add("rv-"+g[0]);
+        items.push(el);
+      });
+    });
+    // Los hermanos que aparecen juntos entran escalonados
+    items.forEach(function(el){
+      var sib=Array.prototype.filter.call(el.parentNode.children,function(c){return c.classList.contains("rv")});
+      el.style.setProperty("--d",Math.min(sib.indexOf(el),10)*(el.classList.contains("rv-k")?55:70)+"ms");
+    });
+  }
+
+  // Las cifras cuentan desde cero
+  function count(el){
+    var end=el.dataset.n||(el.dataset.n=el.textContent), n=parseInt(end.replace(/\D/g,""),10), t0=performance.now();
+    (function step(t){
+      var k=Math.min(Math.max((t-t0)/900,0),1);
+      el.textContent=k<1?end.replace(/\d+/,Math.round(n*(1-Math.pow(1-k,3)))):end;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  // Se mide la posición a mano: un observador no ve los elementos ocultos con clip-path
+  function reveal(){
+    if(!pending.length) return;
+    var vh=window.innerHeight, atEnd=window.scrollY+vh>=root.scrollHeight-4;
+    var line=window.scrollY<vh*.1?vh:vh*.92; // arriba del todo, lo visible entra sin esperar
+    var show=pending.filter(function(el){
+      var b=el.getBoundingClientRect();
+      return b.width>0&&(b.top<line||atEnd);
+    });
+    if(!show.length) return;
+    pending=pending.filter(function(el){return show.indexOf(el)<0});
+    show.forEach(function(el){
+      el.classList.add("in");
+      var c=el.matches(".rd-steps li")?el.querySelector(".rd-n:not([aria-hidden])"):el.matches(".rd-result")?el.querySelector("strong"):null;
+      if(c) count(c);
+    });
+  }
+
+  // Al bajar: las fotos y los textos en contorno se desplazan, y la cinta se acelera
+  var drift=moves?document.querySelectorAll(".photo, .statement"):[], ghosts=moves?document.querySelectorAll(".ghost"):[];
+  var tape=document.querySelector(".ticker-track"), lastY=0, boost=0, queued=false;
+  function frame(){
+    queued=false; progress();
+    if(!moves) return;
+    reveal();
+    var vh=window.innerHeight, y=window.scrollY;
+    drift.forEach(function(el){
+      var b=el.getBoundingClientRect(); if(!b.height||b.bottom<0||b.top>vh) return;
+      var k=Math.max(-1,Math.min(1,(b.top+b.height/2-vh/2)/vh));
+      el.firstElementChild.style.setProperty("--py",(-k*b.height*.065).toFixed(1)+"px");
+    });
+    ghosts.forEach(function(el){ if(el.offsetParent) el.style.setProperty("--px",(-Math.min(y,vh)*.18).toFixed(1)+"px"); });
+    boost=Math.min(Math.abs(y-lastY)/12,5); lastY=y; speed();
+  }
+  function speed(){
+    var a=tape.getAnimations&&tape.getAnimations()[0]; if(!a) return;
+    a.playbackRate=1+boost;
+    clearTimeout(speed.t); if(boost>0) speed.t=setTimeout(function(){boost=0;speed()},180);
+  }
+  function onScroll(){ if(!queued){queued=true;requestAnimationFrame(frame);} }
+
   function route(){
     var h=(location.hash||"#inicio").slice(1), page=h, target=null;
     if(pages.indexOf(h)<0){
@@ -27,17 +115,25 @@
       if(el&&!host) return; // enlace de saltar al contenido: no cambia de página
       page=host?host.id.slice(2):"inicio"; if(host) target=h;
     }
+    var next=document.getElementById("p-"+page), changes=!next.classList.contains("active");
     pages.forEach(function(p){document.getElementById("p-"+p).classList.toggle("active",p===page)});
+    if(moves&&changes){
+      // Cada página vuelve a presentarse al abrirla
+      pending=items.filter(function(el){return next.contains(el)});
+      pending.forEach(function(el){el.classList.remove("in")});
+      if(ready){ curtain.classList.remove("go"); void curtain.offsetWidth; curtain.classList.add("go"); }
+    }
+    ready=true;
     document.querySelectorAll(".nav a[data-page]").forEach(function(a){
       if(a.dataset.page===(target==="contacto"?target:page)) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
     });
-    if(target) requestAnimationFrame(function(){document.getElementById(target).scrollIntoView()});
+    if(target) requestAnimationFrame(function(){document.getElementById(target).scrollIntoView(changes?{behavior:"instant"}:undefined)});
     else window.scrollTo({top:0,behavior:"instant"});
-    progress();
+    onScroll();
   }
   window.addEventListener("hashchange",route);
-  window.addEventListener("scroll",progress,{passive:true});
-  window.addEventListener("resize",progress);
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll);
   route();
   if(!document.querySelector(".page.active")) document.getElementById("p-inicio").classList.add("active");
 
