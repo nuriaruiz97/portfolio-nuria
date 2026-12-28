@@ -135,7 +135,7 @@ html,body{overflow-x:clip}
 .ptech span{padding:4px 10px;border:1px solid #CFCFCF;font-size:13px;color:#2B2B2B}
 
 /* Currículum */
-.cv-intro{display:grid;grid-template-columns:320px minmax(0,1fr);gap:72px;align-items:start;padding:96px 0 110px}
+.cv-intro{display:grid;grid-template-columns:320px minmax(0,1fr);gap:72px;align-items:start;padding-top:96px;padding-bottom:110px}
 .cv-photo{position:relative;padding:0 22px 22px 0}
 .cv-photo::before{content:"";position:absolute;left:22px;top:22px;right:0;bottom:0;background:var(--accent)}
 .cv-photo img{position:relative;width:100%;aspect-ratio:309/332;object-fit:cover;filter:grayscale(1) contrast(1.08)}
@@ -305,7 +305,7 @@ html,body{overflow-x:clip}
   .proj .shot{min-height:420px}
   .steps li{grid-template-columns:64px minmax(0,1fr)}
   .steps .n{font-size:30px}
-  .cv-intro{padding:56px 0 72px}
+  .cv-intro{padding-top:56px;padding-bottom:72px}
   .cv-photo{max-width:320px}
   .job{gap:12px}
   .stack .row{grid-template-columns:minmax(0,1fr);gap:10px}
