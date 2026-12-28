@@ -45,6 +45,7 @@ export default {
     build: 'Construyo como',
     developer: 'programadora.',
     lead: 'UI Developer, Frontend y UX/UI Designer. Convierto ideas en experiencias digitales que funcionan: del prototipo en Figma al código en producción.',
+    facts: 'Barcelona · Español, catalán e inglés',
     seeProjects: 'Ver proyectos',
     myCv: 'Mi currículum',
     ticker: ['UI Developer', 'Frontend', 'UX/UI Design', 'Figma → código', 'Astro', 'React', 'Accesibilidad', 'SEO técnico', 'Pixel perfect'],
@@ -52,13 +53,13 @@ export default {
     whatIDo: ['Lo que', 'hago'],
     note: 'del prototipo al código',
     services: [
-      { title: 'UX / UI Design', text: 'Diseño interfaces claras, accesibles y centradas en el usuario, basadas en investigación y validación.' },
+      { title: 'UX / UI Design', text: 'Diseño en Figma interfaces claras y accesibles, a partir del análisis de la competencia y de los objetivos del proyecto.' },
       { title: 'Front-End Development', text: 'Transformo diseños en código limpio, responsive y eficiente usando tecnologías web modernas.' },
       { title: 'Producto Digital', text: 'Trabajo proyectos end-to-end: de entender el problema a la web publicada, cuidando accesibilidad, rendimiento y SEO.' },
     ],
     featured: 'Proyectos destacados',
     seeDetail: 'Ver proyectos en detalle',
-    nuclio: 'Desarrollo y mantenimiento de la web de Nuclio Digital School: migración de WordPress a Astro con código a medida, Vite, Git y Vercel, landing pages de Figma a producción y mejoras de SEO técnico y rendimiento.',
+    nuclio: 'Migración de WordPress a Astro con código a medida y rediseño de la home y las landings de los másters. El rediseño ha mejorado un 20% la conversión de leads.',
     nuclioAlt: 'Nueva home de Nuclio Digital School',
     seeCase: 'Ver caso completo',
     howIWork: ['Cómo', 'trabajo'],
@@ -119,7 +120,7 @@ export default {
         ],
       },
       'aura-de-sepulveda': {
-        tag: 'Diseño UI/UX',
+        tag: 'Diseño UI/UX y maquetación',
         title: 'Una experiencia de calma antes incluso de reservar',
         cardText: 'Una experiencia de calma para dos casas rurales junto a las Hoces del Duratón.',
         cardAlt: 'Web de Aura de Sepúlveda',
@@ -151,7 +152,7 @@ export default {
         ],
       },
       'onebox-training': {
-        tag: 'Diseño UI/UX',
+        tag: 'Diseño UI/UX y maquetación',
         title: 'Convertir sin perder personalidad',
         cardText: 'Convertir sin perder personalidad: un box de entrenamiento con energía ordenada.',
         cardAlt: 'Web de OneBox Training',
@@ -205,7 +206,7 @@ export default {
       { title: 'Estilos avanzados', text: 'CSS y Sass limpio, modular, mantenible y totalmente responsive.' },
       { title: 'SEO técnico y WPO', text: 'Velocidad de carga, datos estructurados y rendimiento para posicionar y convertir.' },
     ],
-    geo: { title: 'GEO: visibilidad en las IA', text: 'Generative Engine Optimization: optimizo la web para que las IA la encuentren y la citen. Gracias a ello, ahora mencionan a Nuclio más que a sus principales competidores.' },
+    geo: { title: 'GEO: visibilidad en las IA', text: 'Generative Engine Optimization: optimizo la web para que las IA la encuentren y la citen. Gracias a ello, ahora mencionan a Nuclio más que a sus principales competidores.', measured: 'Menciones medidas con HubSpot.' },
     visit: 'Visitar nuclio.school',
   },
 
@@ -272,6 +273,7 @@ export default {
         place: 'Presencial, Barcelona',
         tasks: [
           'Migración de la web de nuclio.school de WordPress a Astro: código 100% a medida, Vite, Git y despliegue en Vercel.',
+          'Rediseño de la home y las landings orgánicas: +20% en conversión de leads.',
           'GEO (Generative Engine Optimization), optimización para que las IA encuentren y citen la web: ahora mencionan a Nuclio más que a sus principales competidores.',
           'Diseño y prototipado de interfaces web en Figma.',
           'Diseño y maquetación de mailings.',
@@ -300,6 +302,7 @@ export default {
         position: 'Desarrolladora web y maquetadora',
         place: 'Remoto, Barcelona',
         tasks: [
+          'Desarrolladora principal del front-end de webs de concesionarios: catálogos, filtros y fichas pensados para móvil.',
           'Desarrollo web con HTML, CSS, JavaScript, jQuery, SASS y Bootstrap.',
           'Vistas y funcionalidades con Twig y Phalcon.',
           'Control de versiones con Git y trabajo colaborativo.',
@@ -310,7 +313,7 @@ export default {
     education: 'Formación',
     master: {
       name: 'Máster en UX UI: Diseño web y app',
-      school: 'Nuclio Digital School, nota 8',
+      school: 'Nuclio Digital School, nota 8,7',
       text: 'UX Research, Design Thinking y Product Strategy. Prototipado avanzado con Figma, user testing y validación de producto, e IAs generativas para la creación de contenido.',
     },
     daw: {
@@ -320,6 +323,8 @@ export default {
       erasmus: 'Erasmus+ en Leeuwarden, Países Bajos',
       erasmusText: '(11/2023 – 05/2024): desarrollo web con WordPress, prototipado en Figma y coordinación cliente-equipo.',
     },
+    languages: 'Idiomas',
+    languageList: 'Español nativo · Catalán nativo · Inglés avanzado',
     technologies: 'Tecnologías',
     // Mismo orden que en src/data/stack.js
     areas: ['Frontend y frameworks', 'Backend y frameworks', 'CMS y plataformas', 'Herramientas y despliegue', 'Datos', 'Diseño y UX', 'Marketing y CRM'],

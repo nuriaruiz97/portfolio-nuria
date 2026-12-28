@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import Photo from '../components/Photo.jsx';
 import { Burst, Checks } from '../components/Banner.jsx';
@@ -52,6 +53,16 @@ export default function Curriculum() {
               <p><strong>{cv.daw.erasmus}</strong> {cv.daw.erasmusText}</p>
             </div>
           </Entry>
+        </div>
+      </Section>
+
+      <Section title={cv.languages} tone="light">
+        <div>
+          <Reveal as="p" className="cv-langs">
+            {cv.languageList.split(' · ').map((item, i) => (
+              <Fragment key={item}>{i > 0 && ' · '}<span>{item}</span></Fragment>
+            ))}
+          </Reveal>
         </div>
       </Section>
 

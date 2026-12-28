@@ -1,5 +1,6 @@
 // Proyectos: alimentan las tarjetas de Inicio y las fichas de la página Proyectos.
 // Los textos, en cada idioma, están en src/texts/, con el mismo slug.
+// Sin `url`, la ficha no lleva el botón "Visitar la web" (por ejemplo, si la web ya no existe).
 // Las imágenes salen del slug: public/assets/img/<slug>.jpg, <slug>-en-escritorio.jpg y <slug>-en-movil.jpg
 export const projects = [
   {
@@ -79,7 +80,6 @@ export const projects = [
     name: "oneboxtraining.es",
     design: true,
     domain: "oneboxtraining.es",
-    url: "https://oneboxtraining.es",
     tech: [
       "Duda",
       "components",
@@ -95,7 +95,7 @@ export const projects = [
     name: "bellamachina.es",
     design: false,
     domain: "bellamachina.es",
-    url: "https://bellamachina.es",
+    url: "https://www.bellamachina.es/",
     tech: [
       "HTML",
       "CSS",

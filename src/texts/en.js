@@ -42,6 +42,7 @@ export default {
     build: 'I build like a',
     developer: 'developer.',
     lead: 'UI Developer, Front-End and UX/UI Designer. I turn ideas into digital experiences that work: from the Figma prototype to code in production.',
+    facts: 'Barcelona · Spanish, Catalan and English',
     seeProjects: 'See projects',
     myCv: 'My CV',
     ticker: ['UI Developer', 'Front-End', 'UX/UI Design', 'Figma → code', 'Astro', 'React', 'Accessibility', 'Technical SEO', 'Pixel perfect'],
@@ -49,13 +50,13 @@ export default {
     whatIDo: ['What', 'I do'],
     note: 'from prototype to code',
     services: [
-      { title: 'UX / UI Design', text: 'I design clear, accessible, user-centred interfaces, grounded in research and validation.' },
+      { title: 'UX / UI Design', text: 'I design clear, accessible interfaces in Figma, based on competitor analysis and the project’s goals.' },
       { title: 'Front-End Development', text: 'I turn designs into clean, responsive, efficient code using modern web technologies.' },
       { title: 'Digital Product', text: 'I work on projects end to end: from understanding the problem to the published site, with care for accessibility, performance and SEO.' },
     ],
     featured: 'Featured projects',
     seeDetail: 'See projects in detail',
-    nuclio: 'Development and maintenance of the Nuclio Digital School website: migration from WordPress to Astro with custom code, Vite, Git and Vercel, landing pages from Figma to production, and technical SEO and performance improvements.',
+    nuclio: 'Migration from WordPress to Astro with custom code, and redesign of the home page and master’s landing pages. The redesign has improved lead conversion by 20%.',
     nuclioAlt: 'New Nuclio Digital School home page',
     seeCase: 'See the full case study',
     howIWork: ['How', 'I', 'work'],
@@ -115,7 +116,7 @@ export default {
         ],
       },
       'aura-de-sepulveda': {
-        tag: 'UI/UX design',
+        tag: 'UI/UX design & build',
         title: 'A sense of calm, even before you book',
         cardText: 'A sense of calm for two rural holiday homes beside the Hoces del Duratón gorges.',
         cardAlt: 'Aura de Sepúlveda website',
@@ -147,7 +148,7 @@ export default {
         ],
       },
       'onebox-training': {
-        tag: 'UI/UX design',
+        tag: 'UI/UX design & build',
         title: 'Converting without losing personality',
         cardText: 'Converting without losing personality: a training box with well-ordered energy.',
         cardAlt: 'OneBox Training website',
@@ -200,7 +201,7 @@ export default {
       { title: 'Advanced styling', text: 'Clean, modular, maintainable and fully responsive CSS and Sass.' },
       { title: 'Technical SEO & WPO', text: 'Loading speed, structured data and performance, to rank and convert.' },
     ],
-    geo: { title: 'GEO: visibility in AI', text: 'Generative Engine Optimization: I optimise the site so that AI assistants find it and cite it. As a result, they now mention Nuclio more than its main competitors.' },
+    geo: { title: 'GEO: visibility in AI', text: 'Generative Engine Optimization: I optimise the site so that AI assistants find it and cite it. As a result, they now mention Nuclio more than its main competitors.', measured: 'Mentions measured with HubSpot.' },
     visit: 'Visit nuclio.school',
   },
 
@@ -266,6 +267,7 @@ export default {
         place: 'On-site, Barcelona',
         tasks: [
           'Migration of the nuclio.school website from WordPress to Astro: 100% custom code, Vite, Git and deployment on Vercel.',
+          'Redesign of the home page and organic landing pages: +20% lead conversion.',
           'GEO (Generative Engine Optimization), optimising the site so that AI assistants find it and cite it: they now mention Nuclio more than its main competitors.',
           'Web interface design and prototyping in Figma.',
           'Design and build of email campaigns.',
@@ -294,6 +296,7 @@ export default {
         position: 'Web and front-end developer',
         place: 'Remote, Barcelona',
         tasks: [
+          'Lead front-end developer for car dealership websites: mobile-first catalogues, filters and vehicle pages.',
           'Web development with HTML, CSS, JavaScript, jQuery, SASS and Bootstrap.',
           'Views and features with Twig and Phalcon.',
           'Version control with Git and collaborative work.',
@@ -304,7 +307,7 @@ export default {
     education: 'Education',
     master: {
       name: 'Master’s in UX UI: Web and App Design',
-      school: 'Nuclio Digital School, grade 8/10',
+      school: 'Nuclio Digital School, grade 8.7/10',
       text: 'UX research, design thinking and product strategy. Advanced prototyping with Figma, user testing and product validation, and generative AI for content creation.',
     },
     daw: {
@@ -314,6 +317,8 @@ export default {
       erasmus: 'Erasmus+ in Leeuwarden, the Netherlands',
       erasmusText: '(11/2023 – 05/2024): web development with WordPress, prototyping in Figma and client-team coordination.',
     },
+    languages: 'Languages',
+    languageList: 'Spanish (native) · Catalan (native) · English (advanced)',
     technologies: 'Technologies',
     areas: ['Front end & frameworks', 'Back end & frameworks', 'CMS & platforms', 'Tools & deployment', 'Data', 'Design & UX', 'Marketing & CRM'],
   },
