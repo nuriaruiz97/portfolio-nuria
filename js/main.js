@@ -42,7 +42,7 @@
       ["w",".hero .photo, .how .photo, .hx-media, .pj-browser, .pj-phone, .rd-result"],
       ["s",".note, .nx-pill, .pj-tag, .rd-tag, .pj-num"],
       ["k",".key"],
-      ["",".hello, .word.ghost, .hero .lead, .hero .ctas, .cv-bio, .cv-bio2, .statement .w, .three > div, .sec-link, .hx-mig, .hx-p, .hx-more, .rows li, .how .intro, .steps li, .mail, .foot, .pj-hero p, .nx-lead, .nx-mig, .nx-facts > div, .nx-item, .nx-foot, .rd-lead, .rd-steps li, .rd-hint, .rd-list li, .rd-cap, .pj-title, .pj-sum, .pj-tech, .pj-meta, .pj-more, .pj-link, .job, .stack .row, .band .btn"]
+      ["",".hello, .word.ghost, .hero .lead, .hero .ctas, .cv-bio, .cv-bio2, .statement .w, .three > div, .sec-link, .hx-mig, .hx-p, .hx-more, .card, .how .intro, .steps li, .mail, .foot, .pj-hero p, .nx-lead, .nx-mig, .nx-facts > div, .nx-item, .nx-foot, .rd-lead, .rd-steps li, .rd-hint, .rd-list li, .rd-cap, .pj-title, .pj-sum, .pj-tech, .pj-meta, .pj-more, .pj-link, .job, .stack .row, .band .btn"]
     ].forEach(function(g){
       document.querySelectorAll(g[1]).forEach(function(el){
         if(el.classList.contains("rv")) return;
@@ -170,7 +170,7 @@
     window.addEventListener("mousemove",function(e){
       mx=e.clientX; my=e.clientY; document.documentElement.classList.remove("cur-hidden");
       dot.style.transform="translate3d("+mx+"px,"+my+"px,0)";
-      var t=e.target, lab=t.closest(".pj-view, .pj-phone"), proj=t.closest(".hx, .rows a");
+      var t=e.target, lab=t.closest(".pj-view, .pj-phone"), proj=t.closest(".hx, .card");
       if(lab){ label.textContent="Scroll"; ring.className="cur-ring is-label"; }
       else if(proj){ label.textContent="Ver"; ring.className="cur-ring is-label"; }
       else if(t.closest(".btn, .pj-link")){ ring.className="cur-ring is-link is-btn"; }

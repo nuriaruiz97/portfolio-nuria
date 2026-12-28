@@ -100,15 +100,16 @@ main:focus{outline:0}
 .three p{max-width:38ch;color:var(--muted)}
 
 /* ---------- Proyectos destacados ---------- */
-.work{padding-top:80px;border-top:1px solid var(--line-dark)}
+.work{padding-block:80px;border-top:1px solid var(--line-dark)}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.work .h2{font-size:clamp(56px,7vw,120px)}
 .sec-link{padding-bottom:4px;border-bottom:3px solid var(--accent);text-decoration:none}
 .sec-link::after{content:" →"}
 .sec-link:hover{color:var(--accent)}
-.hx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-inline:calc(var(--gap)*-1);background:var(--purple);text-decoration:none}
+.hx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:32px;border:3px solid var(--white);background:var(--purple);text-decoration:none}
 .hx-txt{padding:36px var(--gap) 40px}
 .nx-pill{display:inline-block;margin-bottom:16px;padding:3px 10px;background:var(--accent);color:var(--black);font-weight:700}
-.hx h3{font-size:clamp(48px,7.4vw,142px);line-height:1.05}
+.hx h3{font-size:clamp(44px,6.4vw,124px);line-height:1.05}
 .hx-mig,.nx-mig{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-family:var(--display);font-size:30px;line-height:1.2;text-transform:uppercase}
 .hx-mig{margin:14px 0 18px}
 .hx-mig svg,.nx-mig svg{width:44px;height:18px}
@@ -119,18 +120,18 @@ main:focus{outline:0}
 .hx-media{position:relative;min-height:380px;border-left:3px solid var(--white)}
 .hx-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
 .hx:hover .hx-more{background:var(--accent);color:var(--black)}
-.rows{list-style:none;border-top:3px solid var(--white)}
-.rows li{border-bottom:1px solid var(--line-dark)}
-.rows a{display:grid;grid-template-columns:36px 150px minmax(0,1.9fr) minmax(0,1.3fr) minmax(0,.8fr) 32px;gap:28px;align-items:center;padding:20px var(--gap);text-decoration:none}
-.thumb{border:3px solid var(--white)}
-.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
-.name{font-size:clamp(30px,3.1vw,58px);line-height:1.1}
-.desc,.kind{color:var(--muted)}
-.arrow{font-family:var(--display);font-size:32px;text-align:right}
-.rows a:hover,.rows a:focus-visible{background:var(--accent);color:var(--black)}
-.rows a:focus-visible{outline-offset:-6px;outline-color:var(--black)}
-.rows a:is(:hover,:focus-visible) :is(.desc,.kind){color:var(--black)}
-.rows a:is(:hover,:focus-visible) .thumb{border-color:var(--black)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card{display:flex;flex-direction:column;border:3px solid var(--white);text-decoration:none}
+.card-img{overflow:hidden;border-bottom:3px solid var(--white)}
+.card-img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.card-txt{position:relative;flex:1;padding:20px 60px 26px 20px}
+.card-tag{display:inline-block;margin-bottom:12px;padding:3px 10px;background:var(--white);color:var(--black);font-weight:700}
+.card-tag.ux{background:var(--purple);color:var(--white)}
+.card h3{margin-bottom:8px;font-size:clamp(25px,2.3vw,42px);line-height:1.15}
+.card p:not(.card-tag){color:var(--muted)}
+.arrow{position:absolute;right:18px;top:12px;font-family:var(--display);font-size:32px;line-height:1.2;color:var(--accent)}
+.card:is(:hover,:focus-visible){background:var(--accent);color:var(--black)}
+.card:is(:hover,:focus-visible) :is(p:not(.card-tag),.arrow){color:var(--black)}
 
 /* ---------- Cómo trabajo ---------- */
 .how{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);margin-bottom:56px}
@@ -356,14 +357,12 @@ main:focus{outline:0}
   .btn:hover,.pj-link:hover{translate:-4px -4px;box-shadow:6px 6px 0 var(--purple)}
   .band .btn:hover,.nx .btn:hover,.light .pj-link:hover{box-shadow:6px 6px 0 var(--black)}
   .btn:active,.pj-link:active{translate:0 0;box-shadow:none}
-  .rows a{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 0/0 100%;transition:background-size .3s cubic-bezier(.16,1,.3,1),color .15s}
-  .rows a:hover,.rows a:focus-visible{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 0/100% 100%}
-  .name,.arrow{transition:translate .3s cubic-bezier(.16,1,.3,1)}
-  .rows a:hover .name{translate:14px 0}
-  .rows a:hover .arrow{translate:5px -5px}
-  .thumb{overflow:hidden}
-  .thumb img,.hx-media img{transition:scale .5s cubic-bezier(.16,1,.3,1)}
-  .rows a:hover .thumb img{scale:1.12}
+  .card{transition:translate .15s,box-shadow .15s,background-color .15s,color .15s}
+  .card:hover{translate:-4px -4px;box-shadow:8px 8px 0 var(--purple)}
+  .arrow{transition:translate .3s cubic-bezier(.16,1,.3,1)}
+  .card:hover .arrow{translate:5px -5px}
+  .card:hover .card-img img{scale:1.06}
+  .card-img img,.hx-media img{transition:scale .5s cubic-bezier(.16,1,.3,1)}
   .hx-media{overflow:hidden}
   .hx:hover .hx-media img{scale:1.04}
   .photo{transition:background-color .25s steps(3)}
@@ -384,12 +383,7 @@ main:focus{outline:0}
   .key{width:min(64px,5.8vw)}
 }
 @media (max-width:1100px){
-  .rows a{grid-template-columns:120px minmax(0,1.2fr) minmax(0,1fr) 28px;gap:20px}
-  .rows .num{display:none}
-  .rows .name{font-size:3.6vw}
-  .rows :is(.thumb,.name,.arrow){grid-row:1/3}
-  .rows .desc{align-self:end}
-  .rows .kind{grid-column:3;grid-row:2;align-self:start;margin-top:-14px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pj .wrap{grid-template-columns:minmax(0,1fr)}
   .pj .pj-head{grid-area:auto}
   .pj .pj-num{grid-area:1/1}
@@ -442,13 +436,13 @@ main:focus{outline:0}
   .rd-shot .pj-view{--view:420px}
   .rd-new .pj-browser{box-shadow:6px 6px 0 var(--purple)}
 }
+@media (max-width:760px){
+  .cards{display:flex;gap:16px;margin-inline:calc(var(--gap)*-1);padding:0 var(--gap) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gap);scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 82%;scroll-snap-align:start}
+  .card h3{font-size:28px}
+}
 @media (max-width:600px){
-  .rows a{grid-template-columns:minmax(0,1fr) 28px;gap:10px 16px}
-  .rows .thumb{grid-column:1/-1;grid-row:1}
-  .rows :is(.name,.arrow){grid-row:2}
-  .rows .desc{grid-column:1/-1;grid-row:3}
-  .rows .kind{grid-column:1/-1;grid-row:4;margin:0}
-  .rows .name{font-size:8.2vw}
   .steps h3{font-size:7.2vw}
   .steps li{padding-right:0}
   .nx-facts dd{font-size:5.2vw}
