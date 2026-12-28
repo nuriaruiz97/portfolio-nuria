@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
 import { LINKEDIN } from '../data/contact.js';
+import { LANGS, PATHS } from '../routes.js';
+import { useText } from '../texts/index.js';
 
-const LINKS = [
-  ['inicio', 'Inicio'],
-  ['proyectos', 'Proyectos'],
-  ['curriculum', 'Currículum'],
-  ['contacto', 'Contacto'],
-];
-
-export default function Header({ current }) {
+// `current`: el enlace del menú que se marca; `page`: la página abierta
+export default function Header({ page, current }) {
+  const t = useText();
+  const links = { ...t.paths, contacto: `${t.paths.inicio}#contacto` };
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -22,21 +20,22 @@ export default function Header({ current }) {
   return (
     <header className="header mono">
       <div className="bar-top">
-        <a className="logo d" href="#inicio">Núria Ruiz<span>_</span></a>
-        <nav className={open ? 'nav open' : 'nav'} id="menu" aria-label="Principal">
-          {LINKS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={id === current ? 'page' : undefined} onClick={close}>{label}</a>
+        <a className="logo d" href={t.paths.inicio}>Núria Ruiz<span>_</span></a>
+        <nav className={open ? 'nav open' : 'nav'} id="menu" aria-label={t.nav.label}>
+          {Object.entries(links).map(([id, href]) => (
+            <a key={id} href={href} aria-current={id === current ? 'page' : undefined} onClick={close}>{t.nav[id]}</a>
           ))}
           <a className="li" href={LINKEDIN} target="_blank" rel="noopener" onClick={close}>
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
         </nav>
+        <Languages page={page} />
         <button
           className="menu-btn"
           type="button"
           aria-controls="menu"
           aria-expanded={open}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={open ? t.nav.close : t.nav.open}
           onClick={() => setOpen(!open)}
         >
           <svg className="bars" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" /></svg>
@@ -45,6 +44,18 @@ export default function Header({ current }) {
       </div>
       <Progress />
     </header>
+  );
+}
+
+// Cada idioma lleva a la misma página en ese idioma
+function Languages({ page }) {
+  const t = useText();
+  return (
+    <nav className="langs" aria-label={t.language}>
+      {Object.entries(LANGS).map(([code, { name }]) => (
+        <a key={code} href={PATHS[code][page]} lang={code} hrefLang={code} aria-label={`${code.toUpperCase()}, ${name}`} aria-current={code === t.lang ? 'true' : undefined}>{code}</a>
+      ))}
+    </nav>
   );
 }
 

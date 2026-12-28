@@ -3,31 +3,31 @@ import Header from './components/Header.jsx';
 import Cursor from './components/Cursor.jsx';
 import { useMotion } from './hooks/useMotion.js';
 import { useRoute } from './hooks/useRoute.js';
+import { TextContext, texts } from './texts/index.js';
 import Inicio from './pages/Inicio.jsx';
 import Proyectos from './pages/Proyectos.jsx';
 import Curriculum from './pages/Curriculum.jsx';
-import Page from './components/Page.jsx';
 
-export default function App() {
-  const { page, target, visit } = useRoute();
+const PAGES = { inicio: Inicio, proyectos: Proyectos, curriculum: Curriculum };
+
+// `initial`: idioma y página con los que se abre
+export default function App({ initial }) {
+  const { lang, page, target, visit } = useRoute(initial);
   const motion = useMotion();
+  const Page = PAGES[page];
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('anim', motion);
   }, [motion]);
 
   return (
-    <>
-      <a className="skip" href="#contenido">Saltar al contenido</a>
-      <Header current={target === 'contacto' ? target : page} />
-      <main id="contenido" tabIndex={-1}>
-        <Page name="inicio" current={page}><Inicio /></Page>
-        <Page name="proyectos" current={page}><Proyectos /></Page>
-        <Page name="curriculum" current={page}><Curriculum /></Page>
-      </main>
+    <TextContext value={lang}>
+      <a className="skip" href="#contenido">{texts[lang].skip}</a>
+      <Header page={page} current={target === 'contacto' ? target : page} />
+      <main id="contenido" tabIndex={-1}><Page /></main>
       {motion && <Curtain key={visit} go={visit > 0} />}
       <Cursor />
-    </>
+    </TextContext>
   );
 }
 

@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { PageContext } from './Page.jsx';
 import { useMotion } from '../hooks/useMotion.js';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
 
@@ -10,11 +9,8 @@ const ShownContext = createContext(false);
 // `effect`: mask (máscara), wipe (barrido), stamp (sello), key (tecla) o, sin él, una subida.
 export default function Reveal({ as: Tag = 'div', effect, className = '', children, ...props }) {
   const ref = useRef(null);
-  const active = useContext(PageContext);
   const motion = useMotion();
   const [shown, setShown] = useState(false);
-
-  if (shown && !active) setShown(false); // al salir de la página se prepara para la próxima visita
 
   // Los hermanos que aparecen juntos entran escalonados
   useLayoutEffect(() => {
@@ -30,7 +26,7 @@ export default function Reveal({ as: Tag = 'div', effect, className = '', childr
     const line = window.scrollY < vh * 0.1 ? vh : vh * 0.92; // arriba del todo, lo visible entra sin esperar
     const box = ref.current.getBoundingClientRect();
     if (box.width > 0 && (box.top < line || atEnd)) setShown(true);
-  }, motion && active && !shown);
+  }, motion && !shown);
 
   const classes = [className, 'rv', EFFECTS[effect], shown && 'in'].filter(Boolean).join(' ');
   return (

@@ -6,15 +6,18 @@ import { Checks } from '../components/Banner.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { MailButton, VisitLink } from '../components/Links.jsx';
 import { projects } from '../data/projects.js';
+import { useText } from '../texts/index.js';
 
 export default function Proyectos() {
+  const t = useText();
+  const title = t.projects.title.join('');
   return (
     <>
       <div className="pj-hero grid">
         <div className="wrap">
-          <Glitch as="h1" className="giant" text="Proyectos" loop>Proyec<span className="accent">tos</span></Glitch>
-          <Ghost size="giant">Proyectos</Ghost>
-          <Reveal as="p">Webs reales, en producción, para clientes reales. Unas las he diseñado, otras las he programado, y en algunas he hecho las dos cosas. Puedes desplazarte dentro de cada captura para recorrer la web entera.</Reveal>
+          <Glitch as="h1" className="giant" text={title} loop>{t.projects.title[0]}<span className="accent">{t.projects.title[1]}</span></Glitch>
+          <Ghost size="giant">{title}</Ghost>
+          <Reveal as="p">{t.projects.intro}</Reveal>
         </div>
       </div>
       <Checks className="to-purple" />
@@ -22,14 +25,14 @@ export default function Proyectos() {
       <NuclioRedesign />
       <section className="pj-list">
         <div className="wrap">
-          <Reveal as="h2" effect="mask" className="h2 pj-h">Más proyectos</Reveal>
+          <Reveal as="h2" effect="mask" className="h2 pj-h">{t.projects.more}</Reveal>
         </div>
         {/* El 01 es nuclio.school; los fondos claros y oscuros se alternan */}
-        {projects.map((project, i) => <Project key={project.slug} number={i + 2} light={i % 2 === 0} {...project} />)}
+        {projects.map((project, i) => <Project key={project.slug} number={i + 2} light={i % 2 === 0} {...project} {...t.projects.items[project.slug]} />)}
       </section>
       <section className="band">
         <div className="wrap">
-          <Reveal as="h2" effect="mask">¿Construimos el siguiente?</Reveal>
+          <Reveal as="h2" effect="mask">{t.projects.next}</Reveal>
           <MailButton as={Reveal} />
         </div>
       </section>
@@ -38,6 +41,7 @@ export default function Proyectos() {
 }
 
 function Project({ number, light, slug, name, tag, design, title, site, domain, url, summary, tech, company, role, sector, tasks }) {
+  const t = useText();
   return (
     <article className={light ? 'pj light' : 'pj'} id={`proyecto-${slug}`}>
       <div className="wrap">
@@ -48,24 +52,24 @@ function Project({ number, light, slug, name, tag, design, title, site, domain, 
           <Reveal as="p" className="pj-title">{title}</Reveal>
         </div>
         <div className="pj-media">
-          <BrowserShot domain={domain} src={`assets/img/${slug}-en-escritorio.jpg`} alt={`${site} en escritorio`} />
-          <PhoneShot src={`assets/img/${slug}-en-movil.jpg`} alt={`${site} en móvil`} />
+          <BrowserShot domain={domain} src={`/assets/img/${slug}-en-escritorio.jpg`} alt={`${site} ${t.onDesktop}`} />
+          <PhoneShot src={`/assets/img/${slug}-en-movil.jpg`} alt={`${site} ${t.onMobile}`} />
         </div>
         <div className="pj-txt">
           <Reveal as="p" className="pj-sum">{summary}</Reveal>
-          <Reveal as="ul" className="pj-tech mono" aria-label="Tecnologías">
-            {tech.map((item) => <li key={item}>{item}</li>)}
+          <Reveal as="ul" className="pj-tech mono" aria-label={t.projects.tech}>
+            {tech.map((item) => <li key={item}>{t.terms[item] ?? item}</li>)}
           </Reveal>
           <Reveal as="dl" className="pj-meta">
-            <div><dt className="mono">Empresa</dt><dd>{company}</dd></div>
-            <div><dt className="mono">Rol</dt><dd>{role}</dd></div>
-            <div><dt className="mono">Sector</dt><dd>{sector}</dd></div>
+            <div><dt className="mono">{t.projects.company}</dt><dd>{company}</dd></div>
+            <div><dt className="mono">{t.projects.role}</dt><dd>{role}</dd></div>
+            <div><dt className="mono">{t.projects.sector}</dt><dd>{sector}</dd></div>
           </Reveal>
           <Reveal as="details" className="pj-more">
-            <summary>Qué hice</summary>
+            <summary>{t.projects.whatIDid}</summary>
             <ul>{tasks.map((task) => <li key={task}>{task}</li>)}</ul>
           </Reveal>
-          <VisitLink href={url}>Visitar la web</VisitLink>
+          <VisitLink href={url}>{t.projects.visit}</VisitLink>
         </div>
       </div>
     </article>

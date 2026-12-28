@@ -27,29 +27,43 @@ npm run build
 npm run preview
 ```
 
+## Páginas e idiomas
+
+| | Castellano | Catalán | Inglés |
+|---|---|---|---|
+| Inicio | `/` | `/ca/` | `/en/` |
+| Proyectos | `/proyectos` | `/ca/projectes` | `/en/projects` |
+| Currículum | `/curriculum` | `/ca/curriculum` | `/en/cv` |
+
+Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curriculum`, `/#proyecto-talauto`...) llevan a la página nueva.
+
 ## Estructura
 
 ```
 .
-├── index.html              # Título, descripción y datos para compartir
+├── index.html              # Plantilla de todas las páginas
 ├── src/
-│   ├── App.jsx             # Cabecera, páginas, cortina y cursor
+│   ├── App.jsx             # Cabecera, página abierta, cortina y cursor
+│   ├── routes.js           # Direcciones de cada página en cada idioma
+│   ├── head.js             # Título y datos para buscadores y redes
+│   ├── texts/              # Todos los textos: es.js, ca.js y en.js
 │   ├── pages/              # Inicio, Proyectos y Currículum
 │   ├── components/         # Piezas: tarjetas, capturas, titulares, manos ASCII...
 │   ├── hooks/              # Navegación, scroll y movimiento
-│   ├── data/               # Textos: proyectos, nuclio.school, rediseño y CV
+│   ├── data/               # Lo que no se traduce: enlaces, tecnologías y capturas
 │   └── styles.css
 ├── public/                 # Se publica tal cual
 │   ├── assets/             # Imágenes y CV en PDF
-│   └── hiring-day/         # Demo del Hiring Day (HTML independiente)
-└── scripts/prerender.js    # Escribe el contenido en el HTML final
+│   ├── hiring-day/         # Demo del Hiring Day (HTML independiente)
+│   └── 404.html            # Página que no existe
+└── scripts/prerender.js    # Escribe el HTML de cada página y el mapa del sitio
 ```
 
 ## Actualizar contenido
 
-- **Proyectos:** `src/data/projects.js`. Cada proyecto usa tres imágenes de `public/assets/img/` con su `slug`.
-- **Experiencia y tecnologías:** `src/data/cv.js`. La formación está en `src/pages/Curriculum.jsx`.
-- **CV:** sustituye `public/assets/cv/Nuria-Ruiz-Font-CV.pdf` manteniendo el nombre.
+- **Textos:** `src/texts/es.js`, `ca.js` y `en.js`. Los tres tienen la misma forma: si añades o quitas algo en uno, hazlo también en los otros (si falta algo, `npm run build` avisa).
+- **Proyectos:** los datos en `src/data/projects.js` y los textos en `src/texts/`, con el mismo `slug`. Cada proyecto usa tres imágenes de `public/assets/img/` con ese `slug`.
+- **CV:** sustituye los PDF de `public/assets/cv/` manteniendo el nombre: `Nuria-Ruiz-Font-CV.pdf` (castellano), `-ca.pdf` y `-en.pdf`.
 - **Capturas:** reemplaza las de `public/assets/img/` manteniendo el nombre.
 
 ## Publicar
