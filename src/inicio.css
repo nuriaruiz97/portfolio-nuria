@@ -5,6 +5,13 @@
 .home .btn{min-height:50px;padding:8px 20px;font-family:var(--body);font-weight:700;font-stretch:112%;font-size:17px;letter-spacing:-.01em;text-transform:none}
 .home .ticker span{font-family:var(--body);font-weight:800;font-stretch:115%;font-size:20px;letter-spacing:-.01em;text-transform:none}
 .home .vertical{font-family:var(--body);font-weight:600;font-stretch:112%;letter-spacing:-.05em;text-transform:none;font-size:clamp(46px,5vw,84px)}
+@media (prefers-reduced-motion:no-preference){
+  .home .ticker-track{animation:ticker 36s linear infinite}
+  .home .ticker svg{animation:turn 5s linear infinite}
+  .home .ticker:hover :is(.ticker-track,svg){animation-play-state:paused}
+}
+@keyframes ticker{to{transform:translateX(-25%)}}
+@keyframes turn{to{transform:rotate(1turn)}}
 
 /* ---------- Primera pantalla ---------- */
 .top{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);min-height:calc(100svh - var(--head))}
