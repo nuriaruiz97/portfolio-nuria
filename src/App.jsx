@@ -15,12 +15,9 @@ export default function App({ initial }) {
 
   return (
     <TextContext value={lang}>
-      {/* n90: el estilo de la portada, en inicio.css */}
-      <div className={page === 'inicio' ? 'n90' : undefined}>
-        <a className="skip" href="#contenido">{texts[lang].skip}</a>
-        <Header page={page} current={target === 'contacto' ? target : page} />
-        <main id="contenido" tabIndex={-1}><Page /></main>
-      </div>
+      <a className="skip" href="#contenido">{texts[lang].skip}</a>
+      <Header page={page} current={target === 'contacto' ? target : page} />
+      <main id="contenido" tabIndex={-1}><Page /></main>
       <Cursor />
     </TextContext>
   );

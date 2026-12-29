@@ -45,8 +45,6 @@ export default {
     facts: 'Barcelona · Spanish, Catalan and English',
     seeProjects: 'See projects',
     myCv: 'My CV',
-    showPhoto: 'See photo',
-    showAscii: 'See ASCII',
     ticker: ['UI Developer', 'Front-End', 'UX/UI Design', 'Figma → code', 'Astro', 'React', 'Accessibility', 'Technical SEO', 'Pixel perfect'],
     claim: 'Creativity is designed, thought through and coded.',
     whatIDo: ['What', 'I do'],
