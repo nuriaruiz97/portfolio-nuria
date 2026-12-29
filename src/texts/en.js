@@ -201,7 +201,7 @@ export default {
       { title: 'Advanced styling', text: 'Clean, modular, maintainable and fully responsive CSS and Sass.' },
       { title: 'Technical SEO & WPO', text: 'Loading speed, structured data and performance, to rank and convert.' },
     ],
-    geo: { title: 'GEO: visibility in AI', text: 'Generative Engine Optimization: I optimise the site so that AI assistants find it and cite it. As a result, they now mention Nuclio more than its main competitors.', measured: 'Mentions measured with HubSpot.' },
+    geo: { title: 'GEO: visibility in AI', text: 'Generative Engine Optimization: I optimise the site so that AI assistants find it and cite it. As a result, they now mention Nuclio more than its main competitors.', measured: 'Mentions measured with HubSpot' },
     visit: 'Visit nuclio.school',
   },
 
@@ -224,8 +224,8 @@ export default {
     comparisons: [
       {
         title: 'Home page',
-        desktop: { subject: 'Nuclio Digital School home page', before: 'The previous home page, on desktop.', after: 'The new home page. December 2026.' },
-        mobile: { subject: 'Nuclio Digital School home page', caption: 'The home page, on mobile.' },
+        desktop: { subject: 'Nuclio Digital School home page', before: 'The previous home page, on desktop', after: 'The new home page. December 2026' },
+        mobile: { subject: 'Nuclio Digital School home page', caption: 'The home page, on mobile' },
         changes: [
           'Header with several messages, direct access to the master’s programmes and a quiz to help choose.',
           'School figures and partner companies at the top of the page.',
@@ -238,8 +238,8 @@ export default {
       },
       {
         title: 'Organic landing pages',
-        desktop: { subject: 'Landing page for the Master’s in Product Management', before: 'On-site Master’s in Product Management. October 2026.', after: 'Online Master’s in Product Management. December 2026.' },
-        mobile: { subject: 'Landing page for the Master’s in Data Science & AI', caption: 'Master’s in Data Science & AI, on mobile.' },
+        desktop: { subject: 'Landing page for the Master’s in Product Management', before: 'On-site Master’s in Product Management. October 2026', after: 'Online Master’s in Product Management. December 2026' },
+        mobile: { subject: 'Landing page for the Master’s in Data Science & AI', caption: 'Master’s in Data Science & AI, on mobile' },
         changes: [
           'Format, duration and next intake in plain sight, with a button to talk to an advisor.',
           'School figures right below the header.',

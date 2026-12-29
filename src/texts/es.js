@@ -206,7 +206,7 @@ export default {
       { title: 'Estilos avanzados', text: 'CSS y Sass limpio, modular, mantenible y totalmente responsive.' },
       { title: 'SEO técnico y WPO', text: 'Velocidad de carga, datos estructurados y rendimiento para posicionar y convertir.' },
     ],
-    geo: { title: 'GEO: visibilidad en las IA', text: 'Generative Engine Optimization: optimizo la web para que las IA la encuentren y la citen. Gracias a ello, ahora mencionan a Nuclio más que a sus principales competidores.', measured: 'Menciones medidas con HubSpot.' },
+    geo: { title: 'GEO: visibilidad en las IA', text: 'Generative Engine Optimization: optimizo la web para que las IA la encuentren y la citen. Gracias a ello, ahora mencionan a Nuclio más que a sus principales competidores.', measured: 'Menciones medidas con HubSpot' },
     visit: 'Visitar nuclio.school',
   },
 
@@ -230,8 +230,8 @@ export default {
     comparisons: [
       {
         title: 'Home',
-        desktop: { subject: 'Home de Nuclio Digital School', before: 'La home anterior, en escritorio.', after: 'La home nueva. Diciembre de 2026.' },
-        mobile: { subject: 'Home de Nuclio Digital School', caption: 'La home, en móvil.' },
+        desktop: { subject: 'Home de Nuclio Digital School', before: 'La home anterior, en escritorio', after: 'La home nueva. Diciembre de 2026' },
+        mobile: { subject: 'Home de Nuclio Digital School', caption: 'La home, en móvil' },
         changes: [
           'Cabecera con varios mensajes, acceso directo a los másters y a un quiz para elegir.',
           'Cifras de la escuela y empresas colaboradoras al principio de la página.',
@@ -244,8 +244,8 @@ export default {
       },
       {
         title: 'Landings orgánicas',
-        desktop: { subject: 'Landing del máster en Product Management', before: 'Máster presencial en Product Management. Octubre de 2026.', after: 'Máster online en Product Management. Diciembre de 2026.' },
-        mobile: { subject: 'Landing del máster en Data Science & AI', caption: 'Máster en Data Science & AI, en móvil.' },
+        desktop: { subject: 'Landing del máster en Product Management', before: 'Máster presencial en Product Management. Octubre de 2026', after: 'Máster online en Product Management. Diciembre de 2026' },
+        mobile: { subject: 'Landing del máster en Data Science & AI', caption: 'Máster en Data Science & AI, en móvil' },
         changes: [
           'Modalidad, duración y próxima convocatoria a la vista, con un botón para hablar con un asesor.',
           'Cifras de la escuela justo debajo de la cabecera.',
