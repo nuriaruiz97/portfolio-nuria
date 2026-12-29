@@ -1,12 +1,15 @@
 /* Solo Inicio. Lo común a toda la web está en styles.css */
 /* ---------- Cinta ---------- */
-.ticker{overflow:hidden;background:var(--accent);color:var(--black)}
+.ticker{display:block;width:100%;padding:0;border:0;overflow:hidden;cursor:pointer;background:var(--accent);color:var(--black)}
 .ticker-track{display:flex;width:max-content}
-.ticker span{display:flex;align-items:center;gap:24px;margin-right:24px;padding:12px 0;font-size:20px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+.ticker-track>span{display:flex;align-items:center;gap:24px;margin-right:24px;padding:12px 0;font-size:20px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
 .ticker svg{width:18px;height:18px}
 @media (prefers-reduced-motion:no-preference){
   .ticker-track{animation:ticker 36s linear infinite}
   .ticker svg{animation:turn 5s linear infinite}
+  .is-stopped :is(.ticker-track,svg){animation-play-state:paused}
+}
+@media (hover:hover){
   .ticker:hover :is(.ticker-track,svg){animation-play-state:paused}
 }
 @keyframes ticker{to{transform:translateX(-25%)}}

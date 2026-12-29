@@ -16,7 +16,7 @@ html,body{overflow-x:clip}
 body{margin:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--black);color:var(--white);font:400 17px/1.55 var(--body)}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 /* Archivo ancha y gruesa: titulares y rótulos de toda la web */
-h1,h2,h3,h4,.btn,.pj-link,.vertical,.ticker span,.mig,.nx-facts dd,.rd-n,.rd-result strong,.rd-tag,.pj-more summary,.org,.cv-role,.stack .row p{font-family:var(--body);font-weight:800;font-stretch:115%;letter-spacing:-.04em}
+h1,h2,h3,h4,.btn,.pj-link,.vertical,.ticker-track>span,.mig,.nx-facts dd,.rd-n,.rd-result strong,.rd-tag,.pj-more summary,.org,.cv-role,.stack .row p{font-family:var(--body);font-weight:800;font-stretch:115%;letter-spacing:-.04em}
 h1,h2,h3,h4{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 ul,ol{padding:0}
@@ -92,24 +92,25 @@ main:focus{outline:0}
 
 /* ---------- Ajedrezado con un rótulo encima ---------- */
 .claim{position:relative;display:flex;align-items:center;min-height:clamp(440px,42vw,680px);padding:48px var(--gap);background:var(--white);color:var(--black);overflow:hidden}
-.claim>.loud{position:relative;max-width:10.4em;padding:.36em .42em .46em;background:var(--purple);color:var(--white);font-size:clamp(36px,5.3vw,92px)}
+.claim>.loud{position:relative;max-width:10.7em;padding:.4em .54em .5em;background:var(--purple);color:var(--white);font-size:clamp(36px,5.3vw,92px)}
 .claim-low{min-height:clamp(300px,30vw,520px)}
 
 /* ---------- Contacto, al final de cada página ---------- */
 .talk{padding:88px var(--gap) 0;background:var(--purple);overflow:hidden}
-.talk p{margin-bottom:28px;font-size:clamp(30px,3.6vw,64px)}
+.talk p{margin-bottom:28px;font-size:clamp(32px,3.8vw,68px);letter-spacing:-.03em;-webkit-text-stroke-width:max(.034em,1.6px)}
 .talk-mail{display:inline-block;margin-top:40px;font-size:clamp(22px,3.4vw,58px);letter-spacing:-.035em;text-decoration-thickness:3px;text-underline-offset:.16em}
 .talk .ctas{margin-top:32px}
 .talk .board{margin:28px calc(var(--gap)*-1) 0}
 .talk-mail:hover{color:var(--accent)}
 
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:84px}
+.foot a{margin-block:-10px;padding-block:10px}
 .foot a:hover{color:var(--accent)}
 
 /* ---------- Cabecera ---------- */
 .header{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--black);border-bottom:1px solid var(--line-dark)}
 .bar-top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--head);padding-inline:var(--gap)}
-.logo{font-weight:600;text-decoration:none}
+.logo{padding-block:12px;font-weight:600;text-decoration:none}
 .logo span{color:var(--accent)}
 .nav{display:flex;align-items:center;gap:28px;margin-left:auto}
 .nav a{padding:8px 0;text-decoration:none}
@@ -137,7 +138,11 @@ main:focus{outline:0}
 /* ---------- Página Proyectos ---------- */
 .pj-hero{padding:36px var(--gap) 56px;overflow:hidden}
 .pj-hero .warp-line{height:min(25vw,calc(100svh - var(--head) - 290px));min-height:150px}
-.pj-hero p{max-width:34em;margin-top:32px;font-size:clamp(20px,1.7vw,28px);line-height:1.35;letter-spacing:-.01em}
+.pj-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 72px;margin-top:32px}
+.pj-start nav{display:flex;flex-wrap:wrap;align-content:start;gap:4px 28px}
+.pj-start a{padding-block:8px;font-weight:800;font-stretch:115%;font-size:clamp(19px,1.6vw,26px);line-height:1.3;letter-spacing:-.04em;text-decoration-thickness:2px;text-underline-offset:.2em}
+.pj-start a:hover{color:var(--accent)}
+.pj-hero p{max-width:34em;font-size:clamp(20px,1.7vw,28px);line-height:1.35;letter-spacing:-.01em}
 .nx{padding-block:88px 96px}
 .nx-title{font-weight:900;font-stretch:125%;font-size:10.2vw;line-height:1.1;letter-spacing:-.045em;white-space:nowrap}
 .nx .tag{margin-top:16px}
@@ -288,9 +293,6 @@ main:focus{outline:0}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .photo{transition:background-color .25s steps(3)}
   .photo:hover{background-color:var(--accent)}
-  .nx-item{transition:background-color .15s,color .15s}
-  .nx-item:hover{background:var(--white);color:var(--purple)}
-  .chips span:hover,.pj-tech li:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
 }
 
 /* ---------- Tableta y móvil ---------- */
@@ -319,6 +321,8 @@ main:focus{outline:0}
   .talk{padding-top:60px}
   .warp-line{height:40vw}
   .pj-hero .warp-line{height:36vw;min-height:0}
+  .pj-start{grid-template-columns:minmax(0,1fr)}
+  .talk-mail{padding-block:4px}
   .cv-sec .h2{margin-bottom:36px}
   .nx{padding-block:64px}
   .nx-title{font-size:9.6vw}

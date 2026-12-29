@@ -10,7 +10,7 @@ export default function NuclioCase() {
   const t = useText();
   const { nuclio } = t;
   return (
-    <section className="nx" aria-labelledby="nx-title">
+    <section className="nx" id="proyecto-nuclio-school" aria-labelledby="nx-title">
       <div className="wrap">
         <div className="nx-head">
           <div>
@@ -26,8 +26,8 @@ export default function NuclioCase() {
           ))}
         </dl>
         <div className="nx-media pj-media">
-          <BrowserShot tall domain="nuclio.school" src="/assets/img/nuclio-home-despues.jpg" alt={nuclio.fullAlt} />
-          <PhoneShot src="/assets/img/nuclio-home-movil-despues.jpg" alt={nuclio.mobileAlt} />
+          <BrowserShot tall domain="nuclio.school" src="/assets/img/nuclio-home-despues.webp" alt={nuclio.fullAlt} />
+          <PhoneShot src="/assets/img/nuclio-home-movil-despues.webp" alt={nuclio.mobileAlt} />
         </div>
         <h3 className="nx-sub">{nuclio.whatIDo}</h3>
         <div className="nx-grid">

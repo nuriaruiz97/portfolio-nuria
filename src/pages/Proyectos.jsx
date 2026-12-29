@@ -13,7 +13,13 @@ export default function Proyectos() {
     <>
       <div className="pj-hero">
         <h1><span className="sr">{t.projects.title}</span><WarpLine text={t.projects.title} /></h1>
-        <p>{t.projects.intro}</p>
+        <div className="pj-start">
+          <p>{t.projects.intro}</p>
+          <nav aria-label={t.projects.index}>
+            <a href="#proyecto-nuclio-school">nuclio.school</a>
+            {projects.map(({ slug, name }) => <a key={slug} href={`#proyecto-${slug}`}>{name}</a>)}
+          </nav>
+        </div>
       </div>
       <BulgeBoard shape="strip" />
       <NuclioCase />
