@@ -20,7 +20,7 @@ export default function Header({ page, current }) {
   return (
     <header className="header label">
       <div className="bar-top">
-        <a className="logo d" href={t.paths.inicio}>Núria Ruiz<span>_</span></a>
+        <a className="logo d" href={t.paths.inicio}><img src="/favicon.svg" width="36" height="36" alt="" />Núria Ruiz<span>_</span></a>
         <nav className={open ? 'nav open' : 'nav'} id="menu" aria-label={t.nav.label}>
           {Object.entries(links).map(([id, href]) => (
             <a key={id} href={href} aria-current={id === current ? 'page' : undefined} onClick={close}>{t.nav[id]}</a>

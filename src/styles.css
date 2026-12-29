@@ -110,7 +110,10 @@ main:focus{outline:0}
 /* ---------- Cabecera ---------- */
 .header{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--black);border-bottom:1px solid var(--line-dark)}
 .bar-top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--head);padding-inline:var(--gap)}
-.logo{padding-block:12px;font-weight:600;text-decoration:none}
+.logo{display:flex;align-items:center;padding-block:12px;white-space:nowrap;font-weight:600;text-decoration:none}
+.logo img{margin-right:12px}
+/* En los móviles más estrechos no cabe junto al nombre */
+@media (max-width:359px){.logo img{display:none}}
 .logo span{color:var(--accent)}
 .nav{display:flex;align-items:center;gap:28px;margin-left:auto}
 .nav a{padding:8px 0;text-decoration:none}
