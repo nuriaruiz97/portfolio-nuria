@@ -18,7 +18,7 @@ export default function Inicio() {
       <Statement />
       <Services />
       <Work />
-      <div className="ball"><BulgeBoard /></div>
+      <BulgeBoard shape="strip" />
       <HowIWork />
       <Hands />
       <Contact />
@@ -53,6 +53,7 @@ function Hero() {
         </div>
       </div>
       <div className="top-photo">
+        <BulgeBoard shape="column" />
         <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
         <Burst spin className="top-burst" />
       </div>
@@ -64,6 +65,7 @@ function Statement() {
   const { home } = useText();
   return (
     <div className="claim">
+      <BulgeBoard />
       <p className="loud">{home.claim}</p>
     </div>
   );
@@ -171,6 +173,7 @@ function Contact() {
         <a href={LINKEDIN} {...external}>LinkedIn: /in/nuriaruizfont</a>
         <span>© 2026 Núria Ruiz</span>
       </div>
+      <BulgeBoard shape="strip" />
     </section>
   );
 }
