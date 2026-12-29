@@ -497,3 +497,12 @@ main:focus{outline:0}
 @media (min-width:1000px) and (max-height:700px){
   .hero:not(.cv-intro) .hero-type{padding-block:20px}
 }
+
+/* Móvil: el texto deja sitio al asterisco, también en catalán */
+@media (max-width:900px){
+  .contact .shout{max-width:calc(100% - 17vw)}
+  .hero:not(.cv-intro):lang(ca) .word-burst{width:.55em;height:.55em;margin-top:-.275em}
+}
+@media (max-width:360px){
+  :lang(ca) .pj-meta dd{font-size:14px}
+}
