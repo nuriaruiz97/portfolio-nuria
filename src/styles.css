@@ -164,8 +164,8 @@ main:focus{outline:0}
 .hands{overflow:hidden;background:var(--black);padding-top:64px;user-select:none}
 .ascii{position:relative;left:50%;display:grid;width:300ch;margin-left:-150ch;font:700 .546vw/1.076 var(--mono)}
 .ascii pre{grid-area:1/1;font:inherit;font-variant-ligatures:none}
-.robot{margin:0;color:var(--accent);translate:calc(var(--gap-x,0)*-1vw) 0}
-.human{margin:calc(21*1.076em) 0 0 181ch;color:var(--lilac);translate:calc(var(--gap-x,0)*1vw) 0}
+.robot{margin:0;color:var(--accent)}
+.human{margin:calc(21*1.076em) 0 0 181ch;color:var(--lilac)}
 .contact{position:relative;background-color:var(--purple);padding:80px 0 28px;overflow:hidden}
 .contact .wrap{position:relative}
 .contact-burst{position:absolute;right:-5vw;top:56px;width:24vw;height:24vw;color:var(--accent)}
@@ -335,29 +335,22 @@ main:focus{outline:0}
 .anim .hx-mig span:first-child,.anim .nx-mig span:first-child{animation:strike .5s steps(1) both paused}
 .anim .in .hx-mig span:first-child,.anim .hx-mig.in span:first-child,.anim .nx-mig.in span:first-child{animation-play-state:running;animation-delay:.5s}
 @keyframes strike{from{text-decoration-color:transparent;color:var(--white)}}
-.anim .photo img,.anim .statement img{scale:1.14;translate:0 var(--py,0)}
-.anim .ghost>span{display:block;translate:var(--px,0) 0}
 
-/* Glitch suave, en los tonos de la paleta: cada 10 s en los tres titulares principales,
-   una vez al entrar en el resto, y siempre al pasar el ratón */
+/* Glitch suave, en los tonos de la paleta: una vez al entrar y siempre al pasar el ratón */
 .glitch{position:relative}
 .anim .glitch::before,.anim .glitch::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;inset:0;opacity:0;pointer-events:none}
 .anim .glitch::before{color:var(--lilac)}
 .anim .glitch::after{color:var(--neon)}
 .anim .glitch.in::before{animation:glitch-a .36s steps(1) .6s}
 .anim .glitch.in::after{animation:glitch-b .36s steps(1) .64s}
-.anim .glitch.loop.in::before{animation:glitch-a-loop 10s steps(1) .9s infinite}
-.anim .glitch.loop.in::after{animation:glitch-b-loop 10s steps(1) .94s infinite}
 @media (hover:hover){
   .anim .glitch.in:hover::before{animation:glitch-a-hover .36s steps(1)}
   .anim .glitch.in:hover::after{animation:glitch-b-hover .36s steps(1)}
 }
 @keyframes glitch-a{0%{opacity:.8;clip-path:inset(22% 0 68% 0);transform:translate(-.018em,0)}33%{opacity:.8;clip-path:inset(62% 0 26% 0);transform:translate(.014em,0)}66%{opacity:.8;clip-path:inset(40% 0 52% 0);transform:translate(-.01em,0)}100%{opacity:0}}
 @keyframes glitch-a-hover{0%{opacity:.8;clip-path:inset(22% 0 68% 0);transform:translate(-.018em,0)}33%{opacity:.8;clip-path:inset(62% 0 26% 0);transform:translate(.014em,0)}66%{opacity:.8;clip-path:inset(40% 0 52% 0);transform:translate(-.01em,0)}100%{opacity:0}}
-@keyframes glitch-a-loop{0%{opacity:.8;clip-path:inset(22% 0 68% 0);transform:translate(-.018em,0)}1.2%{opacity:.8;clip-path:inset(62% 0 26% 0);transform:translate(.014em,0)}2.4%{opacity:.8;clip-path:inset(40% 0 52% 0);transform:translate(-.01em,0)}3.6%,100%{opacity:0}}
 @keyframes glitch-b{0%{opacity:.8;clip-path:inset(70% 0 18% 0);transform:translate(.018em,0)}33%{opacity:.8;clip-path:inset(30% 0 60% 0);transform:translate(-.014em,0)}66%{opacity:.8;clip-path:inset(54% 0 38% 0);transform:translate(.01em,0)}100%{opacity:0}}
 @keyframes glitch-b-hover{0%{opacity:.8;clip-path:inset(70% 0 18% 0);transform:translate(.018em,0)}33%{opacity:.8;clip-path:inset(30% 0 60% 0);transform:translate(-.014em,0)}66%{opacity:.8;clip-path:inset(54% 0 38% 0);transform:translate(.01em,0)}100%{opacity:0}}
-@keyframes glitch-b-loop{0%{opacity:.8;clip-path:inset(70% 0 18% 0);transform:translate(.018em,0)}1.2%{opacity:.8;clip-path:inset(30% 0 60% 0);transform:translate(-.014em,0)}2.4%{opacity:.8;clip-path:inset(54% 0 38% 0);transform:translate(.01em,0)}3.6%,100%{opacity:0}}
 
 /* Cortina al cambiar de página */
 .curtain{position:fixed;inset:0 0 -80px;z-index:40;pointer-events:none;background:conic-gradient(var(--accent) 25%,transparent 0 50%,var(--accent) 0 75%,transparent 0) 0 100%/108px 80px repeat-x,linear-gradient(var(--purple),var(--purple)) 0 0/100% calc(100% - 80px) no-repeat;visibility:hidden}

@@ -17,8 +17,8 @@ export default function Curriculum() {
         <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
         <div className="hero-type">
           <h1>
-            <Reveal as="span" effect="mask" className="word">Núria<Burst spin className="word-burst" /></Reveal>{' '}
-            <Glitch as="span" className="word accent" text="Ruiz Font" loop />
+            <Reveal as="span" effect="mask" className="word">Núria<Burst className="word-burst" /></Reveal>{' '}
+            <Glitch as="span" className="word accent" text="Ruiz Font" />
           </h1>
           <Ghost size="word" reveal>Ruiz Font</Ghost>
           <Reveal as="p" effect="mask" className="cv-role shout">{cv.role}</Reveal>

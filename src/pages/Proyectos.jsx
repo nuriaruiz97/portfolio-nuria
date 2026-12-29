@@ -15,7 +15,7 @@ export default function Proyectos() {
     <>
       <div className="pj-hero">
         <div className="wrap">
-          <Glitch as="h1" className="giant" text={title} loop>{t.projects.title[0]}<span className="accent">{t.projects.title[1]}</span></Glitch>
+          <Glitch as="h1" className="giant" text={title}>{t.projects.title[0]}<span className="accent">{t.projects.title[1]}</span></Glitch>
           <Ghost size="giant">{title}</Ghost>
           <Reveal as="p">{t.projects.intro}</Reveal>
         </div>

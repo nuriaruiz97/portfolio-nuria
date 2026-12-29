@@ -12,7 +12,7 @@ const scramble = (text, step) =>
     ? text
     : text.replace(/\S/g, (c) => (Math.random() < step / STEPS ? c : SIGNS[Math.floor(Math.random() * SIGNS.length)]));
 
-// Mano robótica y mano humana en ASCII: se descifran al aparecer (y al pasar el ratón) y se acercan al bajar
+// Mano robótica y mano humana en ASCII: se descifran al aparecer y al pasar el ratón
 export default function Hands() {
   const ref = useRef(null);
   const motion = useMotion();
@@ -31,13 +31,11 @@ export default function Hands() {
     const vh = window.innerHeight;
     const box = ref.current.getBoundingClientRect();
     if (!box.height || box.top >= vh || box.bottom <= 0) return;
-    const far = Math.max(0, Math.min(1, (box.top + box.height / 2 - vh / 2) / (vh * 0.6)));
-    ref.current.style.setProperty('--gap-x', (far * 14).toFixed(2));
     if (!decoded && box.top < vh * 0.8) {
       setDecoded(true);
       decode();
     }
-  }, motion);
+  }, motion && !decoded);
 
   return (
     <div className="hands" aria-hidden="true" ref={ref} onMouseEnter={motion ? decode : undefined}>

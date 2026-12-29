@@ -6,8 +6,7 @@ import Migration from '../components/Migration.jsx';
 import { Burst, Checks } from '../components/Banner.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { CvButton, external } from '../components/Links.jsx';
-import { useDrift } from '../hooks/useDrift.js';
-import { Fragment, useRef } from 'react';
+import { Fragment } from 'react';
 import { EMAIL, LINKEDIN } from '../data/contact.js';
 import { projects } from '../data/projects.js';
 import { useText } from '../texts/index.js';
@@ -37,9 +36,9 @@ function Hero() {
         <Ghost size="word" bottom reveal>{t.home.designer}</Ghost>
         <h1>
           <Reveal as="span" effect="mask" className="pre">{t.home.think}</Reveal>{' '}
-          <Reveal as="span" effect="mask" className="word">{t.home.designer}<Burst spin className="word-burst" /></Reveal>{' '}
+          <Reveal as="span" effect="mask" className="word">{t.home.designer}<Burst className="word-burst" /></Reveal>{' '}
           <Reveal as="span" effect="mask" className="pre">{t.home.build}</Reveal>{' '}
-          <Glitch as="span" className="word accent" text={t.home.developer} loop />
+          <Glitch as="span" className="word accent" text={t.home.developer} />
         </h1>
         <Ghost size="word" reveal>{t.home.developer}</Ghost>
         <Reveal as="p" className="lead"><strong>{t.home.hello}.</strong> {t.home.lead}</Reveal>
@@ -58,11 +57,9 @@ function Hero() {
 // El manifiesto entra palabra a palabra
 function Statement() {
   const { home } = useText();
-  const ref = useRef(null);
-  useDrift(ref);
   return (
     <div className="statement">
-      <img ref={ref} src="/assets/img/teclado.jpg" alt="" />
+      <img src="/assets/img/teclado.jpg" alt="" />
       <p>
         {home.claim.split(' ').map((word, i) => (
           <Fragment key={i}>{i > 0 && ' '}<Reveal as="span" className="w">{word}</Reveal></Fragment>
@@ -168,7 +165,7 @@ function Contact() {
   const [user, domain] = EMAIL.split('@');
   return (
     <section className="contact" id="contacto">
-      <Burst spin className="contact-burst" />
+      <Burst className="contact-burst" />
       <div className="wrap">
         <Reveal as="p" effect="mask" className="shout">{t.home.projectInMind}</Reveal>
         <Glitch as="h2" className="big" text={t.letsTalk} />
