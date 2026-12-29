@@ -15,10 +15,10 @@ export default function NuclioCase() {
         <div className="nx-head">
           <div>
             <Glitch as="h2" className="nx-title" text="nuclio.school" id="nx-title">nuclio<span className="accent">.school</span></Glitch>
-            <p className="nx-pill label">{t.currentProject}</p>
+            <p className="tag now label">{t.currentProject}</p>
             <p className="nx-lead">{nuclio.lead}</p>
           </div>
-          <Migration className="nx-mig" aria-label={nuclio.migration} />
+          <Migration className="nx-mig mig" aria-label={nuclio.migration} />
         </div>
         <dl className="nx-facts">
           {nuclio.facts.map(({ label, value }) => (

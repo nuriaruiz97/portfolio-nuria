@@ -3,14 +3,15 @@ import Ticker from '../components/Ticker.jsx';
 import Hands from '../components/Hands.jsx';
 import Migration from '../components/Migration.jsx';
 import { Burst } from '../components/Banner.jsx';
-import { BulgeBoard, WarpLine, WarpTitle } from '../components/Warp.jsx';
-import { CvButton, external } from '../components/Links.jsx';
-import { EMAIL, LINKEDIN } from '../data/contact.js';
+import { BulgeBoard, WarpTitle } from '../components/Warp.jsx';
+import Contact from '../components/Contact.jsx';
+import { CvButton } from '../components/Links.jsx';
 import { projects } from '../data/projects.js';
 import { useText } from '../texts/index.js';
 import '../inicio.css';
 
 export default function Inicio() {
+  const { home } = useText();
   return (
     <div className="home">
       <Hero />
@@ -21,7 +22,7 @@ export default function Inicio() {
       <BulgeBoard shape="strip" />
       <HowIWork />
       <Hands />
-      <Contact />
+      <Contact id="contacto" intro={home.projectInMind} />
     </div>
   );
 }
@@ -97,14 +98,14 @@ function Work() {
         <a className="sec-link" href={t.paths.proyectos}>{t.home.seeDetail}</a>
       </div>
       <div className="cards">
-        <Card className="card-main" href={t.paths.proyectos} name="nuclio.school" img="nuclio-home-nueva" alt={t.home.nuclioAlt} tag={t.currentProject}>
-          <Migration className="hx-mig" />
+        <Card className="card-main" href={t.paths.proyectos} name="nuclio.school" img="nuclio-home-nueva" alt={t.home.nuclioAlt} tag={t.currentProject} kind="now">
+          <Migration className="mig" />
           <p>{t.home.nuclio}</p>
         </Card>
         {projects.map(({ slug, name, design }) => {
           const { tag, cardText, cardAlt } = t.projects.items[slug];
           return (
-            <Card key={slug} href={`${t.paths.proyectos}#proyecto-${slug}`} name={name} img={slug} alt={cardAlt} tag={tag} design={design}>
+            <Card key={slug} href={`${t.paths.proyectos}#proyecto-${slug}`} name={name} img={slug} alt={cardAlt} tag={tag} kind={design ? 'ux' : ''}>
               <p>{cardText}</p>
             </Card>
           );
@@ -115,13 +116,13 @@ function Work() {
 }
 
 // `--letters` ajusta la letra para que el nombre quepa entero en una línea
-function Card({ className = '', href, name, img, alt, tag, design, children }) {
+function Card({ className = '', href, name, img, alt, tag, kind = '', children }) {
   return (
     <a className={`card ${className}`} href={href} style={{ '--letters': name.length }}>
       <div className="card-img"><img loading="lazy" src={`/assets/img/${img}.jpg`} alt={alt} /></div>
       <div className="card-txt">
         <h3>{name}</h3>
-        <p className={design ? 'card-tag label ux' : 'card-tag label'}>{tag}</p>
+        <p className={`tag label ${kind}`}>{tag}</p>
         {children}
         <span className="arrow" aria-hidden="true">↗</span>
       </div>
@@ -156,23 +157,6 @@ function HowIWork() {
           ))}
         </ol>
       </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const t = useText();
-  const [user, domain] = EMAIL.split('@');
-  return (
-    <section className="talk" id="contacto">
-      <p className="loud hollow">{t.home.projectInMind}</p>
-      <h2><span className="sr">{t.letsTalk}</span><WarpLine text={t.letsTalk} /></h2>
-      <a className="loud talk-mail" href={`mailto:${EMAIL}`}>{user}<wbr />@{domain}</a>
-      <div className="foot label">
-        <a href={LINKEDIN} {...external}>LinkedIn: /in/nuriaruizfont</a>
-        <span>© 2026 Núria Ruiz</span>
-      </div>
-      <BulgeBoard shape="strip" />
     </section>
   );
 }

@@ -1,42 +1,32 @@
 import NuclioCase from '../components/NuclioCase.jsx';
 import NuclioRedesign from '../components/NuclioRedesign.jsx';
 import { BrowserShot, PhoneShot } from '../components/Shots.jsx';
-import { BulgeBoard } from '../components/Warp.jsx';
-import { Ghost, Glitch } from '../components/Titles.jsx';
-import { MailButton, VisitLink } from '../components/Links.jsx';
+import { BulgeBoard, WarpLine } from '../components/Warp.jsx';
+import Contact from '../components/Contact.jsx';
+import { VisitLink } from '../components/Links.jsx';
 import { projects } from '../data/projects.js';
 import { useText } from '../texts/index.js';
 
 export default function Proyectos() {
   const t = useText();
-  const title = t.projects.title.join('');
   return (
     <>
       <div className="pj-hero">
-        <div className="wrap">
-          <Glitch as="h1" className="giant" text={title}>{t.projects.title[0]}<span className="accent">{t.projects.title[1]}</span></Glitch>
-          <Ghost size="giant">{title}</Ghost>
-          <p>{t.projects.intro}</p>
-        </div>
+        <h1><span className="sr">{t.projects.title}</span><WarpLine text={t.projects.title} /></h1>
+        <p>{t.projects.intro}</p>
       </div>
       <BulgeBoard shape="strip" />
       <NuclioCase />
       <NuclioRedesign />
       <section>
-        <div className="pj-more-title">
+        <div className="claim claim-low">
           <BulgeBoard />
-          <h2 className="h2">{t.projects.more}</h2>
+          <h2 className="loud">{t.projects.more}</h2>
         </div>
         {/* Los fondos claros y oscuros se alternan */}
         {projects.map((project, i) => <Project key={project.slug} light={i % 2 === 0} {...project} {...t.projects.items[project.slug]} />)}
       </section>
-      <section className="band">
-        <div className="wrap">
-          <h2>{t.projects.next}</h2>
-          <MailButton />
-        </div>
-      </section>
-      <BulgeBoard shape="strip" />
+      <Contact intro={t.projects.next} />
     </>
   );
 }
@@ -48,7 +38,7 @@ function Project({ light, slug, name, tag, design, title, site, domain, url, sum
       <div className="wrap">
         <div className="pj-head">
           <h3>{name}</h3>
-          <p className={design ? 'label pj-tag ux' : 'label pj-tag'}>{tag}</p>
+          <p className={design ? 'tag label ux' : 'tag label'}>{tag}</p>
           <p className="pj-title">{title}</p>
         </div>
         <div className="pj-media">

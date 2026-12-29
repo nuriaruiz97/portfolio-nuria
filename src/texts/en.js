@@ -71,7 +71,7 @@ export default {
   },
 
   projects: {
-    title: ['Proj', 'ects'],
+    title: 'Projects',
     intro: 'Real websites, in production, for real clients. Some I designed, some I coded, and on a few I did both. You can scroll inside each screenshot to explore the whole site.',
     more: 'More projects',
     next: 'Shall we build the next one?',

@@ -74,7 +74,7 @@ export default {
   },
 
   projects: {
-    title: ['Proyec', 'tos'],
+    title: 'Proyectos',
     intro: 'Webs reales, en producción, para clientes reales. Unas las he diseñado, otras las he programado, y en algunas he hecho las dos cosas. Puedes desplazarte dentro de cada captura para recorrer la web entera.',
     more: 'Más proyectos',
     next: '¿Construimos el siguiente?',

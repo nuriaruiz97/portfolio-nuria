@@ -6,12 +6,3 @@ export function Glitch({ as: Tag = 'div', text, className = '', children = text,
     </Tag>
   );
 }
-
-// Texto decorativo en contorno, cortado por la mitad. `size`: word o giant
-export function Ghost({ size, bottom, children }) {
-  return (
-    <div className={`${size} ghost cut${bottom ? ' bottom' : ''}`} aria-hidden="true">
-      <span>{children}</span>
-    </div>
-  );
-}

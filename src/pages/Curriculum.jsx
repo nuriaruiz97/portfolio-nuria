@@ -1,10 +1,8 @@
-import { Fragment } from 'react';
 import Photo from '../components/Photo.jsx';
 import { Burst } from '../components/Banner.jsx';
-import { BulgeBoard } from '../components/Warp.jsx';
-import { Ghost, Glitch } from '../components/Titles.jsx';
-import { CvButton, MailButton, external } from '../components/Links.jsx';
-import { LINKEDIN } from '../data/contact.js';
+import { BulgeBoard, WarpTitle } from '../components/Warp.jsx';
+import Contact from '../components/Contact.jsx';
+import { CvButton, MailButton } from '../components/Links.jsx';
 import { stack } from '../data/stack.js';
 import { useText } from '../texts/index.js';
 
@@ -13,24 +11,30 @@ export default function Curriculum() {
   const { cv } = t;
   return (
     <>
-      <div className="hero cv-intro">
-        <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
-        <div className="hero-type">
+      <div className="top top-cv">
+        <div className="top-text">
           <h1>
-            <span className="word">Núria<Burst spin className="word-burst" /></span>{' '}
-            <Glitch as="span" className="word accent" text="Ruiz Font" />
+            <span className="sr">Núria Ruiz Font</span>
+            <WarpTitle lines={[
+              { text: 'Núria', size: 1.1 },
+              { text: 'Ruiz Font', size: 1, className: 'accent', glitch: true },
+            ]} />
           </h1>
-          <Ghost size="word">Ruiz Font</Ghost>
-          <p className="cv-role shout">{cv.role}</p>
-          <p className="cv-bio">{cv.bio}</p>
-          <p className="cv-bio2">{cv.bio2}</p>
-          <div className="ctas">
-            <CvButton look="primary" />
-            <MailButton look="ghost">{cv.write}</MailButton>
+          <div>
+            <p className="cv-role">{cv.role}</p>
+            <p className="cv-bio">{cv.bio}</p>
+            <p className="cv-bio2">{cv.bio2}</p>
+            <div className="ctas">
+              <CvButton look="primary" />
+              <MailButton look="ghost">{cv.write}</MailButton>
+            </div>
           </div>
         </div>
+        <div className="top-photo">
+          <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
+          <Burst spin className="top-burst" />
+        </div>
       </div>
-
       <BulgeBoard shape="strip" />
       <Section title={cv.experience} tone="light">
         <div>
@@ -42,7 +46,7 @@ export default function Curriculum() {
         </div>
       </Section>
 
-      <Section title={cv.education} tone="fog">
+      <Section title={cv.education}>
         <div>
           <Entry when="2025 – 2026" org={cv.master.name} position={cv.master.school}>
             <p>{cv.master.text}</p>
@@ -56,12 +60,10 @@ export default function Curriculum() {
         </div>
       </Section>
 
-      <Section title={cv.languages} tone="light">
+      <Section title={cv.languages} tone="cv-violet">
         <div>
-          <p className="cv-langs">
-            {cv.languageList.split(' · ').map((item, i) => (
-              <Fragment key={item}>{i > 0 && ' · '}<span>{item}</span></Fragment>
-            ))}
+          <p className="cv-langs loud">
+            {cv.languageList.split(' · ').map((item) => <span key={item}>{item}</span>)}
           </p>
         </div>
       </Section>
@@ -78,17 +80,7 @@ export default function Curriculum() {
         </div>
       </Section>
 
-      <section className="band">
-        <div className="wrap">
-          <h2>{t.letsTalk}</h2>
-          <div className="ctas">
-            <MailButton />
-            <CvButton />
-            <a className="btn btn-ghost" href={LINKEDIN} {...external}>LinkedIn</a>
-          </div>
-        </div>
-      </section>
-      <BulgeBoard shape="strip" />
+      <Contact intro={t.home.projectInMind}><CvButton /></Contact>
     </>
   );
 }

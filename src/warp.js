@@ -72,7 +72,8 @@ export function waveLines(lines, { width, height, wave }) {
   });
   return lines.map(({ text }, i) => {
     // Sitio para la tilde, si la línea lleva alguna
-    const gap = i === 0 ? 0 : height * (/[ÀÁÈÉÍÏÒÓÚÜÑ]/i.test(text) ? 0.08 : 0.024);
+    const accent = /[ÀÁÈÉÍÏÒÓÚÜÑ]/i.test(text);
+    const gap = height * (i === 0 ? accent && 0.13 : accent ? 0.08 : 0.024);
     return fit(text, width, (u) => edges[i](u) + gap, edges[i + 1]);
   });
 }
