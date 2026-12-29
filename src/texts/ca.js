@@ -45,6 +45,7 @@ export default {
     facts: 'Barcelona · Castellà, català i anglès',
     seeProjects: 'Veure projectes',
     myCv: 'El meu currículum',
+    stopTicker: 'Atura la cinta',
     ticker: ['UI Developer', 'Frontend', 'UX/UI Design', 'Figma → codi', 'Astro', 'React', 'Accessibilitat', 'SEO tècnic', 'Pixel perfect'],
     claim: 'La creativitat es dissenya, es pensa i es programa.',
     whatIDo: ['El que', 'faig'],
@@ -71,8 +72,9 @@ export default {
   },
 
   projects: {
-    title: ['Projec', 'tes'],
+    title: 'Projectes',
     intro: 'Webs reals, en producció, per a clients reals. Unes les he dissenyat, d’altres les he programat, i en algunes he fet totes dues coses. Pots desplaçar-te dins de cada captura per recórrer la web sencera.',
+    index: 'Índex de projectes',
     more: 'Més projectes',
     next: 'Construïm el següent?',
     tech: 'Tecnologies',

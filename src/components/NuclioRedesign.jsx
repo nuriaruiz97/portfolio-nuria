@@ -9,7 +9,7 @@ export default function NuclioRedesign() {
   return (
     <section className="rd light" id="rediseno-nuclio" aria-labelledby="rd-title">
       <div className="wrap">
-        <h2 className="h2" id="rd-title">{redesign.title[0]}<br />{redesign.title[1]}</h2>
+        <h2 className="h2" id="rd-title">{redesign.title[0]}<br /><span className="hollow">{redesign.title[1]}</span></h2>
         <p className="rd-lead">{redesign.lead}</p>
         <ol className="rd-steps">
           {redesign.steps.map(({ title, text }, i) => (

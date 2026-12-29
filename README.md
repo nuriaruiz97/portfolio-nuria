@@ -51,6 +51,8 @@ Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curr
 │   ├── components/         # Piezas: tarjetas, capturas, titulares, manos ASCII...
 │   ├── hooks/              # Navegación, scroll y movimiento
 │   ├── data/               # Lo que no se traduce: enlaces, tecnologías y capturas
+│   ├── warp.js             # Letras y ajedrezado deformados de la portada
+│   ├── inicio.css          # Lo que solo usa Inicio
 │   └── styles.css
 ├── public/                 # Se publica tal cual
 │   ├── assets/             # Imágenes y CV en PDF

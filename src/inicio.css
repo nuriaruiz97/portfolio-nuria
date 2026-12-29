@@ -1,0 +1,114 @@
+/* Solo Inicio. Lo común a toda la web está en styles.css */
+/* ---------- Cinta ---------- */
+.ticker{display:block;width:100%;padding:0;border:0;overflow:hidden;cursor:pointer;background:var(--accent);color:var(--black)}
+.ticker-track{display:flex;width:max-content}
+.ticker-track>span{display:flex;align-items:center;gap:24px;margin-right:24px;padding:12px 0;font-size:20px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+.ticker svg{width:18px;height:18px}
+@media (prefers-reduced-motion:no-preference){
+  .ticker-track{animation:ticker 36s linear infinite}
+  .ticker svg{animation:turn 5s linear infinite}
+  .is-stopped :is(.ticker-track,svg){animation-play-state:paused}
+}
+@media (hover:hover){
+  .ticker:hover :is(.ticker-track,svg){animation-play-state:paused}
+}
+@keyframes ticker{to{transform:translateX(-25%)}}
+@keyframes turn{to{transform:rotate(1turn)}}
+
+/* ---------- Lo que hago ---------- */
+.does{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);background:var(--white);color:var(--black)}
+.does-title{display:flow-root;padding:80px var(--gap);background:var(--black);color:var(--white)}
+.does h2{font-size:clamp(80px,10.4vw,180px);line-height:.94}
+.does h2 span{display:block}
+.does-note{display:inline-block;margin-top:36px;padding:12px 20px;background:var(--accent);color:var(--black);font-size:clamp(21px,2.1vw,34px);letter-spacing:-.03em;rotate:-5deg}
+.does-list{display:grid;align-content:center;gap:44px;padding:80px 48px}
+.does-list h3{margin-bottom:8px;font-size:clamp(28px,3vw,50px);line-height:1.1;letter-spacing:-.045em;color:var(--purple)}
+.does-list p{max-width:34em;font-size:clamp(19px,1.6vw,26px);line-height:1.4;letter-spacing:-.01em}
+
+/* ---------- Proyectos ---------- */
+.show{padding:112px var(--gap) 128px;overflow:hidden}
+.show-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:64px}
+.show h2{font-size:clamp(54px,9.4vw,164px);line-height:.94}
+.show h2 .hollow{display:block}
+.sec-link{padding-bottom:4px;border-bottom:3px solid var(--accent);text-decoration:none}
+.sec-link::after{content:" →"}
+.sec-link:hover{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card{display:flex;flex-direction:column;border:3px solid var(--white);text-decoration:none}
+.card-img{overflow:hidden;border-bottom:3px solid var(--white)}
+.card-img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.card-txt{container-type:inline-size;position:relative;flex:1;padding:24px 24px 32px}
+.card h3{margin-bottom:8px;padding-right:44px;font-weight:900;font-size:min(calc((100cqw - 44px)/var(--letters)/.64),28px);line-height:1.2;white-space:nowrap}
+.card .tag{margin-bottom:12px}
+.card p:not(.tag,.mig){color:var(--muted)}
+.arrow{position:absolute;right:22px;top:18px;font-weight:700;font-size:32px;line-height:1.2;color:var(--accent)}
+.card .mig{margin:8px 0 16px}
+.card:is(:hover,:focus-visible){background:var(--accent);color:var(--black)}
+.card:is(:hover,:focus-visible) :is(p:not(.tag),.arrow,.mig span:first-child){color:var(--black)}
+.card:is(:hover,:focus-visible) .tag.now{background:var(--black);color:var(--accent)}
+/* nuclio.school: la captura entera, sin recortar ni ampliar */
+.card-main{grid-column:1/-1}
+.card-main .card-img img{aspect-ratio:1595/997}
+@media (min-width:901px){
+  .card-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .card-main .card-img{order:1;border:0;border-left:3px solid var(--white);background:#131313}
+  .card-main .card-txt{align-content:center;padding:32px 36px}
+  .card-main h3{padding:0;font-size:min(calc(100cqw/var(--letters)/.64),64px)}
+  .card-main .tag{margin-block:12px 16px}
+}
+
+/* ---------- Cómo trabajo ---------- */
+.how{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);margin-bottom:56px}
+.how .photo{min-height:360px}
+.keys{display:flex;flex-wrap:wrap;gap:16px 36px}
+.kw{display:flex;gap:12px}
+.key{display:grid;place-items:center;width:64px;height:64px;background:var(--black);color:var(--white);font:700 24px/1 var(--mono);border-radius:8px;box-shadow:inset 0 -6px 0 #42364B}
+.how .intro{max-width:15em;margin-top:36px;font-size:clamp(28px,2.9vw,46px);line-height:1.1}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 48px;margin-top:48px}
+.steps h3{margin-bottom:8px;font-size:27px;line-height:1.15;color:var(--purple)}
+.steps p{font-size:16px;color:var(--body-dark)}
+
+/* Manos en ASCII: 300 columnas de ancho; en móvil se amplía y se recorta por los lados */
+.hands{overflow:hidden;background:var(--black);padding-top:64px;user-select:none}
+.ascii{position:relative;left:50%;display:grid;width:300ch;margin-left:-150ch;font:700 .546vw/1.076 var(--mono)}
+.ascii pre{grid-area:1/1;font:inherit;font-variant-ligatures:none}
+.robot{margin:0;color:var(--accent)}
+.human{margin:calc(21*1.076em) 0 0 181ch;color:var(--lilac)}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card{transition:background-color .15s ease,color .15s ease}
+  .arrow{transition:translate .3s var(--ease-out)}
+  .card:hover .arrow{translate:5px -5px}
+  .key{transition:translate .08s,box-shadow .08s}
+  .key:hover{translate:0 3px;box-shadow:inset 0 -2px 0 #42364B}
+}
+
+@media (max-width:1240px){
+  .key{width:min(64px,40.6vw/var(--keys))}
+}
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .does{grid-template-columns:minmax(0,1fr)}
+  .does-title{padding-block:60px 56px}
+  .does-list{padding:56px var(--gap) 64px}
+  .show{padding-block:64px 80px}
+  .show-head{margin-bottom:40px}
+  .cards{gap:28px}
+  .how{grid-template-columns:minmax(0,1fr);margin-bottom:40px}
+  .how .photo{min-height:220px}
+  .kw{gap:8px}
+  .key{width:min(42px,(100vw - 2*var(--gap))/var(--keys) - 8px);height:46px;font-size:18px;border-radius:6px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hands{padding-top:48px}
+  .ascii{margin-left:-156ch;font-size:.8vw}
+}
+@media (max-width:600px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .show h2{font-size:min(54px,15vw)}
+  .card-txt{padding:20px 20px 28px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+}

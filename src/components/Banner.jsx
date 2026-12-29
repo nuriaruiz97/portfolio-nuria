@@ -17,15 +17,3 @@ export function Burst({ spin, className = '' }) {
     </svg>
   );
 }
-
-// Ajedrezado de dos filas, del color del texto, que se desliza al hacer scroll
-export function Checks({ className = '' }) {
-  const ref = useRef(null);
-  useScrollFrame(() => {
-    const { top, height } = ref.current.getBoundingClientRect();
-    if (!height || top > window.innerHeight || top + height < 0) return;
-    ref.current.style.backgroundPositionX = `${(-top * 0.15).toFixed(1)}px`;
-  }, useMotion());
-
-  return <div ref={ref} className={`checks ${className}`} aria-hidden="true" />;
-}

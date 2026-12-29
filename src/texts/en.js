@@ -45,6 +45,7 @@ export default {
     facts: 'Barcelona · Spanish, Catalan and English',
     seeProjects: 'See projects',
     myCv: 'My CV',
+    stopTicker: 'Pause the ribbon',
     ticker: ['UI Developer', 'Front-End', 'UX/UI Design', 'Figma → code', 'Astro', 'React', 'Accessibility', 'Technical SEO', 'Pixel perfect'],
     claim: 'Creativity is designed, thought through and coded.',
     whatIDo: ['What', 'I do'],
@@ -71,8 +72,9 @@ export default {
   },
 
   projects: {
-    title: ['Proj', 'ects'],
+    title: 'Projects',
     intro: 'Real websites, in production, for real clients. Some I designed, some I coded, and on a few I did both. You can scroll inside each screenshot to explore the whole site.',
+    index: 'Project index',
     more: 'More projects',
     next: 'Shall we build the next one?',
     tech: 'Technologies',

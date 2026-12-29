@@ -5,7 +5,7 @@ import { useText } from '../texts/index.js';
 // Qué enseña el aro según lo que hay debajo (el texto, en `cursor`); gana la primera coincidencia
 const STATES = [
   ['.pj-view, .pj-phone', 'is-label', 'scroll'],
-  ['.hx, .card', 'is-label', 'view'],
+  ['.card', 'is-label', 'view'],
   ['.btn, .pj-link', 'is-link is-btn'],
   ['a, button, summary', 'is-link'],
 ];
