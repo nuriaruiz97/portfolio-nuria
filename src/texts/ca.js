@@ -45,6 +45,8 @@ export default {
     facts: 'Barcelona · Castellà, català i anglès',
     seeProjects: 'Veure projectes',
     myCv: 'El meu currículum',
+    showPhoto: 'Veure foto',
+    showAscii: 'Veure ASCII',
     ticker: ['UI Developer', 'Frontend', 'UX/UI Design', 'Figma → codi', 'Astro', 'React', 'Accessibilitat', 'SEO tècnic', 'Pixel perfect'],
     claim: 'La creativitat es dissenya, es pensa i es programa.',
     whatIDo: ['El que', 'faig'],

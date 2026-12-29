@@ -51,7 +51,9 @@ Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curr
 │   ├── components/         # Piezas: tarjetas, capturas, titulares, manos ASCII...
 │   ├── hooks/              # Navegación, scroll y movimiento
 │   ├── data/               # Lo que no se traduce: enlaces, tecnologías y capturas
-│   └── styles.css
+│   ├── ascii.js            # Letras grandes, bloques y asterisco hechos con caracteres
+│   ├── inicio.css          # Estilo de la portada (años 90 y ASCII)
+│   └── styles.css          # Estilo común y del resto de páginas
 ├── public/                 # Se publica tal cual
 │   ├── assets/             # Imágenes y CV en PDF
 │   ├── hiring-day/         # Demo del Hiring Day (HTML independiente)
