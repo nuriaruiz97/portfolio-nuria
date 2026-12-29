@@ -36,7 +36,7 @@ function Hero() {
         <Ghost size="word" bottom reveal>{t.home.designer}</Ghost>
         <h1>
           <Reveal as="span" effect="mask" className="pre">{t.home.think}</Reveal>{' '}
-          <Reveal as="span" effect="mask" className="word">{t.home.designer}<Burst className="word-burst" /></Reveal>{' '}
+          <Reveal as="span" effect="mask" className="word">{t.home.designer}<Burst spin className="word-burst" /></Reveal>{' '}
           <Reveal as="span" effect="mask" className="pre">{t.home.build}</Reveal>{' '}
           <Glitch as="span" className="word accent" text={t.home.developer} />
         </h1>
@@ -165,7 +165,7 @@ function Contact() {
   const [user, domain] = EMAIL.split('@');
   return (
     <section className="contact" id="contacto">
-      <Burst className="contact-burst" />
+      <Burst spin className="contact-burst" />
       <div className="wrap">
         <Reveal as="p" effect="mask" className="shout">{t.home.projectInMind}</Reveal>
         <Glitch as="h2" className="big" text={t.letsTalk} />
