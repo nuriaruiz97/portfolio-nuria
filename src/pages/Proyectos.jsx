@@ -1,7 +1,7 @@
 import NuclioCase from '../components/NuclioCase.jsx';
 import NuclioRedesign from '../components/NuclioRedesign.jsx';
 import { BrowserShot, PhoneShot } from '../components/Shots.jsx';
-import { Checks } from '../components/Banner.jsx';
+import { BulgeBoard } from '../components/Warp.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { MailButton, VisitLink } from '../components/Links.jsx';
 import { projects } from '../data/projects.js';
@@ -19,12 +19,13 @@ export default function Proyectos() {
           <p>{t.projects.intro}</p>
         </div>
       </div>
-      <Checks className="to-purple" />
+      <BulgeBoard shape="strip" />
       <NuclioCase />
       <NuclioRedesign />
-      <section className="pj-list">
-        <div className="wrap">
-          <h2 className="h2 pj-h">{t.projects.more}</h2>
+      <section>
+        <div className="pj-more-title">
+          <BulgeBoard />
+          <h2 className="h2">{t.projects.more}</h2>
         </div>
         {/* Los fondos claros y oscuros se alternan */}
         {projects.map((project, i) => <Project key={project.slug} light={i % 2 === 0} {...project} {...t.projects.items[project.slug]} />)}
@@ -35,6 +36,7 @@ export default function Proyectos() {
           <MailButton />
         </div>
       </section>
+      <BulgeBoard shape="strip" />
     </>
   );
 }

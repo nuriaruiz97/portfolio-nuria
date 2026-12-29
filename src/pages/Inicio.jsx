@@ -53,7 +53,6 @@ function Hero() {
         </div>
       </div>
       <div className="top-photo">
-        <BulgeBoard shape="column" />
         <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
         <Burst spin className="top-burst" />
       </div>

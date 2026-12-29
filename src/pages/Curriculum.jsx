@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import Photo from '../components/Photo.jsx';
-import { Burst, Checks } from '../components/Banner.jsx';
+import { Burst } from '../components/Banner.jsx';
+import { BulgeBoard } from '../components/Warp.jsx';
 import { Ghost, Glitch } from '../components/Titles.jsx';
 import { CvButton, MailButton, external } from '../components/Links.jsx';
 import { LINKEDIN } from '../data/contact.js';
@@ -30,7 +31,7 @@ export default function Curriculum() {
         </div>
       </div>
 
-      <Checks className="to-light" />
+      <BulgeBoard shape="strip" />
       <Section title={cv.experience} tone="light">
         <div>
           {cv.jobs.map(({ tasks, ...job }) => (
@@ -65,6 +66,7 @@ export default function Curriculum() {
         </div>
       </Section>
 
+      <BulgeBoard shape="strip" />
       <Section title={cv.technologies}>
         <div className="stack">
           {stack.map((items, i) => (
@@ -86,6 +88,7 @@ export default function Curriculum() {
           </div>
         </div>
       </section>
+      <BulgeBoard shape="strip" />
     </>
   );
 }

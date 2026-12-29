@@ -37,7 +37,7 @@ export function WarpLine({ text }) {
 }
 
 // Ajedrezado abombado: el bulto se desplaza al bajar la página.
-// `panel` va detrás de la frase; `column` y `strip` repiten los cuadros en otros puntos de la portada
+// `panel` es el grande, detrás de un texto; `strip`, la franja que separa secciones
 const BOARDS = {
   panel: {
     size: [1440, 600],
@@ -45,10 +45,6 @@ const BOARDS = {
       { x: 1090 - progress * 300, y: 300, r: 350, force: 1.05 },
       { x: 330 + progress * 200, y: 470, r: 260, force: -0.6 },
     ],
-  },
-  column: {
-    size: [80, 900],
-    bumps: (progress) => [{ x: 40, y: 1000 - progress * 1100, r: 230, force: 0.7 }],
   },
   strip: {
     size: [1440, 120],

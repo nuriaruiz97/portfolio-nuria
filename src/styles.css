@@ -53,9 +53,11 @@ main:focus{outline:0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Piezas del banner de LinkedIn: ajedrezado y asterisco */
-.checks{--cell:54px;height:calc(var(--cell)*1.5);background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/calc(var(--cell)*2) 100%}
-.to-light{color:var(--white)}
-.to-purple{color:var(--purple)}
+/* Ajedrezado (Warp.jsx): `panel` de fondo tras un texto, `strip` entre secciones y al final de cada página */
+.board{position:relative;background:var(--white);color:var(--black);overflow:hidden}
+.board svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);fill:currentColor}
+.board-panel{position:absolute;inset:0}
+.board-strip{height:clamp(84px,8.4vw,160px)}
 .burst{display:block;overflow:visible}
 .word{position:relative}
 .word-burst{position:absolute;right:0;top:50%;width:1.1em;height:1.1em;margin-top:-.55em;color:var(--neon)}
@@ -108,7 +110,6 @@ main:focus{outline:0}
 /* ---------- Lo que hago ---------- */
 .services{padding-block:64px 80px;overflow:hidden}
 .note{position:relative;display:inline-block;margin:12px 0 0 8px;padding:16px 24px;background:var(--white);color:var(--black);font-size:clamp(24px,3.4vw,56px);transform:rotate(-5deg)}
-.services-checks{float:right;width:324px;margin-top:20px;color:var(--neon)}
 .services-list{clear:both;display:grid;gap:44px;padding-top:64px}
 .services-list>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 40px;align-items:start}
 .services-list h3{font-size:clamp(30px,3vw,48px);line-height:1.15}
@@ -182,6 +183,8 @@ main:focus{outline:0}
 /* ---------- Página Proyectos ---------- */
 .pj-hero{padding-top:40px;overflow:hidden}
 .pj-hero p{max-width:60ch;padding:36px 0 56px;font-size:20px}
+.pj-more-title{position:relative;display:flex;align-items:center;min-height:clamp(300px,30vw,520px);overflow:hidden}
+.pj-more-title h2{position:relative;margin-left:var(--gap);padding:.18em .3em;background:var(--purple);color:var(--white)}
 .nx{background:var(--purple);padding-block:64px 72px}
 .nx-title{font-size:14vw;line-height:1.08;letter-spacing:-.02em;white-space:nowrap}
 .nx-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
@@ -251,8 +254,6 @@ main:focus{outline:0}
 .rd-list li{font-size:18px}
 
 /* Fichas de proyecto */
-.pj-list{padding-top:72px}
-.pj-h{margin-bottom:36px}
 .pj{padding-block:64px 72px}
 .pj .wrap{display:grid;align-items:start;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px 48px}
 .pj-head{grid-column:1/-1}
@@ -383,7 +384,6 @@ main:focus{outline:0}
   .how .photo{min-height:220px}
   .kw{gap:8px}
   .key{width:min(42px,(100vw - 2*var(--gap))/var(--keys) - 6px);height:46px;font-size:18px;border-radius:6px}
-  .checks{--cell:32px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nx-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nx-facts dd{font-size:21px}
@@ -414,7 +414,6 @@ main:focus{outline:0}
   .card h3{font-size:28px}
 }
 @media (max-width:600px){
-  .services-checks{float:none;width:192px;margin:28px 0 0 auto}
   .steps{grid-template-columns:minmax(0,1fr);gap:28px}
   .nx-facts dd{font-size:5.2vw}
   .btn{width:100%}
