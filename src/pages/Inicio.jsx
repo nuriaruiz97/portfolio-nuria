@@ -2,52 +2,59 @@ import Photo from '../components/Photo.jsx';
 import Ticker from '../components/Ticker.jsx';
 import Hands from '../components/Hands.jsx';
 import Migration from '../components/Migration.jsx';
-import { Burst, Checks } from '../components/Banner.jsx';
-import { Ghost, Glitch } from '../components/Titles.jsx';
+import { Burst } from '../components/Banner.jsx';
+import { BulgeBoard, WarpLine, WarpTitle } from '../components/Warp.jsx';
 import { CvButton, external } from '../components/Links.jsx';
 import { EMAIL, LINKEDIN } from '../data/contact.js';
 import { projects } from '../data/projects.js';
 import { useText } from '../texts/index.js';
+import '../inicio.css';
 
 export default function Inicio() {
   return (
-    <>
+    <div className="home">
       <Hero />
       <Ticker />
       <Statement />
       <Services />
       <Work />
-      <Checks className="to-light" />
       <HowIWork />
       <Hands />
-      <Checks className="to-purple" />
       <Contact />
-    </>
+    </div>
   );
 }
 
 function Hero() {
   const t = useText();
+  const { think, designer, build, developer } = t.home;
   return (
-    <div className="hero">
-      <div className="hero-type">
-        <Ghost size="word" bottom>{t.home.designer}</Ghost>
+    <div className="top">
+      <div className="top-text">
         <h1>
-          <span className="pre">{t.home.think}</span>{' '}
-          <span className="word">{t.home.designer}<Burst spin className="word-burst" /></span>{' '}
-          <span className="pre">{t.home.build}</span>{' '}
-          <Glitch as="span" className="word accent" text={t.home.developer} />
+          <span className="sr">{`${think} ${designer} ${build} ${developer}`}</span>
+          <WarpTitle lines={[
+            { text: think, size: 0.7 },
+            { text: designer, size: 1.25 },
+            { text: build, size: 0.7 },
+            { text: developer, size: 1.2, className: 'accent', glitch: true },
+          ]} />
         </h1>
-        <Ghost size="word">{t.home.developer}</Ghost>
-        <p className="lead"><strong>{t.home.hello}.</strong> {t.home.lead}</p>
-        <p className="hero-facts label">{t.home.facts}</p>
-        <div className="ctas">
-          <a className="btn btn-primary" href={t.paths.proyectos}>{t.home.seeProjects}</a>
-          <a className="btn btn-ghost" href={t.paths.curriculum}>{t.home.myCv}</a>
-          <CvButton />
+        <div>
+          <p className="top-hello">{t.home.hello}.</p>
+          <p className="top-lead">{t.home.lead}</p>
+          <p className="top-facts label">{t.home.facts}</p>
+          <div className="ctas">
+            <a className="btn btn-primary" href={t.paths.proyectos}>{t.home.seeProjects}</a>
+            <a className="btn btn-ghost" href={t.paths.curriculum}>{t.home.myCv}</a>
+            <CvButton />
+          </div>
         </div>
       </div>
-      <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
+      <div className="top-photo">
+        <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
+        <Burst spin className="top-burst" />
+      </div>
     </div>
   );
 }
@@ -55,9 +62,9 @@ function Hero() {
 function Statement() {
   const { home } = useText();
   return (
-    <div className="statement">
-      <img src="/assets/img/teclado.jpg" alt="" />
-      <p>{home.claim}</p>
+    <div className="claim">
+      <BulgeBoard />
+      <p className="loud">{home.claim}</p>
     </div>
   );
 }
@@ -65,16 +72,15 @@ function Statement() {
 function Services() {
   const { home } = useText();
   return (
-    <section className="services">
-      <div className="wrap">
-        <h2 className="giant">{home.whatIDo[0]} <span className="accent">{home.whatIDo[1]}</span></h2>
-        <span className="shout note" aria-hidden="true">{home.note}</span>
-        <div className="services-checks"><Checks /></div>
-        <div className="services-list">
-          {home.services.map(({ title, text }) => (
-            <div key={title}><h3>{title}</h3><p>{text}</p></div>
-          ))}
-        </div>
+    <section className="does">
+      <div className="does-title">
+        <h2 className="loud"><span className="hollow">{home.whatIDo[0]}</span> <span>{home.whatIDo[1]}</span></h2>
+        <span className="loud does-note" aria-hidden="true">{home.note}</span>
+      </div>
+      <div className="does-list">
+        {home.services.map(({ title, text }) => (
+          <div key={title}><h3>{title}</h3><p>{text}</p></div>
+        ))}
       </div>
     </section>
   );
@@ -82,41 +88,40 @@ function Services() {
 
 function Work() {
   const t = useText();
+  const [first, ...rest] = t.home.featured.split(' ');
   return (
-    <section className="work">
-      <div className="wrap">
-        <div className="sec-head">
-          <h2 className="h2">{t.home.featured}</h2>
-          <a className="sec-link label" href={t.paths.proyectos}>{t.home.seeDetail}</a>
-        </div>
-        <a className="hx" href={t.paths.proyectos}>
-          <div className="hx-txt">
-            <h3>nuclio.school</h3>
-            <p className="nx-pill label">{t.currentProject}</p>
-            <Migration className="hx-mig" />
-            <p className="hx-p">{t.home.nuclio}</p>
-            <p className="hx-more">{t.home.seeCase}</p>
-          </div>
-          <div className="hx-media"><img src="/assets/img/nuclio-home-nueva.jpg" alt={t.home.nuclioAlt} /></div>
-        </a>
-        <div className="cards">
-          {projects.map((project) => <Card key={project.slug} {...project} {...t.projects.items[project.slug]} />)}
-        </div>
+    <section className="show">
+      <div className="show-head">
+        <h2 className="loud">{first} <span className="hollow">{rest.join(' ')}</span></h2>
+        <a className="sec-link" href={t.paths.proyectos}>{t.home.seeDetail}</a>
+      </div>
+      <div className="show-list">
+        <Piece href={t.paths.proyectos} name="nuclio.school" img="/assets/img/nuclio-home-nueva.jpg" alt={t.home.nuclioAlt} tag={t.currentProject}>
+          <Migration className="hx-mig" />
+          <p>{t.home.nuclio}</p>
+        </Piece>
+        {projects.map(({ slug, name }) => {
+          const { tag, cardText, cardAlt } = t.projects.items[slug];
+          return (
+            <Piece key={slug} href={`${t.paths.proyectos}#proyecto-${slug}`} name={name} img={`/assets/img/${slug}.jpg`} alt={cardAlt} tag={tag}>
+              <p>{cardText}</p>
+            </Piece>
+          );
+        })}
       </div>
     </section>
   );
 }
 
-function Card({ slug, name, tag, design, cardText, cardAlt }) {
-  const t = useText();
+// Proyecto: el nombre se monta sobre la captura. `--letters` ajusta la letra para que el nombre quepa entero
+function Piece({ href, name, img, alt, tag, children }) {
   return (
-    <a className="card" href={`${t.paths.proyectos}#proyecto-${slug}`}>
-      <div className="card-img"><img loading="lazy" src={`/assets/img/${slug}.jpg`} alt={cardAlt} /></div>
-      <div className="card-txt">
-        <h3>{name}</h3>
-        <p className={design ? 'card-tag label ux' : 'card-tag label'}>{tag}</p>
-        <p>{cardText}</p>
-        <span className="arrow" aria-hidden="true">↗</span>
+    <a className="piece" href={href} style={{ '--letters': name.length }}>
+      <img loading="lazy" src={img} alt={alt} />
+      <h3>{name}</h3>
+      <div className="piece-text">
+        <p className="piece-tag">{tag}</p>
+        {children}
       </div>
     </a>
   );
@@ -136,7 +141,7 @@ function HowIWork() {
                 </span>
               ))}
             </h2>
-            <p className="intro">{home.howIntro}</p>
+            <p className="loud intro">{home.howIntro}</p>
           </div>
           <Photo loading="lazy" src="/assets/img/cables.jpg" alt="" />
         </div>
@@ -157,16 +162,13 @@ function Contact() {
   const t = useText();
   const [user, domain] = EMAIL.split('@');
   return (
-    <section className="contact" id="contacto">
-      <Burst spin className="contact-burst" />
-      <div className="wrap">
-        <p className="shout">{t.home.projectInMind}</p>
-        <Glitch as="h2" className="big" text={t.letsTalk} />
-        <a className="mail" href={`mailto:${EMAIL}`}>{user}<wbr />@{domain}</a>
-        <div className="foot label">
-          <a href={LINKEDIN} {...external}>LinkedIn: /in/nuriaruizfont</a>
-          <span>© 2026 Núria Ruiz</span>
-        </div>
+    <section className="talk" id="contacto">
+      <p className="loud hollow">{t.home.projectInMind}</p>
+      <h2><span className="sr">{t.letsTalk}</span><WarpLine text={t.letsTalk} /></h2>
+      <a className="loud talk-mail" href={`mailto:${EMAIL}`}>{user}<wbr />@{domain}</a>
+      <div className="foot label">
+        <a href={LINKEDIN} {...external}>LinkedIn: /in/nuriaruizfont</a>
+        <span>© 2026 Núria Ruiz</span>
       </div>
     </section>
   );

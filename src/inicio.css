@@ -1,0 +1,106 @@
+/* Portada. Titulares en Archivo ancha, letras y ajedrezado deformados (warp.js). Solo afecta a Inicio (.home) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.loud{font-family:var(--body);font-weight:600;font-stretch:112%;line-height:1.04;letter-spacing:-.05em;text-transform:none}
+.hollow{color:transparent;-webkit-text-stroke:max(.016em,1.3px) var(--white)}
+.home .btn{min-height:50px;padding:8px 20px;font-family:var(--body);font-weight:700;font-stretch:112%;font-size:17px;letter-spacing:-.01em;text-transform:none}
+.home .ticker span{font-family:var(--body);font-weight:800;font-stretch:115%;font-size:20px;letter-spacing:-.01em;text-transform:none}
+.home .vertical{font-family:var(--body);font-weight:600;font-stretch:112%;letter-spacing:-.05em;text-transform:none;font-size:clamp(46px,5vw,84px)}
+
+/* ---------- Primera pantalla ---------- */
+.top{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);min-height:calc(100svh - var(--head))}
+.top-text{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:24px 44px 32px var(--gap)}
+.warp-title,.warp-line{display:block;width:100%;overflow:visible;fill:currentColor}
+/* Se estira para llenar el alto que quede, y así los botones se ven siempre sin bajar */
+.warp-title{height:clamp(270px,calc(100svh - var(--head) - 320px),46vw)}
+/* Cascadia Mono: la letra de PowerShell en la Terminal de Windows. En su defecto, Consolas, la de la ventana clásica */
+.top-hello{margin-bottom:10px;font:400 clamp(18px,1.7vw,28px)/1.3 "Cascadia Mono",Consolas,var(--mono);color:var(--accent)}
+.top-lead{max-width:56ch;font-size:19px}
+.top-facts{margin:8px 0 20px}
+.top-photo{position:relative;display:grid}
+.top-burst{position:absolute;left:0;bottom:44px;width:clamp(110px,11.5vw,200px);translate:-50% 0;color:var(--accent)}
+
+/* Glitch de las letras deformadas, al pasar el ratón */
+.slip-a,.slip-b{opacity:0}
+.slip-a{fill:var(--lilac)}
+.slip-b{fill:var(--neon)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .warp-glitch:hover .slip-a{animation:slip-a .36s steps(1)}
+  .warp-glitch:hover .slip-b{animation:slip-b .36s steps(1)}
+}
+@keyframes slip-a{0%{opacity:1;clip-path:inset(20% 0 62% 0);transform:translateX(-10px)}33%{opacity:1;clip-path:inset(66% 0 18% 0);transform:translateX(9px)}66%{opacity:1;clip-path:inset(42% 0 44% 0);transform:translateX(-7px)}100%{opacity:0}}
+@keyframes slip-b{0%{opacity:1;clip-path:inset(70% 0 14% 0);transform:translateX(10px)}33%{opacity:1;clip-path:inset(28% 0 58% 0);transform:translateX(-9px)}66%{opacity:1;clip-path:inset(56% 0 30% 0);transform:translateX(7px)}100%{opacity:0}}
+
+/* ---------- Frase sobre el ajedrezado ---------- */
+.claim{position:relative;display:flex;align-items:center;min-height:clamp(440px,42vw,680px);padding:48px var(--gap);background:var(--white);color:var(--black);overflow:hidden}
+.board{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);fill:currentColor}
+.claim p{position:relative;max-width:10.4em;padding:.36em .42em .46em;background:var(--purple);color:var(--white);font-size:clamp(36px,5.3vw,92px)}
+
+/* ---------- Lo que hago ---------- */
+.does{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);background:var(--white);color:var(--black)}
+.does-title{display:flow-root;padding:80px var(--gap);background:var(--black);color:var(--white)}
+.does h2{font-size:clamp(80px,10.4vw,180px);line-height:.94}
+.does h2 span{display:block}
+.does-note{display:inline-block;margin-top:36px;padding:12px 20px;background:var(--accent);color:var(--black);font-size:clamp(21px,2.1vw,34px);letter-spacing:-.03em;rotate:-5deg}
+.does-list{display:grid;align-content:center;gap:44px;padding:80px 48px}
+.does-list h3{margin-bottom:8px;font-family:var(--body);font-weight:800;font-stretch:115%;font-size:clamp(28px,3vw,50px);line-height:1.1;letter-spacing:-.045em;text-transform:none;color:var(--purple)}
+.does-list p{max-width:34em;font-size:clamp(19px,1.6vw,26px);line-height:1.4;letter-spacing:-.01em}
+
+/* ---------- Proyectos ---------- */
+.show{padding:112px var(--gap) 128px;overflow:hidden}
+.show-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:64px}
+.show h2{font-size:clamp(54px,9.4vw,164px);line-height:.94}
+.show h2 .hollow{display:block}
+.show-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:104px 32px;align-items:start}
+.piece{display:block;container-type:inline-size;grid-column:span 7;text-decoration:none}
+.piece:first-child{grid-column:3/-1}
+.piece:nth-child(3),.piece:nth-child(5),.piece:nth-child(6){grid-column:span 5}
+.piece:nth-child(odd):not(:first-child){margin-top:112px}
+.piece img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.piece:first-child img{aspect-ratio:16/8.4}
+.piece h3{position:relative;width:fit-content;margin-top:-.62em;padding:.1em .18em .12em 0;background:var(--black);color:var(--accent);font-family:var(--body);font-weight:900;font-stretch:125%;font-size:min(calc(100cqw/var(--letters)/.76),104px);line-height:1;letter-spacing:-.045em;text-transform:none;white-space:nowrap}
+.piece:nth-child(3n+2) h3{color:var(--white)}
+.piece:nth-child(3n) h3{color:var(--lilac)}
+.piece-text{max-width:58ch;padding-top:12px;font-size:18px}
+.piece-tag{margin-bottom:4px;font-weight:700;color:var(--neon)}
+.piece .hx-mig{margin:8px 0 12px;font-family:var(--body);font-weight:800;font-stretch:112%;font-size:24px;letter-spacing:-.03em;text-transform:none}
+.piece:is(:hover,:focus-visible) h3{background:var(--accent);color:var(--black);padding-left:.12em}
+
+/* ---------- Cómo trabajo ---------- */
+.home .how .intro{max-width:15em;font-size:clamp(28px,2.9vw,46px);line-height:1.1;font-weight:600}
+.home .steps h3{font-family:var(--body);font-weight:800;font-stretch:115%;font-size:27px;letter-spacing:-.035em;text-transform:none}
+.home .how .photo{min-height:360px}
+
+/* ---------- Contacto ---------- */
+.talk{padding:88px var(--gap) 28px;background:var(--purple);overflow:hidden}
+.talk p{margin-bottom:28px;font-size:clamp(30px,3.6vw,64px)}
+.warp-line{height:28vw;color:var(--accent)}
+.talk-mail{display:inline-block;margin-top:40px;font-size:clamp(22px,3.4vw,58px);letter-spacing:-.035em;text-decoration-thickness:3px;text-underline-offset:.16em}
+.talk-mail:hover{color:var(--accent)}
+
+@media (max-width:900px){
+  .top{grid-template-columns:minmax(0,1fr);min-height:0}
+  .top-text{padding:20px var(--gap) 36px}
+  .warp-title{height:86vw}
+  .top-lead{font-size:18px}
+  .top-burst{left:var(--gap);bottom:24px;translate:none}
+  .claim{min-height:112vw}
+  .does{grid-template-columns:minmax(0,1fr)}
+  .does-title{padding-block:60px 56px}
+  .does-list{padding:56px var(--gap) 64px}
+  .show{padding-block:64px 80px}
+  .show-head{margin-bottom:40px}
+  .show-list{gap:56px 20px}
+  .piece:nth-child(n),.piece:nth-child(odd):not(:first-child){grid-column:1/-1;margin-top:0}
+  .piece:first-child img{aspect-ratio:16/10}
+  .home .how .photo{min-height:220px}
+  .talk{padding-top:60px}
+  .warp-line{height:40vw}
+}
+@media (min-width:601px) and (max-width:900px){
+  .piece:nth-child(n+2):not(:first-child){grid-column:span 6}
+  .claim{min-height:60vw}
+}
+/* Aquí los botones ocupan dos filas */
+@media (min-width:901px) and (max-width:1160px){
+  .warp-title{height:clamp(240px,calc(100svh - var(--head) - 400px),46vw)}
+}
