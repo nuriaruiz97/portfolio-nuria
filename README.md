@@ -43,7 +43,7 @@ Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curr
 .
 ├── index.html              # Plantilla de todas las páginas
 ├── src/
-│   ├── App.jsx             # Cabecera, página abierta, cortina y cursor
+│   ├── App.jsx             # Cabecera, página abierta y cursor
 │   ├── routes.js           # Direcciones de cada página en cada idioma
 │   ├── head.js             # Título y datos para buscadores y redes
 │   ├── texts/              # Todos los textos: es.js, ca.js y en.js
