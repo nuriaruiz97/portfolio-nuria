@@ -18,6 +18,7 @@ export default function Inicio() {
       <Statement />
       <Services />
       <Work />
+      <div className="ball"><BulgeBoard /></div>
       <HowIWork />
       <Hands />
       <Contact />
@@ -63,7 +64,6 @@ function Statement() {
   const { home } = useText();
   return (
     <div className="claim">
-      <BulgeBoard />
       <p className="loud">{home.claim}</p>
     </div>
   );

@@ -30,10 +30,13 @@
 @keyframes slip-a{0%{opacity:1;clip-path:inset(20% 0 62% 0);transform:translateX(-10px)}33%{opacity:1;clip-path:inset(66% 0 18% 0);transform:translateX(9px)}66%{opacity:1;clip-path:inset(42% 0 44% 0);transform:translateX(-7px)}100%{opacity:0}}
 @keyframes slip-b{0%{opacity:1;clip-path:inset(70% 0 14% 0);transform:translateX(10px)}33%{opacity:1;clip-path:inset(28% 0 58% 0);transform:translateX(-9px)}66%{opacity:1;clip-path:inset(56% 0 30% 0);transform:translateX(7px)}100%{opacity:0}}
 
-/* ---------- Frase sobre el ajedrezado ---------- */
-.claim{position:relative;display:flex;align-items:center;min-height:clamp(440px,42vw,680px);padding:48px var(--gap);background:var(--white);color:var(--black);overflow:hidden}
+/* ---------- Frase ---------- */
+.claim{padding:clamp(72px,8vw,136px) var(--gap);background:var(--purple)}
+.claim p{max-width:11.5em;font-size:clamp(44px,7.6vw,140px)}
+
+/* ---------- Ajedrezado con la bola, entre proyectos y cómo trabajo ---------- */
+.ball{position:relative;height:clamp(300px,34vw,640px);background:var(--white);color:var(--black);overflow:hidden}
 .board{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);fill:currentColor}
-.claim p{position:relative;max-width:10.4em;padding:.36em .42em .46em;background:var(--purple);color:var(--white);font-size:clamp(36px,5.3vw,92px)}
 
 /* ---------- Lo que hago ---------- */
 .does{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);background:var(--white);color:var(--black)}
@@ -50,10 +53,10 @@
 .show-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:64px}
 .show h2{font-size:clamp(54px,9.4vw,164px);line-height:.94}
 .show h2 .hollow{display:block}
-/* Las tarjetas parten de .card (styles.css), aquí más grandes: de dos en dos */
-.home .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+/* Las tarjetas parten de .card (styles.css), aquí de tres en tres debajo de la principal */
+.home .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .home .card-txt{container-type:inline-size;padding:24px 24px 32px}
-.home .card h3{padding-right:44px;font-family:var(--body);font-weight:900;font-stretch:112%;font-size:min(calc((100cqw - 44px)/var(--letters)/.64),38px);line-height:1.2;letter-spacing:-.04em;text-transform:none;white-space:nowrap}
+.home .card h3{padding-right:44px;font-family:var(--body);font-weight:900;font-stretch:112%;font-size:min(calc((100cqw - 44px)/var(--letters)/.64),28px);line-height:1.2;letter-spacing:-.04em;text-transform:none;white-space:nowrap}
 .home .card-tag.ux{background:var(--lilac);color:var(--black)}
 .home .card-main .card-tag{background:var(--accent);color:var(--black)}
 .home .arrow{right:22px;top:18px;font-family:var(--body);font-weight:700}
@@ -89,7 +92,6 @@
   .warp-title{height:86vw}
   .top-lead{font-size:18px}
   .top-burst{left:var(--gap);bottom:24px;translate:none}
-  .claim{min-height:112vw}
   .does{grid-template-columns:minmax(0,1fr)}
   .does-title{padding-block:60px 56px}
   .does-list{padding:56px var(--gap) 64px}
@@ -100,12 +102,12 @@
   .talk{padding-top:60px}
   .warp-line{height:40vw}
 }
-@media (min-width:601px) and (max-width:900px){
-  .claim{min-height:60vw}
-}
 /* Aquí los botones ocupan dos filas */
-@media (min-width:901px) and (max-width:1160px){
+@media (min-width:901px) and (max-width:1220px){
   .warp-title{height:clamp(240px,calc(100svh - var(--head) - 400px),46vw)}
+}
+@media (max-width:1100px){
+  .home .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
   .home .cards{display:grid;grid-template-columns:minmax(0,1fr);margin-inline:0;padding:0;overflow:visible}
