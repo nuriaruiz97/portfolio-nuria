@@ -201,7 +201,7 @@ export default {
       { title: 'Estils avançats', text: 'CSS i Sass net, modular, mantenible i totalment responsive.' },
       { title: 'SEO tècnic i WPO', text: 'Velocitat de càrrega, dades estructurades i rendiment per posicionar i convertir.' },
     ],
-    geo: { title: 'GEO: visibilitat a les IA', text: 'Generative Engine Optimization: optimitzo la web perquè les IA la trobin i la citin. Gràcies a això, ara mencionen Nuclio més que els seus principals competidors.', measured: 'Mencions mesurades amb HubSpot.' },
+    geo: { title: 'GEO: visibilitat a les IA', text: 'Generative Engine Optimization: optimitzo la web perquè les IA la trobin i la citin. Gràcies a això, ara mencionen Nuclio més que els seus principals competidors.', measured: 'Mencions mesurades amb HubSpot' },
     visit: 'Visita nuclio.school',
   },
 
@@ -224,8 +224,8 @@ export default {
     comparisons: [
       {
         title: 'Home',
-        desktop: { subject: 'Home de Nuclio Digital School', before: 'La home anterior, en escriptori.', after: 'La home nova. Desembre de 2026.' },
-        mobile: { subject: 'Home de Nuclio Digital School', caption: 'La home, en mòbil.' },
+        desktop: { subject: 'Home de Nuclio Digital School', before: 'La home anterior, en escriptori', after: 'La home nova. Desembre de 2026' },
+        mobile: { subject: 'Home de Nuclio Digital School', caption: 'La home, en mòbil' },
         changes: [
           'Capçalera amb diversos missatges, accés directe als màsters i a un quiz per triar.',
           'Xifres de l’escola i empreses col·laboradores al principi de la pàgina.',
@@ -238,8 +238,8 @@ export default {
       },
       {
         title: 'Landings orgàniques',
-        desktop: { subject: 'Landing del màster en Product Management', before: 'Màster presencial en Product Management. Octubre de 2026.', after: 'Màster en línia en Product Management. Desembre de 2026.' },
-        mobile: { subject: 'Landing del màster en Data Science & AI', caption: 'Màster en Data Science & AI, en mòbil.' },
+        desktop: { subject: 'Landing del màster en Product Management', before: 'Màster presencial en Product Management. Octubre de 2026', after: 'Màster en línia en Product Management. Desembre de 2026' },
+        mobile: { subject: 'Landing del màster en Data Science & AI', caption: 'Màster en Data Science & AI, en mòbil' },
         changes: [
           'Modalitat, durada i pròxima convocatòria a la vista, amb un botó per parlar amb un assessor.',
           'Xifres de l’escola just a sota de la capçalera.',

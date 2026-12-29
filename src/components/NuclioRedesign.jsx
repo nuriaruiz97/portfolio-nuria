@@ -1,4 +1,3 @@
-import Reveal, { CountUp } from './Reveal.jsx';
 import { BrowserShot, PhoneShot } from './Shots.jsx';
 import { VisitLink } from './Links.jsx';
 import { captures, marks } from '../data/redesign.js';
@@ -10,24 +9,21 @@ export default function NuclioRedesign() {
   return (
     <section className="rd light" id="rediseno-nuclio" aria-labelledby="rd-title">
       <div className="wrap">
-        <p className="mono rd-kick">nuclio.school</p>
-        <Reveal as="h2" effect="mask" className="h2" id="rd-title">{redesign.title[0]}<br />{redesign.title[1]}</Reveal>
-        <Reveal as="p" className="rd-lead">{redesign.lead}</Reveal>
+        <h2 className="h2" id="rd-title">{redesign.title[0]}<br />{redesign.title[1]}</h2>
+        <p className="rd-lead">{redesign.lead}</p>
         <ol className="rd-steps">
           {redesign.steps.map(({ title, text }, i) => (
-            <Reveal as="li" key={title}>
-              {/^\d+$/.test(marks[i])
-                ? <span className="rd-n"><CountUp>{marks[i]}</CountUp></span>
-                : <span className="rd-n" aria-hidden="true">{marks[i]}</span>}
+            <li key={title}>
+              <span className="rd-n" aria-hidden={/^\d+$/.test(marks[i]) ? undefined : true}>{marks[i]}</span>
               <h3>{title}</h3>
               <p>{text}</p>
-            </Reveal>
+            </li>
           ))}
         </ol>
-        <Reveal as="p" effect="wipe" className="rd-result">
-          <strong><CountUp>+20%</CountUp></strong> <span>{redesign.result}</span>
-        </Reveal>
-        <Reveal as="p" className="rd-hint">{redesign.hint}</Reveal>
+        <p className="rd-result">
+          <strong>+20%</strong> <span>{redesign.result}</span>
+        </p>
+        <p className="rd-hint">{redesign.hint}</p>
         {redesign.comparisons.map((item, i) => <Comparison key={item.title} {...item} captures={captures[i]} />)}
       </div>
     </section>
@@ -38,7 +34,7 @@ function Comparison({ title, desktop, mobile, changes, link, captures: { href, .
   const { redesign } = useText();
   return (
     <>
-      <Reveal as="h3" effect="mask" className="rd-sub">{title}</Reveal>
+      <h3 className="rd-sub">{title}</h3>
       <div className="rd-pair">
         <DesktopShot subject={desktop.subject} caption={desktop.before} {...shots.desktop.before} />
         <DesktopShot after subject={desktop.subject} caption={desktop.after} {...shots.desktop.after} />
@@ -46,13 +42,13 @@ function Comparison({ title, desktop, mobile, changes, link, captures: { href, .
       <div className="rd-detail">
         <div>
           <h4>{redesign.whatChanges}</h4>
-          <ul className="rd-list">{changes.map((change) => <Reveal as="li" key={change}>{change}</Reveal>)}</ul>
+          <ul className="rd-list">{changes.map((change) => <li key={change}>{change}</li>)}</ul>
           <VisitLink href={href}>{link}</VisitLink>
         </div>
         <div className="rd-phones">
           <MobileShot subject={mobile.subject} {...shots.mobile.before} />
           <MobileShot after subject={mobile.subject} {...shots.mobile.after} />
-          <Reveal as="p" className="rd-cap">{mobile.caption}</Reveal>
+          <p className="rd-cap">{mobile.caption}</p>
         </div>
       </div>
     </>
@@ -64,7 +60,7 @@ function Shot({ after, caption, children }) {
   return (
     <figure className={after ? 'rd-shot rd-new' : 'rd-shot'}>
       <figcaption>
-        <Reveal as="span" effect="stamp" className="rd-tag">{after ? redesign.after : redesign.before}</Reveal>
+        <span className="rd-tag">{after ? redesign.after : redesign.before}</span>
         {caption && <span>{caption}</span>}
       </figcaption>
       {children}

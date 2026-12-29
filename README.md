@@ -43,7 +43,7 @@ Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curr
 .
 ├── index.html              # Plantilla de todas las páginas
 ├── src/
-│   ├── App.jsx             # Cabecera, página abierta, cortina y cursor
+│   ├── App.jsx             # Cabecera, página abierta y cursor
 │   ├── routes.js           # Direcciones de cada página en cada idioma
 │   ├── head.js             # Título y datos para buscadores y redes
 │   ├── texts/              # Todos los textos: es.js, ca.js y en.js
@@ -69,6 +69,10 @@ Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curr
 ## Publicar
 
 Cada cambio en `main` se construye y se publica solo (`.github/workflows/deploy.yml`). En **Settings › Pages**, la opción **Source** tiene que ser **GitHub Actions**.
+
+## Herramientas de Claude Code
+
+El proyecto incluye skills de diseño y los servidores de Figma y Playwright para Claude Code. Qué son y cómo se usan: [`.claude/LEEME.md`](.claude/LEEME.md). No se publican con la web.
 
 ## Contacto
 

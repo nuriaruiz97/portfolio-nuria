@@ -1,4 +1,3 @@
-import Reveal from './Reveal.jsx';
 import Migration from './Migration.jsx';
 import { BrowserShot, PhoneShot } from './Shots.jsx';
 import { Glitch } from './Titles.jsx';
@@ -15,32 +14,32 @@ export default function NuclioCase() {
       <div className="wrap">
         <div className="nx-head">
           <div>
-            <Reveal as="p" effect="stamp" className="nx-pill mono">{t.currentProject}</Reveal>
             <Glitch as="h2" className="nx-title" text="nuclio.school" id="nx-title">nuclio<span className="accent">.school</span></Glitch>
-            <Reveal as="p" className="nx-lead">{nuclio.lead}</Reveal>
+            <p className="nx-pill label">{t.currentProject}</p>
+            <p className="nx-lead">{nuclio.lead}</p>
           </div>
           <Migration className="nx-mig" aria-label={nuclio.migration} />
         </div>
         <dl className="nx-facts">
           {nuclio.facts.map(({ label, value }) => (
-            <Reveal key={label}><dt className="mono">{label}</dt><dd>{value}</dd></Reveal>
+            <div key={label}><dt className="label">{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>
         <div className="nx-media pj-media">
           <BrowserShot tall domain="nuclio.school" src="/assets/img/nuclio-home-despues.jpg" alt={nuclio.fullAlt} />
           <PhoneShot src="/assets/img/nuclio-home-movil-despues.jpg" alt={nuclio.mobileAlt} />
         </div>
-        <Reveal as="h3" effect="mask" className="nx-sub">{nuclio.whatIDo}</Reveal>
+        <h3 className="nx-sub">{nuclio.whatIDo}</h3>
         <div className="nx-grid">
           {nuclio.tasks.map(({ title, text }) => (
-            <Reveal key={title} className="nx-item"><h4>{title}</h4><p>{text}</p></Reveal>
+            <div key={title} className="nx-item"><h4>{title}</h4><p>{text}</p></div>
           ))}
-          <Reveal className="nx-item nx-featured"><h4>{nuclio.geo.title}</h4><p>{nuclio.geo.text}</p><p className="nx-measured mono">{nuclio.geo.measured}</p></Reveal>
+          <div className="nx-item nx-featured"><h4>{nuclio.geo.title}</h4><p>{nuclio.geo.text}</p><p className="nx-measured label">{nuclio.geo.measured}</p></div>
         </div>
-        <Reveal className="nx-foot">
-          <div className="nx-chips mono">{tech.map((item) => <span key={item}>{t.terms[item] ?? item}</span>)}</div>
+        <div className="nx-foot">
+          <div className="nx-chips label">{tech.map((item) => <span key={item}>{t.terms[item] ?? item}</span>)}</div>
           <a className="btn btn-white" href="https://nuclio.school/" {...external}>{nuclio.visit}</a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

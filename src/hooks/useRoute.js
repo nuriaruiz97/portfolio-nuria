@@ -23,23 +23,20 @@ function internalLink(event) {
 
 // `initial`: la página que trae escrita el HTML
 export function useRoute(initial) {
-  // `visit` cuenta los cambios de página; `scroll`, adónde ir: 'instant', 'smooth' o false (quedarse)
-  const [route, setRoute] = useState({ ...initial, target: '', visit: 0, scroll: false });
+  // `scroll`: adónde ir: 'instant', 'smooth' o false (quedarse)
+  const [route, setRoute] = useState({ ...initial, target: '', scroll: false });
 
   // Antes del primer pintado se atienden los enlaces antiguos y los que van a un apartado
   useLayoutEffect(() => {
     const first = readLocation();
-    setRoute({ ...first, visit: 0, scroll: first.target || first.moved ? 'instant' : false });
+    setRoute({ ...first, scroll: first.target || first.moved ? 'instant' : false });
     document.documentElement.classList.remove('loading');
   }, []);
 
   useEffect(() => {
     const go = (scrollFor) => {
       const next = readLocation();
-      setRoute((now) => {
-        const changed = next.page !== now.page;
-        return { ...next, visit: now.visit + (changed ? 1 : 0), scroll: next.moved ? 'instant' : scrollFor(now, next) };
-      });
+      setRoute((now) => ({ ...next, scroll: next.moved ? 'instant' : scrollFor(now, next) }));
     };
     const onClick = (event) => {
       const link = internalLink(event);

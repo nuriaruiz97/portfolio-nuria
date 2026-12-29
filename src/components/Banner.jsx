@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useMotion } from '../hooks/useMotion.js';
 import { useScrollFrame } from '../hooks/useScrollFrame.js';
 
-// Piezas del banner de LinkedIn. La tercera, la cuadrícula fina, es la clase .grid de styles.css
+// Piezas del banner de LinkedIn
 
 // Asterisco de ocho puntas; `spin`: gira al hacer scroll
 export function Burst({ spin, className = '' }) {
