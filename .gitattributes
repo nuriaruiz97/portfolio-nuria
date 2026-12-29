@@ -1,0 +1,3 @@
+# Las herramientas de Claude se guardan tal cual: en Windows, cambiar los
+# finales de línea rompería sus scripts.
+.claude/skills/** -text

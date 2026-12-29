@@ -70,6 +70,10 @@ Las direcciones están en `src/routes.js`. Los enlaces antiguos con `#` (`/#curr
 
 Cada cambio en `main` se construye y se publica solo (`.github/workflows/deploy.yml`). En **Settings › Pages**, la opción **Source** tiene que ser **GitHub Actions**.
 
+## Herramientas de Claude Code
+
+El proyecto incluye skills de diseño y los servidores de Figma y Playwright para Claude Code. Qué son y cómo se usan: [`.claude/LEEME.md`](.claude/LEEME.md). No se publican con la web.
+
 ## Contacto
 
 - Email: [nuriaruizfont@gmail.com](mailto:nuriaruizfont@gmail.com)
