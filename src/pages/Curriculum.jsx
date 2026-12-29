@@ -15,7 +15,7 @@ export default function Curriculum() {
     <>
       <div className="hero cv-intro">
         <Photo src="/assets/img/nuria-ruiz-grande.jpg" alt={t.portrait} width="800" height="800" caption="UI Developer" />
-        <div className="hero-type grid">
+        <div className="hero-type">
           <h1>
             <Reveal as="span" effect="mask" className="word">Núria<Burst spin className="word-burst" /></Reveal>{' '}
             <Glitch as="span" className="word accent" text="Ruiz Font" loop />
@@ -71,7 +71,7 @@ export default function Curriculum() {
           {stack.map((items, i) => (
             <Reveal key={cv.areas[i]} className="row">
               <p>{cv.areas[i]}</p>
-              <div className="chips mono">{items.map((item) => <span key={item}>{item}</span>)}</div>
+              <div className="chips label">{items.map((item) => <span key={item}>{item}</span>)}</div>
             </Reveal>
           ))}
         </div>
@@ -107,10 +107,10 @@ function Entry({ when, org, position, place, children }) {
   return (
     <Reveal className="job">
       <div>
-        <p className="when mono">{when}</p>
         <p className="org">{org}</p>
         <p className="pos">{position}</p>
         {place && <p className="loc">{place}</p>}
+        <p className="when label">{when}</p>
       </div>
       {children}
     </Reveal>

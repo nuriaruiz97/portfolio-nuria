@@ -15,15 +15,15 @@ export default function NuclioCase() {
       <div className="wrap">
         <div className="nx-head">
           <div>
-            <Reveal as="p" effect="stamp" className="nx-pill mono">{t.currentProject}</Reveal>
             <Glitch as="h2" className="nx-title" text="nuclio.school" id="nx-title">nuclio<span className="accent">.school</span></Glitch>
+            <Reveal as="p" effect="stamp" className="nx-pill label">{t.currentProject}</Reveal>
             <Reveal as="p" className="nx-lead">{nuclio.lead}</Reveal>
           </div>
           <Migration className="nx-mig" aria-label={nuclio.migration} />
         </div>
         <dl className="nx-facts">
           {nuclio.facts.map(({ label, value }) => (
-            <Reveal key={label}><dt className="mono">{label}</dt><dd>{value}</dd></Reveal>
+            <Reveal key={label}><dt className="label">{label}</dt><dd>{value}</dd></Reveal>
           ))}
         </dl>
         <div className="nx-media pj-media">
@@ -35,10 +35,10 @@ export default function NuclioCase() {
           {nuclio.tasks.map(({ title, text }) => (
             <Reveal key={title} className="nx-item"><h4>{title}</h4><p>{text}</p></Reveal>
           ))}
-          <Reveal className="nx-item nx-featured"><h4>{nuclio.geo.title}</h4><p>{nuclio.geo.text}</p><p className="nx-measured mono">{nuclio.geo.measured}</p></Reveal>
+          <Reveal className="nx-item nx-featured"><h4>{nuclio.geo.title}</h4><p>{nuclio.geo.text}</p><p className="nx-measured label">{nuclio.geo.measured}</p></Reveal>
         </div>
         <Reveal className="nx-foot">
-          <div className="nx-chips mono">{tech.map((item) => <span key={item}>{t.terms[item] ?? item}</span>)}</div>
+          <div className="nx-chips label">{tech.map((item) => <span key={item}>{t.terms[item] ?? item}</span>)}</div>
           <a className="btn btn-white" href="https://nuclio.school/" {...external}>{nuclio.visit}</a>
         </Reveal>
       </div>

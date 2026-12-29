@@ -10,7 +10,6 @@ export default function NuclioRedesign() {
   return (
     <section className="rd light" id="rediseno-nuclio" aria-labelledby="rd-title">
       <div className="wrap">
-        <p className="mono rd-kick">nuclio.school</p>
         <Reveal as="h2" effect="mask" className="h2" id="rd-title">{redesign.title[0]}<br />{redesign.title[1]}</Reveal>
         <Reveal as="p" className="rd-lead">{redesign.lead}</Reveal>
         <ol className="rd-steps">

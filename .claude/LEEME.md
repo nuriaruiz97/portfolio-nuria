@@ -29,7 +29,7 @@ Escribe en Claude Code, por ejemplo:
 
 - **Emil:** sin `animate-expo` (React Native), `write-swift` (apps de iPhone) ni `ask-sonner` (una librería que esta web no usa).
 - **Impeccable:** sin los controles automáticos en cada edición ni sus agentes auxiliares. La estadística anónima está desactivada en `.impeccable/config.json`. La primera vez descarga su programa desde GitHub a la carpeta de usuario (`.impeccable`) y comprueba que es el original.
-- **Taste:** solo se activa si se escribe su nombre (`disable-model-invocation`), porque sus reglas piden quitar rasgos de esta web: etiquetas en mayúsculas, números de sección y tríos de tarjetas. Es la versión compacta, sin control automático.
+- **Taste:** solo se activa si se escribe su nombre (`disable-model-invocation`), para que no proponga un estilo nuevo en cambios pequeños. Es la versión compacta, sin control automático.
 - **Playwright:** se abre con un perfil vacío, sin tus sesiones ni contraseñas. `mcp/playwright.mjs` lo arranca en Windows y en la nube.
 
 ## Quitar algo

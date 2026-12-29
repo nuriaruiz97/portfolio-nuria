@@ -18,7 +18,7 @@ export default function Header({ page, current }) {
   }, []);
 
   return (
-    <header className="header mono">
+    <header className="header label">
       <div className="bar-top">
         <a className="logo d" href={t.paths.inicio}>Núria Ruiz<span>_</span></a>
         <nav className={open ? 'nav open' : 'nav'} id="menu" aria-label={t.nav.label}>

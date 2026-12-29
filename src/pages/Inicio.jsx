@@ -33,8 +33,7 @@ function Hero() {
   const t = useText();
   return (
     <div className="hero">
-      <div className="hero-type grid">
-        <Reveal as="p" className="hello mono"><span aria-hidden="true">&gt;_</span> {t.home.hello}</Reveal>
+      <div className="hero-type">
         <Ghost size="word" bottom reveal>{t.home.designer}</Ghost>
         <h1>
           <Reveal as="span" effect="mask" className="pre">{t.home.think}</Reveal>{' '}
@@ -43,8 +42,8 @@ function Hero() {
           <Glitch as="span" className="word accent" text={t.home.developer} loop />
         </h1>
         <Ghost size="word" reveal>{t.home.developer}</Ghost>
-        <Reveal as="p" className="lead">{t.home.lead}</Reveal>
-        <Reveal as="p" className="hero-facts mono">{t.home.facts}</Reveal>
+        <Reveal as="p" className="lead"><strong>{t.home.hello}.</strong> {t.home.lead}</Reveal>
+        <Reveal as="p" className="hero-facts label">{t.home.facts}</Reveal>
         <Reveal className="ctas">
           <a className="btn btn-primary" href={t.paths.proyectos}>{t.home.seeProjects}</a>
           <a className="btn btn-ghost" href={t.paths.curriculum}>{t.home.myCv}</a>
@@ -81,7 +80,7 @@ function Services() {
         <Reveal as="h2" effect="mask" className="giant">{home.whatIDo[0]} <span className="accent">{home.whatIDo[1]}</span></Reveal>
         <Reveal as="span" effect="stamp" className="shout note" aria-hidden="true">{home.note}</Reveal>
         <Reveal effect="wipe" className="services-checks"><Checks /></Reveal>
-        <div className="three">
+        <div className="services-list">
           {home.services.map(({ title, text }) => (
             <Reveal key={title}><h3>{title}</h3><p>{text}</p></Reveal>
           ))}
@@ -98,12 +97,12 @@ function Work() {
       <div className="wrap">
         <div className="sec-head">
           <Reveal as="h2" effect="mask" className="h2">{t.home.featured}</Reveal>
-          <Reveal as="a" className="sec-link mono" href={t.paths.proyectos}>{t.home.seeDetail}</Reveal>
+          <Reveal as="a" className="sec-link label" href={t.paths.proyectos}>{t.home.seeDetail}</Reveal>
         </div>
         <a className="hx" href={t.paths.proyectos}>
           <div className="hx-txt">
-            <Reveal as="p" effect="stamp" className="nx-pill mono">{t.currentProject}</Reveal>
             <h3>nuclio.school</h3>
+            <Reveal as="p" effect="stamp" className="nx-pill label">{t.currentProject}</Reveal>
             <Migration className="hx-mig" />
             <Reveal as="p" className="hx-p">{t.home.nuclio}</Reveal>
             <Reveal as="p" className="hx-more">{t.home.seeCase}</Reveal>
@@ -124,8 +123,8 @@ function Card({ slug, name, tag, design, cardText, cardAlt }) {
     <Reveal as="a" className="card" href={`${t.paths.proyectos}#proyecto-${slug}`}>
       <div className="card-img"><img loading="lazy" src={`/assets/img/${slug}.jpg`} alt={cardAlt} /></div>
       <div className="card-txt">
-        <p className={design ? 'card-tag mono ux' : 'card-tag mono'}>{tag}</p>
         <h3>{name}</h3>
+        <p className={design ? 'card-tag label ux' : 'card-tag label'}>{tag}</p>
         <p>{cardText}</p>
         <span className="arrow" aria-hidden="true">↗</span>
       </div>
@@ -152,10 +151,10 @@ function HowIWork() {
           <Photo loading="lazy" src="/assets/img/cables.jpg" alt="" />
         </div>
         <ol className="steps">
-          {home.steps.map(({ title, text }, i) => (
+          {home.steps.map(({ title, text }) => (
             <Reveal as="li" key={title}>
-              <span className="n d">0{i + 1}</span>
-              <div><h3>{title}</h3><p>{text}</p></div>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </Reveal>
           ))}
         </ol>
@@ -168,13 +167,13 @@ function Contact() {
   const t = useText();
   const [user, domain] = EMAIL.split('@');
   return (
-    <section className="contact grid" id="contacto">
+    <section className="contact" id="contacto">
       <Burst spin className="contact-burst" />
       <div className="wrap">
         <Reveal as="p" effect="mask" className="shout">{t.home.projectInMind}</Reveal>
         <Glitch as="h2" className="big" text={t.letsTalk} />
         <Reveal as="a" className="mail" href={`mailto:${EMAIL}`}>{user}<wbr />@{domain}</Reveal>
-        <Reveal className="foot mono">
+        <Reveal className="foot label">
           <a href={LINKEDIN} {...external}>LinkedIn: /in/nuriaruizfont</a>
           <span>© 2026 Núria Ruiz</span>
         </Reveal>

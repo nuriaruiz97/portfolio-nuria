@@ -13,7 +13,7 @@ export default function Proyectos() {
   const title = t.projects.title.join('');
   return (
     <>
-      <div className="pj-hero grid">
+      <div className="pj-hero">
         <div className="wrap">
           <Glitch as="h1" className="giant" text={title} loop>{t.projects.title[0]}<span className="accent">{t.projects.title[1]}</span></Glitch>
           <Ghost size="giant">{title}</Ghost>
@@ -27,8 +27,8 @@ export default function Proyectos() {
         <div className="wrap">
           <Reveal as="h2" effect="mask" className="h2 pj-h">{t.projects.more}</Reveal>
         </div>
-        {/* El 01 es nuclio.school; los fondos claros y oscuros se alternan */}
-        {projects.map((project, i) => <Project key={project.slug} number={i + 2} light={i % 2 === 0} {...project} {...t.projects.items[project.slug]} />)}
+        {/* Los fondos claros y oscuros se alternan */}
+        {projects.map((project, i) => <Project key={project.slug} light={i % 2 === 0} {...project} {...t.projects.items[project.slug]} />)}
       </section>
       <section className="band">
         <div className="wrap">
@@ -40,15 +40,14 @@ export default function Proyectos() {
   );
 }
 
-function Project({ number, light, slug, name, tag, design, title, site, domain, url, summary, tech, company, role, sector, tasks }) {
+function Project({ light, slug, name, tag, design, title, site, domain, url, summary, tech, company, role, sector, tasks }) {
   const t = useText();
   return (
     <article className={light ? 'pj light' : 'pj'} id={`proyecto-${slug}`}>
       <div className="wrap">
-        <Reveal effect="stamp" className="pj-num" aria-hidden="true">{String(number).padStart(2, '0')}</Reveal>
         <div className="pj-head">
-          <Reveal as="p" effect="stamp" className={design ? 'mono pj-tag ux' : 'mono pj-tag'}>{tag}</Reveal>
           <Reveal as="h3" effect="mask">{name}</Reveal>
+          <Reveal as="p" effect="stamp" className={design ? 'label pj-tag ux' : 'label pj-tag'}>{tag}</Reveal>
           <Reveal as="p" className="pj-title">{title}</Reveal>
         </div>
         <div className="pj-media">
@@ -57,13 +56,13 @@ function Project({ number, light, slug, name, tag, design, title, site, domain, 
         </div>
         <div className="pj-txt">
           <Reveal as="p" className="pj-sum">{summary}</Reveal>
-          <Reveal as="ul" className="pj-tech mono" aria-label={t.projects.tech}>
+          <Reveal as="ul" className="pj-tech label" aria-label={t.projects.tech}>
             {tech.map((item) => <li key={item}>{t.terms[item] ?? item}</li>)}
           </Reveal>
           <Reveal as="dl" className="pj-meta">
-            <div><dt className="mono">{t.projects.company}</dt><dd>{company}</dd></div>
-            <div><dt className="mono">{t.projects.role}</dt><dd>{role}</dd></div>
-            <div><dt className="mono">{t.projects.sector}</dt><dd>{sector}</dd></div>
+            <div><dt className="label">{t.projects.company}</dt><dd>{company}</dd></div>
+            <div><dt className="label">{t.projects.role}</dt><dd>{role}</dd></div>
+            <div><dt className="label">{t.projects.sector}</dt><dd>{sector}</dd></div>
           </Reveal>
           <Reveal as="details" className="pj-more" open>
             <summary>{t.projects.whatIDid}</summary>
