@@ -95,17 +95,17 @@ function Work() {
         <h2 className="loud">{first} <span className="hollow">{rest.join(' ')}</span></h2>
         <a className="sec-link" href={t.paths.proyectos}>{t.home.seeDetail}</a>
       </div>
-      <div className="show-list">
-        <Piece href={t.paths.proyectos} name="nuclio.school" img="/assets/img/nuclio-home-nueva.jpg" alt={t.home.nuclioAlt} tag={t.currentProject}>
+      <div className="cards">
+        <Card className="card-main" href={t.paths.proyectos} name="nuclio.school" img="nuclio-home-nueva" alt={t.home.nuclioAlt} tag={t.currentProject}>
           <Migration className="hx-mig" />
           <p>{t.home.nuclio}</p>
-        </Piece>
-        {projects.map(({ slug, name }) => {
+        </Card>
+        {projects.map(({ slug, name, design }) => {
           const { tag, cardText, cardAlt } = t.projects.items[slug];
           return (
-            <Piece key={slug} href={`${t.paths.proyectos}#proyecto-${slug}`} name={name} img={`/assets/img/${slug}.jpg`} alt={cardAlt} tag={tag}>
+            <Card key={slug} href={`${t.paths.proyectos}#proyecto-${slug}`} name={name} img={slug} alt={cardAlt} tag={tag} design={design}>
               <p>{cardText}</p>
-            </Piece>
+            </Card>
           );
         })}
       </div>
@@ -113,15 +113,16 @@ function Work() {
   );
 }
 
-// Proyecto: el nombre se monta sobre la captura. `--letters` ajusta la letra para que el nombre quepa entero
-function Piece({ href, name, img, alt, tag, children }) {
+// `--letters` ajusta la letra para que el nombre quepa entero en una línea
+function Card({ className = '', href, name, img, alt, tag, design, children }) {
   return (
-    <a className="piece" href={href} style={{ '--letters': name.length }}>
-      <img loading="lazy" src={img} alt={alt} />
-      <h3>{name}</h3>
-      <div className="piece-text">
-        <p className="piece-tag">{tag}</p>
+    <a className={`card ${className}`} href={href} style={{ '--letters': name.length }}>
+      <div className="card-img"><img loading="lazy" src={`/assets/img/${img}.jpg`} alt={alt} /></div>
+      <div className="card-txt">
+        <h3>{name}</h3>
+        <p className={design ? 'card-tag label ux' : 'card-tag label'}>{tag}</p>
         {children}
+        <span className="arrow" aria-hidden="true">↗</span>
       </div>
     </a>
   );

@@ -50,20 +50,26 @@
 .show-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:64px}
 .show h2{font-size:clamp(54px,9.4vw,164px);line-height:.94}
 .show h2 .hollow{display:block}
-.show-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:104px 32px;align-items:start}
-.piece{display:block;container-type:inline-size;grid-column:span 7;text-decoration:none}
-.piece:first-child{grid-column:3/-1}
-.piece:nth-child(3),.piece:nth-child(5),.piece:nth-child(6){grid-column:span 5}
-.piece:nth-child(odd):not(:first-child){margin-top:112px}
-.piece img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
-.piece:first-child img{aspect-ratio:16/8.4}
-.piece h3{position:relative;width:fit-content;margin-top:-.62em;padding:.1em .18em .12em 0;background:var(--black);color:var(--accent);font-family:var(--body);font-weight:900;font-stretch:125%;font-size:min(calc(100cqw/var(--letters)/.76),104px);line-height:1;letter-spacing:-.045em;text-transform:none;white-space:nowrap}
-.piece:nth-child(3n+2) h3{color:var(--white)}
-.piece:nth-child(3n) h3{color:var(--lilac)}
-.piece-text{max-width:58ch;padding-top:12px;font-size:18px}
-.piece-tag{margin-bottom:4px;font-weight:700;color:var(--neon)}
-.piece .hx-mig{margin:8px 0 12px;font-family:var(--body);font-weight:800;font-stretch:112%;font-size:24px;letter-spacing:-.03em;text-transform:none}
-.piece:is(:hover,:focus-visible) h3{background:var(--accent);color:var(--black);padding-left:.12em}
+/* Las tarjetas parten de .card (styles.css), aquí más grandes: de dos en dos */
+.home .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.home .card-txt{container-type:inline-size;padding:24px 24px 32px}
+.home .card h3{padding-right:44px;font-family:var(--body);font-weight:900;font-stretch:112%;font-size:min(calc((100cqw - 44px)/var(--letters)/.64),38px);line-height:1.2;letter-spacing:-.04em;text-transform:none;white-space:nowrap}
+.home .card-tag.ux{background:var(--lilac);color:var(--black)}
+.home .card-main .card-tag{background:var(--accent);color:var(--black)}
+.home .arrow{right:22px;top:18px;font-family:var(--body);font-weight:700}
+.home .hx-mig{margin:8px 0 16px;font-family:var(--body);font-weight:800;font-stretch:112%;font-size:24px;letter-spacing:-.03em;text-transform:none}
+.home .card-main:is(:hover,:focus-visible) :is(.hx-mig,.hx-mig span:first-child){color:var(--black)}
+.home .card-main:is(:hover,:focus-visible) .card-tag{background:var(--black);color:var(--accent)}
+/* nuclio.school: la captura entera, sin recortar ni ampliar */
+.home .card-main{grid-column:1/-1}
+.home .card-main .card-img img{aspect-ratio:1595/997}
+@media (min-width:901px){
+  .home .card-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .home .card-main .card-img{order:1;border:0;border-left:3px solid var(--white);background:#131313}
+  .home .card-main .card-txt{align-content:center;padding:32px 36px}
+  .home .card-main h3{padding:0;font-size:min(calc(100cqw/var(--letters)/.64),64px)}
+  .home .card-main .card-tag{margin-block:12px 16px}
+}
 
 /* ---------- Cómo trabajo ---------- */
 .home .how .intro{max-width:15em;font-size:clamp(28px,2.9vw,46px);line-height:1.1;font-weight:600}
@@ -89,18 +95,23 @@
   .does-list{padding:56px var(--gap) 64px}
   .show{padding-block:64px 80px}
   .show-head{margin-bottom:40px}
-  .show-list{gap:56px 20px}
-  .piece:nth-child(n),.piece:nth-child(odd):not(:first-child){grid-column:1/-1;margin-top:0}
-  .piece:first-child img{aspect-ratio:16/10}
+  .home .cards{gap:28px}
   .home .how .photo{min-height:220px}
   .talk{padding-top:60px}
   .warp-line{height:40vw}
 }
 @media (min-width:601px) and (max-width:900px){
-  .piece:nth-child(n+2):not(:first-child){grid-column:span 6}
   .claim{min-height:60vw}
 }
 /* Aquí los botones ocupan dos filas */
 @media (min-width:901px) and (max-width:1160px){
   .warp-title{height:clamp(240px,calc(100svh - var(--head) - 400px),46vw)}
+}
+@media (max-width:600px){
+  .home .cards{display:grid;grid-template-columns:minmax(0,1fr);margin-inline:0;padding:0;overflow:visible}
+  .home .card-txt{padding:20px 20px 28px}
+}
+@media (max-width:420px){
+  .home .hx-mig{gap:8px;font-size:19px}
+  .home .hx-mig svg{width:32px}
 }
